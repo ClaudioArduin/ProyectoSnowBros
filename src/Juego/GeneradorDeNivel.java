@@ -1,3 +1,4 @@
+
 package Juego;
 
 import java.io.File;
@@ -6,14 +7,20 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 import Fabricas.FabricaElementosJuego;
+import Obstaculos.Pared;
 import Personajes.Bro;
+import Personajes.RanaDeFuego;
+import Personajes.TrollAmarillo;
+import Personajes.TrollRojo;
+import Plataforma.Estatica;
+import Plataforma.Movil;
+import Plataforma.Quebradiza;
 
 public class GeneradorDeNivel {
 	
 	
 	public GeneradorDeNivel() {
 	}
-	
 	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos) { 
 	        Nivel nuevoNivel = new Nivel();
 	        //leemos el archivo txt.
@@ -38,55 +45,59 @@ public class GeneradorDeNivel {
 	                switch (nombre) { 
 	                case "TROLL_ROJO":
 	                    // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
-	                    nuevoNivel.agregarEnemigo(fabricaDeElementos.crearTrollRojo(x, y));
+	                	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
+	                    nuevoNivel.agregarEnemigo(trollRojo);
+	                    nuevoNivel.agregarMovibleHilo(trollRojo);
 	                    break;
 	                
 	                case "TROLL_AMARILLO":
-	                    nuevoNivel.agregarEnemigo(fabricaDeElementos.crearTrollAmarillo(x, y));
+	                	TrollAmarillo trollAmarillo= fabricaDeElementos.crearTrollAmarillo(x, y);
+	                    nuevoNivel.agregarEnemigo(trollAmarillo);
 	                    break;
 	                
 	                case "RANA_DE_FUEGO":
 	                    // Le dice a la fábrica que cree un enemigo y lo añade al nivel
-	                    nuevoNivel.agregarEnemigo(fabricaDeElementos.crearRanaDeFuego(x, y));
-	                    break;
-	                    
-	                case "CALABAZA":
-	                    nuevoNivel.agregarEnemigo(fabricaDeElementos.crearCalabaza(x, y));
-	                    break;
-	                    
-	                case "FANTASMA":
-	                    nuevoNivel.agregarEnemigo(fabricaDeElementos.crearFantasma(x, y));
+	                	RanaDeFuego ranaDeFuego= fabricaDeElementos.crearRanaDeFuego(x, y);
+	                    nuevoNivel.agregarEnemigo(ranaDeFuego);
 	                    break;
 	                    
 	                case "MOVIL":
-	                    nuevoNivel.agregarElemento(fabricaDeElementos.crearMovil(x, y));
+	                	Movil movil= fabricaDeElementos.crearMovil(x, y);
+	                    nuevoNivel.agregarElemento(movil);
+	                    nuevoNivel.agregarPlataformaMovilHilo(movil);
 	                    break;
 	                    
 	                case "QUEBRADIZA":
-	                    nuevoNivel.agregarElemento(fabricaDeElementos.crearQuebradiza(x, y));
+	                	Quebradiza quebradiza= fabricaDeElementos.crearQuebradiza(x, y);
+	                    nuevoNivel.agregarElemento(quebradiza);
 	                    break;
 	                    
 	                case "ESTATICA":
-	                    nuevoNivel.agregarElemento(fabricaDeElementos.crearEstatica(x, y));
+	                	Estatica estatica= fabricaDeElementos.crearEstatica(x, y);
+	                    nuevoNivel.agregarElemento(estatica);
 	                    break;
 	                 
 	                case "PARED": 
-	                	nuevoNivel.agregarElemento(fabricaDeElementos.crearPared(x, y));
+	                	Pared pared= fabricaDeElementos.crearPared(x, y);
+	                	nuevoNivel.agregarElemento(pared);
+	                	break;
 	            
 	                case "BRO":
 	                    // Crea a Bro y le dice al nivel dónde empieza
 	                	
 	                    Bro bro = fabricaDeElementos.crearBro(x, y);
 	                    nuevoNivel.agregarBro(bro);
+	                    nuevoNivel.agregarBroHilo(bro);
 	                    break;
 	                
-	               }
-	            } 
+	               }//switch
+	            }//while
             
 	        return nuevoNivel;
-	    }
+	    }//metodo
 
 	public void generarNivel2(){
 		
 	}
+	
 }
