@@ -62,5 +62,11 @@ public class Nivel {
 	public LinkedList<ElementoJuego> getElementosJuego(){
 		return elementosDeJuego;
 	}
+	public LinkedList<Movible> getMisMovibles(){
+		return misMovibles;
+	}
+	public LinkedList<Enemigo> getMisEnemigos(){
+		return misEnemigos;
+	}
 	
 }
