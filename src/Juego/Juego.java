@@ -29,7 +29,7 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 		generador = new GeneradorDeNivel();
 		nivelActual = generador.generarNivel1(miFabrica);
 		registrarObservers();
-		nivelActual.agregarHiloBro();
+		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 	}
 	

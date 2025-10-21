@@ -23,7 +23,7 @@ public class GeneradorDeNivel {
 	            return null;
 	        }
 	        Scanner sc = new Scanner(inputStream);
-
+ 
 	            while (sc.hasNextLine()) {
 	                String linea = sc.nextLine().trim();
 	                if (linea.isEmpty()) continue; // salta líneas vacías
@@ -78,6 +78,7 @@ public class GeneradorDeNivel {
 	                	
 	                    Bro bro = fabricaDeElementos.crearBro(x, y);
 	                    nuevoNivel.agregarBro(bro);
+	                    nuevoNivel.agergarBroHilo(bro);
 	                    break;
 	                
 	               }

@@ -5,16 +5,17 @@ import Personajes.Bro;
 public class HiloParaBro extends Thread {
     private Bro bro;
 
-    public HiloParaBro(Bro bro) {
-        this.bro = bro; // guardamos la referencia al nivel
+    public HiloParaBro() {
     }
-
+    
+    public void agregar(Bro bro) {
+    	this.bro = bro;
+    }
     @Override
     public void run() {
-        while (true) {
+        while (true) {  
         	bro.mover();
             bro.notificarObserver();
-            System.out.println("Hilo ejecutando: x=" + bro.getX() + " y=" + bro.getY());
             try {
                 Thread.sleep(20);
             } catch (InterruptedException e) {

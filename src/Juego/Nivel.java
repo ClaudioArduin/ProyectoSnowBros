@@ -3,6 +3,7 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.*;
+import Plataforma.Movil;
 
 public class Nivel {
 	
@@ -10,18 +11,38 @@ public class Nivel {
 	protected LinkedList<ElementoJuego> elementosDeJuego; 
 	protected LinkedList<Movible> misMovibles; 
 	protected LinkedList<Enemigo> misEnemigos; 
-	protected Thread hiloBro;
+	protected HiloParaBro hiloBro;
+	protected HiloPlataformaMovil hiloPlataformas;
+	protected HiloMovibles hiloMovibles;
 	
 	public Nivel() {
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
+		hiloBro = new HiloParaBro();
+		hiloPlataformas = new HiloPlataformaMovil();
+		hiloMovibles = new HiloMovibles();
 		 
 	}
-	public void agregarHiloBro() {
-		hiloBro = new HiloParaBro(bro);
-		hiloBro.start();
+	
+	public void agregarMovibleHilo(Movible m) {
+		hiloMovibles.agregar(m);
 	}
+	
+	public void agregarPlatormaMovilHilo(Movil m) {
+		hiloPlataformas.agregar(m);
+	}
+	
+	public void agergarBroHilo(Bro bro) {
+		hiloBro.agregar(bro);
+	}
+	
+	public void iniciarHilos() {
+		hiloBro.start();
+		hiloPlataformas.start();
+		hiloMovibles.start();
+	}
+	
 	
 	public void agregarEnemigo(Enemigo e) {
 		misEnemigos.addLast(e);
