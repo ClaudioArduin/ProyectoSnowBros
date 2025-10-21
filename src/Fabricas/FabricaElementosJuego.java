@@ -1,0 +1,99 @@
+package Fabricas;
+
+import Personajes.*;
+import Plataforma.*;
+import Obstaculos.*;
+
+public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQUE LA FABRICA SE TIENE QUE ENCARGAR DE DECIDIR CON QUE ANVHO Y ALTO CREARLOS
+	
+	protected FabricaRopero fabricaDeRoperos;
+	
+	public FabricaElementosJuego(FabricaRopero fabricaDeRoperos) {
+		this.fabricaDeRoperos = fabricaDeRoperos;
+	} 
+	
+	public Bro crearBro(int x,int y) {
+		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
+		Bro nuevoBro = new Bro(x, y, 50, 50, roperoParaEsteBro);
+		return nuevoBro;
+	} 
+	
+	public TrollRojo crearTrollRojo(int x, int y) {
+		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
+		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 3, 3, roperoParaTrollRojo);
+		return nuevoTrollRojo;
+	}
+	
+	public TrollAmarillo crearTrollAmarillo(int x, int y) {
+		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
+		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 3, 3, roperoParaTrollAmarillo);
+		return nuevoTrollAmarillo;
+	}
+	
+	public RanaDeFuego crearRanaDeFuego(int x, int y) {
+		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 3, 3, roperoParaRanaDeFuego);
+		return nuevoRanaDeFuego;
+	}
+	
+	public Calabaza crearCalabaza(int x, int y) {
+		Ropero roperoParaCalabaza = fabricaDeRoperos.crearRoperoCalabaza();
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 3, 3, roperoParaCalabaza);
+		return nuevoCalabaza;
+	}
+	
+	public Fantasma crearFantasma(int x, int y) {
+		Ropero roperoParaFantasma = fabricaDeRoperos.crearRoperoFantasma();
+		Fantasma nuevoFantasma = new Fantasma(x, y, 3, 3, roperoParaFantasma);
+		return nuevoFantasma;
+	}
+	
+	public Movil crearMovil(int x, int y) {
+		Ropero roperoParaMovil = fabricaDeRoperos.crearRoperoMovil();
+		Movil nuevoMovil = new Movil(x, y, 3, 3, roperoParaMovil);
+		return nuevoMovil;
+	}
+	
+	public Estatica crearEstatica(int x, int y) {
+		Ropero roperoParaEstatica = fabricaDeRoperos.crearRoperoEstatica();
+		Estatica nuevaEstatica = new Estatica(x, y, 3, 3, roperoParaEstatica);
+		return nuevaEstatica;
+	}
+	
+	public Quebradiza crearQuebradiza(int x, int y) {
+		Ropero roperoParaQuebradiza = fabricaDeRoperos.crearRoperoQuebradiza();
+		Quebradiza nuevaQuebradiza = new Quebradiza(x, y, 3, 3, roperoParaQuebradiza);
+		return nuevaQuebradiza;
+	}
+	
+	public Escalera crearEscalera(int x, int y) {
+		Ropero roperoParaEscalera = fabricaDeRoperos.crearRoperoEscalera();
+		Escalera nuevaEscalera = new Escalera(x, y, 3, 3, roperoParaEscalera);
+		return nuevaEscalera;
+	}
+	
+	public Trampa crearTrampa(int x, int y) {
+		Ropero roperoParaTrampa = fabricaDeRoperos.crearRoperoTrampa();
+		Trampa nuevaTrampa = new Trampa(x, y, 3, 3, roperoParaTrampa);
+		return nuevaTrampa;
+	}
+	
+	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
+		Ropero roperoParaSueloResbaladizo = fabricaDeRoperos.crearRoperoSueloResbaladizo();
+		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 3, 3, roperoParaSueloResbaladizo);
+		return nuevoSueloResbaladizo;
+	} 
+	
+	public Pared crearPared(int x, int y) {
+		Ropero roperoParaPared = fabricaDeRoperos.crearRoperoPared();
+		Pared nuevaPared = new Pared(x, y, 3, 3, roperoParaPared);
+		return nuevaPared;
+	}
+	
+	public ParedDestructible crearParedDestructible(int x, int y) {
+		Ropero roperoParaParedDestructible = fabricaDeRoperos.crearRoperoParedDestructible();
+		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 3, 3, roperoParaParedDestructible);
+		return nuevaParedDestructible;
+	}
+	
+}

@@ -1,0 +1,18 @@
+package Grafica;
+
+import Juego.ElementoLogico;
+import Juego.Nivel;
+
+public interface ControladorGrafica {
+	
+	public void registrarControladorJuego();
+	public void mostrarPanelPrincipal();
+	public void mostrarPanelPuntaje();
+	public void mostrarPanelNivel();
+	public void mostrarPanelDominio();
+	public void mostrarPanelModoJuego();
+	public Observer registrarElemento(ElementoLogico elementoLogico);
+
+	
+	
+}
