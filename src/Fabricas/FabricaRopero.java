@@ -6,6 +6,7 @@ public class FabricaRopero {
 	protected String rutaCarpeta;
 	
 	public FabricaRopero(String ruta) {
+		
 	     rutaCarpeta = ruta;
 	}
 	//en cada uno de estos metodos lo que se debera hacer es generar un
