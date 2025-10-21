@@ -20,7 +20,6 @@ public class GeneradorDeNivel {
 	
 	public GeneradorDeNivel() {
 	}
-	
 	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos) { 
 	        Nivel nuevoNivel = new Nivel();
 	        //leemos el archivo txt.
