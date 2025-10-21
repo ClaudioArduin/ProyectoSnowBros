@@ -1,11 +1,14 @@
 package Juego;
 
 
+import java.util.LinkedList;
+
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.Observer;
 import Grafica.ObserverGrafico;
 import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 	
@@ -52,7 +55,11 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 	}
 	
 	public void registrarObservers() {
-		
+		LinkedList<ElementoJuego> elementosDeJuego; 
+		elementosDeJuego=nivelActual.getElementosJuego();
+		for (ElementoJuego elemento : elementosDeJuego) {
+			controladorGrafica.registrarElemento(elemento);
+		}
 		Observer observerJugador = controladorGrafica.registrarElemento(nivelActual.getBro());
 		
 	}

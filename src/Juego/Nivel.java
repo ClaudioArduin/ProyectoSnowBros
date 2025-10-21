@@ -29,7 +29,7 @@ public class Nivel {
 		hiloMovibles.agregar(m);
 	}
 	
-	public void agregarPlatormaMovilHilo(Movil m) {
+	public void agregarPlataformaMovilHilo(Movil m) {
 		hiloPlataformas.agregar(m);
 	}
 	
@@ -82,6 +82,12 @@ public class Nivel {
 	
 	public LinkedList<ElementoJuego> getElementosJuego(){
 		return elementosDeJuego;
+	}
+	public LinkedList<Movible> getMisMovibles(){
+		return misMovibles;
+	}
+	public LinkedList<Enemigo> getMisEnemigos(){
+		return misEnemigos;
 	}
 	
 }
