@@ -57,9 +57,6 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 	public void registrarObservers() {
 		LinkedList<ElementoJuego> elementosDeJuego; 
 		elementosDeJuego=nivelActual.getElementosJuego();
-		for (ElementoJuego elemento : elementosDeJuego) {
-			controladorGrafica.registrarElemento(elemento);
-		}
 		Observer observerJugador = controladorGrafica.registrarElemento(nivelActual.getBro());
 		
 	}

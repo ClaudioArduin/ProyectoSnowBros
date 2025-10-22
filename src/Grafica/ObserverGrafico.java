@@ -17,7 +17,7 @@ public class ObserverGrafico extends JLabel implements Observer {
 		elementoObservado = elem;
 		actualizar();
 	}
-
+	
 	@Override
 	  public void actualizar() {
         String rutaImagen = elementoObservado.getRopero().getRutaImagenActual();

@@ -17,7 +17,7 @@ import Plataforma.Movil;
 import Plataforma.Quebradiza;
 
 public class GeneradorDeNivel {
-	
+
 	
 	public GeneradorDeNivel() {
 	}

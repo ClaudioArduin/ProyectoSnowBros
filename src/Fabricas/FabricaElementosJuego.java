@@ -11,7 +11,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public FabricaElementosJuego(FabricaRopero fabricaDeRoperos) {
 		this.fabricaDeRoperos = fabricaDeRoperos;
 	} 
-	
+
 	public Bro crearBro(int x,int y) {
 		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
 		Bro nuevoBro = new Bro(x, y, 50, 50, roperoParaEsteBro);
