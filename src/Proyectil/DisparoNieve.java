@@ -1,0 +1,11 @@
+package Proyectil;
+
+public class DisparoNieve extends Proyectil{
+
+	@Override
+	public void mover() {
+		// TODO Auto-generated method stub
+		
+	}
+
+}
