@@ -14,10 +14,10 @@ public class FabricaRopero {
 	//luego los roperos reciven ese mapeo y el estado actual en el que se encuentran (inicia en 0).
 	public Ropero crearRoperoBro() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/bro_parado.jpg");
-		retornar.put(1, rutaCarpeta+"/bro_caminando.jpg"); // pie derecho adelante
-		retornar.put(2, rutaCarpeta+"/bro_caminando_2.jpg"); // pie izquierdo adelante
-		retornar.put(3, rutaCarpeta+"/bro_transicion.jpg");
+		retornar.put(0, rutaCarpeta+"/Bro/bro_parado.png");
+		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando.png"); // pie derecho adelante
+		retornar.put(2, rutaCarpeta+"/Bro/bro_caminando_2.png"); // pie izquierdo adelante
+		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion.png");
 		return new Ropero(retornar, 0);
 	}
 
@@ -111,5 +111,17 @@ public class FabricaRopero {
 		//aca llenamos el mapeo.
 		
 		return new Ropero(retornar, 0);
+	}
+	public Ropero crearRoperoDisparoBomba() {
+		Map<Integer, String> retornar = new HashMap<>();
+		//llenar el mapeo
+	}
+	public Ropero crearRoperoDisparoFuego() {
+		Map<Integer, String> retornar = new HashMap<>();
+		//llenar el mapeo
+	}
+	public Ropero crearRoperoDisparoNieve() {
+		Map<Integer, String> retornar = new HashMap<>();
+		//llenar el mapeo
 	}
 }

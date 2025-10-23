@@ -3,6 +3,7 @@ package Fabricas;
 import Personajes.*;
 import Plataforma.*;
 import Obstaculos.*;
+import Proyectil.*;
 
 public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQUE LA FABRICA SE TIENE QUE ENCARGAR DE DECIDIR CON QUE ANVHO Y ALTO CREARLOS
 	
@@ -96,4 +97,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaParedDestructible;
 	}
 	
+	public DisparoBomba crearDisparoBomba(int x, int y) {
+		DisparoBomba disparo = new DisparoBomba(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba())
+	}
 }
