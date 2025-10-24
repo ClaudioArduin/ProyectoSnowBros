@@ -153,6 +153,14 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public ControladorJuego getControlador() {
 		return miControladorJuego;
 	}
-
+	public void setVida(int v) { panelNivel.setVida(v);	}
+	
+	public void setPuntaje(int p) {
+		panelNivel.setPuntaje(p);
+	}
+	
+	public void setVelocidad(int v) {
+		panelNivel.setVelocidad(v);
+	}
 		
 }

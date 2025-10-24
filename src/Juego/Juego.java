@@ -90,5 +90,15 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 		return nivelActual;
 	}
 
-
+	public void setVida(int v) {
+		controladorGrafica.setVida(v);
+	}
+	
+	public void setPuntaje(int p) {
+		controladorGrafica.setPuntaje(p);
+	}
+	
+	public void setVelocidad(int v) {
+		controladorGrafica.setVelocidad(v);
+	}
 } 

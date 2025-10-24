@@ -89,5 +89,4 @@ public class Nivel {
 	public LinkedList<Enemigo> getMisEnemigos(){
 		return misEnemigos;
 	}
-	
 }

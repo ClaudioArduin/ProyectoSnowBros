@@ -44,7 +44,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
 		//controladorVistas.getControlador().
-		JLabel labelVida = new JLabel("Vidas    "+vidas+"       Puntaje    "+puntaje+"       Velocidad    "+velocidad);
+		JLabel labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
 		labelVida.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
 		panelInfo.add(labelVida);

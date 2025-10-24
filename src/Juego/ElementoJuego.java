@@ -11,6 +11,7 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 	 protected Ropero miEstilo;
 	 protected Observer observer; 
 	 protected Nivel miNivel;
+	 protected Juego miJuego;
 	 
 	 public ElementoJuego(int x, int y, int alto, int ancho, Ropero ropero) {
 		 this.x = x;
@@ -54,4 +55,15 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 	  }
 	  public abstract void afectar(Personaje p);
 
+	  public void setVida(int v) {
+			miJuego.setVida(v);
+		}
+		
+		public void setPuntaje(int p) {
+			miJuego.setPuntaje(p);
+		}
+		
+		public void setVelocidad(int v) {
+			miJuego.setVelocidad(v);
+		}
 }
