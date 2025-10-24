@@ -14,16 +14,16 @@ public class FabricaRopero {
 	//luego los roperos reciven ese mapeo y el estado actual en el que se encuentran (inicia en 0).
 	public Ropero crearRoperoBro() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/bro_parado.jpg");
-		retornar.put(1, rutaCarpeta+"/bro_caminando.jpg"); // pie derecho adelante
-		retornar.put(2, rutaCarpeta+"/bro_caminando_2.jpg"); // pie izquierdo adelante
-		retornar.put(3, rutaCarpeta+"/bro_transicion.jpg");
+		retornar.put(0, rutaCarpeta+"/Bro/bro_parado.png");
+		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando.png"); // pie derecho adelante
+		retornar.put(2, rutaCarpeta+"/Bro/bro_caminando_2.png"); // pie izquierdo adelante
+		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion.png");
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoTrollRojo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/troll_rojo_parado.jpg");
+		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.jpg");
 		//aca llenamos el mapeo.
 		
 		return new Ropero(retornar, 0);
@@ -31,35 +31,35 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoTrollAmarillo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/troll_amarillo_parado.jpg");
+		retornar.put(0, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoRanaDeFuego() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/rana_fuego_parada.jpg");
+		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoCalabaza() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/calabaza_parada.jpg");
+		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada.jpg");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoFantasma() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		//aca llenamos el mapeo.
+		retornar.put(0, rutaCarpeta+"/Fantasma/fantasma_parado.jpg");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoParedDestructible() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		
+		//aca llenamos el mapeo.
 		
 		return new Ropero(retornar, 0);
 	}
@@ -92,23 +92,23 @@ public class FabricaRopero {
 		return new Ropero(retornar, 0);
 	}
 
-	public Ropero crearRoperoQuebradiza() {
+	public Ropero crearRoperoPlataformaQuebradiza() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		//aca llenamos el mapeo.
 		
 		return new Ropero(retornar, 0);
 	}
 
-	public Ropero crearRoperoEstatica() {
+	public Ropero crearRoperoPlataformaEstatica() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		//aca llenamos el mapeo.
+		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.png");
 		 
 		return new Ropero(retornar, 0);
 	}
 
-	public Ropero crearRoperoMovil() {
+	public Ropero crearRoperoPlataformaMovil() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		//aca llenamos el mapeo.
+		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.jpg");
 		
 		return new Ropero(retornar, 0);
 	}

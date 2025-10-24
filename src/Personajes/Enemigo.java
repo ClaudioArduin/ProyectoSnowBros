@@ -8,5 +8,6 @@ public abstract class Enemigo extends Personaje{
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
 	}
+	
 
 }

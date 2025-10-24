@@ -1,7 +1,7 @@
 package PowerUps;
 
 import Fabricas.Ropero;
-import Personajes.Personaje;
+import Juego.Colisionador;
 
 public class Fruta extends PowerUp{
 
@@ -11,9 +11,10 @@ public class Fruta extends PowerUp{
 	}
 
 	@Override
-	public void afectar(Personaje p) {
+	public void afectar(Colisionador colisionador) {
 		// TODO Auto-generated method stub
-		
+		throw new UnsupportedOperationException("Unimplemented method 'afectar'");
 	}
 
+	
 }

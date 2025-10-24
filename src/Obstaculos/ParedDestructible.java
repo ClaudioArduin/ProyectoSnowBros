@@ -1,7 +1,8 @@
 package Obstaculos;
 
 import Fabricas.Ropero;
-import Personajes.Personaje;
+import Juego.Colisionador;
+
 
 public class ParedDestructible extends Obstaculo{
 
@@ -10,9 +11,10 @@ public class ParedDestructible extends Obstaculo{
 	}
 
 	@Override
-	public void afectar(Personaje p) {
+	public void afectar(Colisionador colisionador) {
 		// TODO Auto-generated method stub
-		
+		throw new UnsupportedOperationException("Unimplemented method 'afectar'");
 	}
 
+	
 }

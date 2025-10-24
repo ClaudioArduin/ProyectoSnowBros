@@ -2,23 +2,25 @@ package Juego;
 
 import java.util.LinkedList;
 
-import Plataforma.Movil;
+import Plataforma.PlataformaMovil;
 
 public class HiloPlataformaMovil extends Thread{
-	protected LinkedList<Movil> listaPlataformasMoviles;
+	protected LinkedList<PlataformaMovil> listaPlataformasMoviles;
 	
     public HiloPlataformaMovil() {
-    	listaPlataformasMoviles = new LinkedList<Movil>();
+    	listaPlataformasMoviles = new LinkedList<PlataformaMovil>();
     }
     
-    public void agregar(Movil m) {
+    public void agregar(PlataformaMovil m) {
     	listaPlataformasMoviles.addLast(m);
     } 
 
     @Override
     public void run() {
-        while (true && !listaPlataformasMoviles.isEmpty() ) {  
-        	for(Movil m : listaPlataformasMoviles) {
+        //true debe cambia por enMovimiento"depende de posion verde"
+        while (true) {  
+            if( !listaPlataformasMoviles.isEmpty() )
+        	for(PlataformaMovil m : listaPlataformasMoviles) {
         		m.mover();
         		m.notificarObserver();
         	}

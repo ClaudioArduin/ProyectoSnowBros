@@ -12,9 +12,9 @@ import Personajes.Bro;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
-import Plataforma.Estatica;
-import Plataforma.Movil;
-import Plataforma.Quebradiza;
+import Plataforma.PlataformaEstatica;
+import Plataforma.PlataformaMovil;
+import Plataforma.PlataformaQuebradiza;
 
 public class GeneradorDeNivel {
 
@@ -47,7 +47,7 @@ public class GeneradorDeNivel {
 	                    // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
 	                	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
 	                    nuevoNivel.agregarEnemigo(trollRojo);
-	                    nuevoNivel.agregarMovibleHilo(trollRojo);
+	                    //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
 	                    break;
 	                
 	                case "TROLL_AMARILLO":
@@ -62,20 +62,21 @@ public class GeneradorDeNivel {
 	                    break;
 	                    
 	                case "MOVIL":
-	                	Movil movil= fabricaDeElementos.crearMovil(x, y);
+	                	PlataformaMovil movil= fabricaDeElementos.crearPlataformaMovil(x, y);
 	                    nuevoNivel.agregarElemento(movil);
-	                    nuevoNivel.agregarPlataformaMovilHilo(movil);
+	                    //nuevoNivel.agregarPlataformaMovilHilo(movil); Para tener un Hilo
 	                    break;
 	                    
 	                case "QUEBRADIZA":
-	                	Quebradiza quebradiza= fabricaDeElementos.crearQuebradiza(x, y);
+	                	PlataformaQuebradiza quebradiza= fabricaDeElementos.crearPlataformaQuebradiza(x, y);
 	                    nuevoNivel.agregarElemento(quebradiza);
 	                    break;
 	                    
 	                case "ESTATICA":
-	                	Estatica estatica= fabricaDeElementos.crearEstatica(x, y);
+	                	PlataformaEstatica estatica= fabricaDeElementos.crearPlataformaEstatica(x, y);
 	                    nuevoNivel.agregarElemento(estatica);
-	                    break;
+	                    nuevoNivel.agregarElementoEstatico(estatica);
+						break;
 	                 
 	                case "PARED": 
 	                	Pared pared= fabricaDeElementos.crearPared(x, y);
@@ -87,7 +88,7 @@ public class GeneradorDeNivel {
 	                	
 	                    Bro bro = fabricaDeElementos.crearBro(x, y);
 	                    nuevoNivel.agregarBro(bro);
-	                    nuevoNivel.agergarBroHilo(bro);
+	                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
 	                    break;
 	                
 	               }//switch
