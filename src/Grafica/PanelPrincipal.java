@@ -19,14 +19,14 @@ public class PanelPrincipal extends PanelVista{
 		// sugerencia del chat para usar posicionesabsolutas
 		setLayout(null); 
 		
-		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondo.jpg")));
-		imagenFondo.setBounds(0, 0, 800, 600);
+		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoEmpezar.png")));
+		imagenFondo.setBounds(0, 0, 800, 700);
 		
-		botonIniciar = new JButton("Iniciar");
-		botonIniciar.setBounds(330, 150, 140, 40);
+		botonIniciar = new JButton();
+		botonIniciar.setBounds(260, 495, 290, 40);
 		
-		botonVerPuntajes = new JButton("Ver puntajes");
-		botonVerPuntajes.setBounds(480, 150, 140, 40);
+		botonVerPuntajes = new JButton();
+		botonVerPuntajes.setBounds(200, 575, 420, 45);
 		
 		//Agregar oyentes
 		oyenteBotonIniciar oyenteBotonIniciar = new oyenteBotonIniciar();
@@ -34,9 +34,15 @@ public class PanelPrincipal extends PanelVista{
 		
 		
 		//Añado los botones antes del fondo para que queden arriba.
-		this.add(imagenFondo);
-		this.add(botonIniciar);
+		this.add(botonIniciar); 
+		botonIniciar.setOpaque(false);
+		botonIniciar.setBorderPainted(false);
+		botonIniciar.setContentAreaFilled(false);
 		this.add(botonVerPuntajes);
+		botonVerPuntajes.setOpaque(false);
+		botonVerPuntajes.setBorderPainted(false);
+		botonVerPuntajes.setContentAreaFilled(false);
+		this.add(imagenFondo);
 		
 	}
 	

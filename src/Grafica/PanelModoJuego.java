@@ -17,15 +17,15 @@ public class PanelModoJuego extends PanelVista{
 	protected PanelModoJuego(ControladorVistas controladorVistas) {
 		super(controladorVistas);
 		setLayout(null); 
-		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondo.jpg")));
-		imagenFondo.setBounds(0, 0, 800, 600);
+		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoModoJuego.png")));
+		imagenFondo.setBounds(0, 0, 800, 700);
 		
-		botonSupervivencia = new JButton ("Supervivencia");
-		botonSupervivencia.setBounds(330, 150, 140, 40);
-		botonClasico = new JButton ("Clasico");
-		botonClasico.setBounds(480, 150, 140, 40);
-		botonContrarreloj = new JButton("Contrarreloj");
-		botonContrarreloj.setBounds(220, 150, 140, 40);
+		botonSupervivencia = new JButton ();
+		botonSupervivencia.setBounds(140, 577, 520, 40);
+		botonClasico = new JButton ();
+		botonClasico.setBounds(255, 455, 290, 40);
+		botonContrarreloj = new JButton();
+		botonContrarreloj.setBounds(190, 515, 440, 40);
 		
 		oyenteClasico oyenteBotonClasico = new oyenteClasico();
 		botonClasico.addActionListener(oyenteBotonClasico);
@@ -35,11 +35,25 @@ public class PanelModoJuego extends PanelVista{
 		
 		oyenteSupervivencia oyenteBotonSupervivencia = new oyenteSupervivencia();
 		botonSupervivencia.addActionListener(oyenteBotonSupervivencia);
-		this.add(imagenFondo);
 		this.add(botonClasico);
+		
+		botonClasico.setOpaque(false);
+		botonClasico.setBorderPainted(false);
+		botonClasico.setContentAreaFilled(false);
+		
 		this.add(botonContrarreloj);
+		
+		botonContrarreloj.setOpaque(false);
+		botonContrarreloj.setBorderPainted(false);
+		botonContrarreloj.setContentAreaFilled(false);
+		
 		this.add(botonSupervivencia);
-
+		
+		botonSupervivencia.setOpaque(false);
+		botonSupervivencia.setBorderPainted(false);
+		botonSupervivencia.setContentAreaFilled(false);
+		
+		this.add(imagenFondo);
 	}
 	
 	private class oyenteClasico implements ActionListener{

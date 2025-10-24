@@ -18,23 +18,31 @@ public class PanelDominio extends PanelVista {
 	protected PanelDominio(ControladorVistas controladorVistas) {
 		super(controladorVistas);
 		setLayout(null); 
-		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondo.jpg")));
-		imagenFondo.setBounds(0, 0, 800, 600);
+		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoDominio.png")));
+		imagenFondo.setBounds(0, 0, 800, 700);
 		
-		botonDominioAlternativo = new JButton ("Alternativo");
-		botonDominioAlternativo.setBounds(330, 150, 140, 40);
-		botonDominioClasico = new JButton ("Clasico");
-		botonDominioClasico.setBounds(480, 150, 140, 40);
+		botonDominioAlternativo = new JButton ();
+		botonDominioAlternativo.setBounds(195, 575, 430, 40);
+		botonDominioClasico = new JButton ();
+		botonDominioClasico.setBounds(260, 495, 290, 40);
 		
 		oyenteBotonClasico oyenteBotonClasico = new oyenteBotonClasico();
 		botonDominioClasico.addActionListener(oyenteBotonClasico);
+
+		botonDominioClasico.setOpaque(false);
+		botonDominioClasico.setBorderPainted(false);
+		botonDominioClasico.setContentAreaFilled(false);
 		
 		oyenteBotonAlternativo oyenteBotonAlternativo = new oyenteBotonAlternativo();
 		botonDominioAlternativo.addActionListener(oyenteBotonAlternativo);
 		
-		this.add(imagenFondo);
 		this.add(botonDominioAlternativo);
+		botonDominioAlternativo.setOpaque(false);
+		botonDominioAlternativo.setBorderPainted(false);
+		botonDominioAlternativo.setContentAreaFilled(false);
+		
 		this.add(botonDominioClasico);
+		this.add(imagenFondo);
 
 	}
 	

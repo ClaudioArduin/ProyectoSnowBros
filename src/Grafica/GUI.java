@@ -32,17 +32,17 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	
 	public void configurarVentana() {
 		
-		ventana.setSize(800,600);
+		ventana.setSize(800,700);
 		ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		ventana.setLocationRelativeTo(null);
 		ventana.setLayout(null);
 
 	    
-	    panelPuntaje.setBounds(0, 0, 800, 600);
-	    panelPrincipal.setBounds(0, 0, 800, 600);
-	    panelNivel.setBounds(0, 0, 800, 600);
-	    panelDominio.setBounds(0, 0, 800, 600);
-	    panelModoJuego.setBounds(0, 0, 800, 600);
+	    panelPuntaje.setBounds(0, 0, 800, 700);
+	    panelPrincipal.setBounds(0, 0, 800, 700);
+	    panelNivel.setBounds(0, 0, 800, 700);
+	    panelDominio.setBounds(0, 0, 800, 700);
+	    panelModoJuego.setBounds(0, 0, 800, 700);
 	    
 		ventana.add(panelModoJuego);
 		ventana.add(panelPrincipal);
