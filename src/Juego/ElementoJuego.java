@@ -53,5 +53,4 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 		  observer.actualizar();
 	  }
 	  public abstract void afectar(Personaje p);
-
 }
