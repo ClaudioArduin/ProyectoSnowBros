@@ -8,4 +8,10 @@ public class DisparoNieve extends Proyectil{
 		
 	}
 
+	@Override
+	public void notificarObserver() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
+	}
+
 }

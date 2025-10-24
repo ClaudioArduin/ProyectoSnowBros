@@ -48,21 +48,21 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevoFantasma;
 	}
 	
-	public Movil crearMovil(int x, int y) {
-		Ropero roperoParaMovil = fabricaDeRoperos.crearRoperoMovil();
-		Movil nuevoMovil = new Movil(x, y, 3, 3, roperoParaMovil);
+	public PlataformaMovil crearPlataformaMovil(int x, int y) {
+		Ropero roperoParaMovil = fabricaDeRoperos.crearRoperoPlataformaMovil();
+		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 3, 3, roperoParaMovil);
 		return nuevoMovil;
 	}
 	
-	public Estatica crearEstatica(int x, int y) {
-		Ropero roperoParaEstatica = fabricaDeRoperos.crearRoperoEstatica();
-		Estatica nuevaEstatica = new Estatica(x, y, 3, 3, roperoParaEstatica);
+	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
+		Ropero roperoParaEstatica = fabricaDeRoperos.crearRoperoPlataformaEstatica();
+		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 25, 250	, roperoParaEstatica);
 		return nuevaEstatica;
 	}
 	
-	public Quebradiza crearQuebradiza(int x, int y) {
-		Ropero roperoParaQuebradiza = fabricaDeRoperos.crearRoperoQuebradiza();
-		Quebradiza nuevaQuebradiza = new Quebradiza(x, y, 3, 3, roperoParaQuebradiza);
+	public PlataformaQuebradiza crearPlataformaQuebradiza(int x, int y) {
+		Ropero roperoParaQuebradiza = fabricaDeRoperos.crearRoperoPlataformaQuebradiza();
+		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 3, 3, roperoParaQuebradiza);
 		return nuevaQuebradiza;
 	}
 	

@@ -4,9 +4,9 @@ package Juego;
 
 import Fabricas.Ropero;
 import Grafica.Observer;
-import Personajes.Personaje;
 
-public abstract class ElementoJuego implements Colisionable, ElementoLogico{
+import java.awt.Rectangle;
+public abstract class ElementoJuego implements  Colisionable, ElementoLogico{
 	 protected int x, y, alto, ancho;
 	 protected Ropero miEstilo;
 	 protected Observer observer; 
@@ -52,6 +52,9 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 	  public void notificarObserver() {
 		  observer.actualizar();
 	  }
-	  public abstract void afectar(Personaje p);
+	  
+	public Rectangle getBounds() {
+        return new Rectangle(x, y, ancho, alto);
+    }
 
 }
