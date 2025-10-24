@@ -84,7 +84,11 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 		nivelActual.moverIzquierda(b);
 		
 	}
-	 
+
+	@Override
+	public Nivel getNivel() {
+		return nivelActual;
+	}
 
 
 } 
