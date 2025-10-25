@@ -10,8 +10,7 @@ public class Nivel {
 	protected Bro bro;
 	protected LinkedList<ElementoJuego> elementosDeJuego; 
 	protected LinkedList<Movible> misMovibles; 
-	protected LinkedList<Enemigo> misEnemigos; 
-	protected LinkedList<ElementoJuego> misEstaticos ;
+	protected LinkedList<Enemigo> misEnemigos;
 	protected HiloParaBro hiloBro;
 	protected HiloPlataformaMovil hiloPlataformas;
 	protected HiloMovibles hiloMovibles;
@@ -20,7 +19,6 @@ public class Nivel {
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
-		misEstaticos = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
 		hiloPlataformas = new HiloPlataformaMovil();
 		hiloMovibles = new HiloMovibles();

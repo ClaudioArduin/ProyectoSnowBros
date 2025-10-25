@@ -73,10 +73,29 @@ public class Juego implements ControladorJuego{
 		
 	}
 
+	@Override
+	public Nivel getNivel() {
+		return nivelActual;
+	}
 
+<<<<<<< HEAD
 	public void setSaltando(Boolean b) {
 		nivelActual.saltar(b); 
 		
 	}
 
 }
+=======
+	public void setVida(int v) {
+		controladorGrafica.setVida(v);
+	}
+	
+	public void setPuntaje(int p) {
+		controladorGrafica.setPuntaje(p);
+	}
+	
+	public void setVelocidad(int v) {
+		controladorGrafica.setVelocidad(v);
+	}
+} 
+>>>>>>> branch 'Recursos' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git

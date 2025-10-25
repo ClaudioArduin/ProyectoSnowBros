@@ -1,6 +1,14 @@
 package Grafica;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.event.KeyEvent;
+import java.io.IOException;
+import java.io.InputStream;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.FontFormatException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -13,20 +21,36 @@ import Personajes.Bro;
 public class PanelNivel extends PanelVista implements java.awt.event.KeyListener { 
 
 	protected JLabel imagenFondoNivel;
+	protected int vidas = 3, puntaje = 0000000000, velocidad = 5;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
 		
 		imagenFondoNivel = new JLabel(new ImageIcon(getClass().getResource("/Recursos/FondoNivel.png")));
-		imagenFondoNivel.setBounds(0, 0, 800, 600);
-		setLayout(null);
+		imagenFondoNivel.setBounds(0, 0, 800, 700);
+		setLayout(new BorderLayout());
 		this.setFocusable(true);
 		this.requestFocusInWindow();
 		addKeyListener(this);
-		this.add(imagenFondoNivel);
-		
+		this.add(imagenFondoNivel, BorderLayout.CENTER);
+		configurarPanelInfo();
 		
 	}
+	
+	private void configurarPanelInfo(){
+		JPanel panelInfo = new JPanel();
+		Font pixelFont = FontLoader.loadPixelFont(36f);
+		panelInfo.setBackground(Color.black);
+		panelInfo.setPreferredSize(new Dimension(800, 50));
+		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
+		//controladorVistas.getControlador().
+		JLabel labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
+		labelVida.setFont(pixelFont);
+		labelVida.setForeground(Color.white);
+		panelInfo.add(labelVida);
+		this.add(panelInfo, BorderLayout.NORTH);
+	}
+	
 	public Observer incorporarElemento(ElementoLogico elementoLogico) {
 		ObserverGrafico observerGrafico = new ObserverGrafico(elementoLogico);
 		observerGrafico.setBounds(elementoLogico.getX(), elementoLogico.getY(), 600, 300);
@@ -54,7 +78,41 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		
 	}
 	
- 
-	 
-}
+	public void setVida(int v) {
+		vidas = v;
+	}
+	
+	public void setPuntaje(int p) {
+		puntaje = p;
+	}
+	
+	public void setVelocidad(int v) {
+		velocidad= v;
+	}
+	
+	private class FontLoader {
 
+	    public static Font loadPixelFont(float size){
+	    	try {
+	            // 1. Obtener el InputStream del recurso (misma técnica que la imagen)
+	            InputStream is = FontLoader.class.getResourceAsStream("/Recursos/ARCADECLASSIC.TTF");
+	            
+	            if (is == null) {
+	                System.err.println("Error: Archivo de fuente no encontrado en /Recursos/ARCADECLASSIC.TTF");
+	                return new Font("Monospaced", Font.PLAIN, (int) size); // Fuente de respaldo
+	            }
+
+	            // 2. Crear la fuente a partir del InputStream
+	            Font baseFont = Font.createFont(Font.TRUETYPE_FONT, is);
+	            
+	            // 3. Crear una nueva fuente a un tamaño específico
+	            return baseFont.deriveFont(Font.PLAIN, size);
+
+	        } catch (IOException | FontFormatException e) {
+	            e.printStackTrace();
+	            // Retornar una fuente de respaldo en caso de error
+	            return new Font("Monospaced", Font.PLAIN, (int) size);
+	        }
+	    }
+	}
+}
