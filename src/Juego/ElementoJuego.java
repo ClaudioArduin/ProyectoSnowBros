@@ -52,9 +52,7 @@ public abstract class ElementoJuego implements  Colisionable, ElementoLogico{
 	  public void notificarObserver() {
 		  observer.actualizar();
 	  }
-	  
-	public Rectangle getBounds() {
-        return new Rectangle(x, y, ancho, alto);
-    }
-
+	  public Rectangle getBounds() {
+	        return new Rectangle(x, y, ancho, alto);
+		}
 }
