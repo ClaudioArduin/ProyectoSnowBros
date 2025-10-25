@@ -56,7 +56,7 @@ public class HiloParaBro extends Thread {
             nivel.verificarColisiones();
             
             try {
-                Thread.sleep(60);
+                Thread.sleep(50);
                 
             } catch (InterruptedException e) {
                 e.printStackTrace();
