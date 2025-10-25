@@ -1,6 +1,7 @@
 package Personajes;
 
 import Fabricas.Ropero;
+import Juego.Colisionable;
 import Juego.Colisionador;
 import Plataforma.Plataforma;
 
@@ -18,22 +19,62 @@ public class Kamakichi extends Jefe{
 		throw new UnsupportedOperationException("Unimplemented method 'mover'");
 	}
 
-	@Override
-	public void chocar(Bro bro) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'chocar'");
-	}
 
 	@Override
-	public void chocar(Plataforma plataforma) {
+	public void chocar(Colisionable colisionable) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'chocar'");
+		
 	}
 
+
 	@Override
-	public void afectar(Colisionador colisionador) {
+	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'afectar'");
+		
 	}
+
+
+	@Override
+	public void afectar(TrollAmarillo b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void afectar(TrollRojo b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void afectar(Calabaza b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void afectar(RanaDeFuego b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void afectar(Fantasma b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void afectar(Jefe b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	
 
 }

@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import javax.swing.AbstractAction;
 import javax.swing.JFrame;
 
+import Juego.ElementoJuego;
 import Juego.ElementoLogico;
 import Juego.ModoDeJuego;
 import Juego.Nivel;
@@ -152,11 +153,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public ControladorJuego getControlador() {
 		return miControladorJuego;
 	}
-<<<<<<< HEAD
 
-	
-
-=======
 	public void setVida(int v) { panelNivel.setVida(v);	}
 	
 	public void setPuntaje(int p) {
@@ -166,6 +163,11 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public void setVelocidad(int v) {
 		panelNivel.setVelocidad(v);
 	}
->>>>>>> branch 'Recursos' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
+
+	@Override
+	public void eliminarme(ElementoJuego elemento) {
+		panelNivel.eliminarme(elemento);
+		
+	}
 		
 }

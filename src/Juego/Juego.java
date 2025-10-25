@@ -31,7 +31,7 @@ public class Juego implements ControladorJuego{
 	
 	public void iniciarPartida() {
 		generador = new GeneradorDeNivel();
-		nivelActual = generador.generarNivel1(miFabrica);
+		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarObservers();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
@@ -73,19 +73,18 @@ public class Juego implements ControladorJuego{
 		
 	}
 
-	@Override
+
 	public Nivel getNivel() {
 		return nivelActual;
 	}
 
-<<<<<<< HEAD
+
 	public void setSaltando(Boolean b) {
 		nivelActual.saltar(b); 
 		
 	}
 
-}
-=======
+
 	public void setVida(int v) {
 		controladorGrafica.setVida(v);
 	}
@@ -97,5 +96,8 @@ public class Juego implements ControladorJuego{
 	public void setVelocidad(int v) {
 		controladorGrafica.setVelocidad(v);
 	}
+	
+	public void eliminarme(ElementoJuego elemento) {
+		controladorGrafica.eliminarme(elemento);
+	}
 } 
->>>>>>> branch 'Recursos' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git

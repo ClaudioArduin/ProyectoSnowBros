@@ -46,6 +46,9 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 	  public void setAncho(int ancho) {
 		  this.ancho = ancho;
 	  }
+	  public void setNivel(Nivel nivel) {
+		  miNivel = nivel;
+	  }
 	  public Ropero getRopero() {
 		  return miEstilo;
 	  } 
@@ -68,5 +71,13 @@ public abstract class ElementoJuego implements Colisionable, ElementoLogico{
 		
 		public void setVelocidad(int v) {
 			miJuego.setVelocidad(v);
+		}
+		
+		public void setJuego(Juego j) {
+			miJuego= j;
+		}
+		
+		public Observer getObserver() {
+			return observer;
 		}
 }

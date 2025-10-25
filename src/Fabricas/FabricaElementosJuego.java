@@ -2,6 +2,7 @@ package Fabricas;
 
 import Personajes.*;
 import Plataforma.*;
+import PowerUps.Azul;
 import Obstaculos.*;
 import Proyectil.*;
 
@@ -15,7 +16,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 
 	public Bro crearBro(int x,int y) {
 		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
-		Bro nuevoBro = new Bro(x, y, 50, 50, roperoParaEsteBro);
+		Bro nuevoBro = new Bro(x, y, 50, 50, roperoParaEsteBro); 
 		return nuevoBro;
 	} 
 	
@@ -100,5 +101,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public DisparoBomba crearDisparoBomba(int x, int y) {
 		DisparoBomba disparo = new DisparoBomba(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba());
 		return disparo;
+	}
+	
+	public Azul crearPoweUpAzul(int x, int y) {
+		Azul azul = new Azul(x, y, 20, 20, fabricaDeRoperos.crearRoperoAzul());
+		return azul;
 	}
 }

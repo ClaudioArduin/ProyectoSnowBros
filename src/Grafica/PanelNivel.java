@@ -2,6 +2,7 @@ package Grafica;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,6 +15,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Juego.ElementoJuego;
 import Juego.ElementoLogico;
 import Juego.Nivel;
 import Personajes.Bro;
@@ -88,6 +90,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	public void setVelocidad(int v) {
 		velocidad= v;
+	}
+	
+	public void eliminarme(ElementoJuego elemento) {
+		imagenFondoNivel.remove((Component)elemento.getObserver());
+		imagenFondoNivel.repaint();
 	}
 	
 	private class FontLoader {

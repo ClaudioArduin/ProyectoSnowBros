@@ -35,7 +35,7 @@ public class Nivel {
 		misEnemigos.addLast(e);
 		elementosDeJuego.addLast(e);
 		misMovibles.addLast(e);
-		misEstaticos.addLast(e);
+
 	}
 
 	public void agregarElemento(ElementoJuego e) {
@@ -45,6 +45,10 @@ public class Nivel {
 	public void agregarMovible(Movible m) {
 		misMovibles.addLast(m);
 		elementosDeJuego.addLast((ElementoJuego) m);
+	}
+	
+	public void eliminarElemento(ElementoJuego e) {
+		elementosDeJuego.remove(e); 
 	}
 	
 	public void agregarBro(Bro b) {

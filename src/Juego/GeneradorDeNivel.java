@@ -15,13 +15,14 @@ import Personajes.TrollRojo;
 import Plataforma.PlataformaEstatica;
 import Plataforma.PlataformaMovil;
 import Plataforma.PlataformaQuebradiza;
+import PowerUps.Azul;
 
 public class GeneradorDeNivel {
 
 	
 	public GeneradorDeNivel() {
 	}
-	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos) { 
+	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos, Juego j) { 
 	        Nivel nuevoNivel = new Nivel();
 	        //leemos el archivo txt.
 	        InputStream inputStream = getClass().getResourceAsStream("/Recursos/Niveles/Nivel_Uno.txt");
@@ -47,12 +48,14 @@ public class GeneradorDeNivel {
 	                    // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
 	                	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
 	                    nuevoNivel.agregarEnemigo(trollRojo);
+	                   // trollRojo.setJuego(j);
 	                    //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
 	                    break;
 	                
 	                case "TROLL_AMARILLO":
 	                	TrollAmarillo trollAmarillo= fabricaDeElementos.crearTrollAmarillo(x, y);
 	                    nuevoNivel.agregarEnemigo(trollAmarillo);
+	                    //trollRojo.setJuego(j)
 	                    break;
 	                
 	                case "RANA_DE_FUEGO":
@@ -75,6 +78,7 @@ public class GeneradorDeNivel {
 	                case "ESTATICA":
 	                	PlataformaEstatica estatica= fabricaDeElementos.crearPlataformaEstatica(x, y);
 	                    nuevoNivel.agregarElemento(estatica);
+	                    estatica.setNivel(nuevoNivel);
 						break;
 	                 
 	                case "PARED": 
@@ -87,10 +91,16 @@ public class GeneradorDeNivel {
 	                	
 	                    Bro bro = fabricaDeElementos.crearBro(x, y);
 	                    nuevoNivel.agregarBro(bro);
+	                    bro.setNivel(nuevoNivel);
 	                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
 	                    break;
-	                
-	               }//switch
+	                case "AZUL" : 
+	                	Azul azul = fabricaDeElementos.crearPoweUpAzul(x, y);
+	                	nuevoNivel.agregarElemento(azul);
+	                	azul.setNivel(nuevoNivel);
+	                	azul.setJuego(j);
+	                	break;
+	               }//switch 
 	            }//while
             
 	        return nuevoNivel;

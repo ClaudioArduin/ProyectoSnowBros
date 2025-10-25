@@ -1,5 +1,6 @@
 package Grafica;
 
+import Juego.ElementoJuego;
 import Juego.ElementoLogico;
 import Juego.Nivel;
 
@@ -12,6 +13,7 @@ public interface ControladorGrafica {
 	public void mostrarPanelDominio();
 	public void mostrarPanelModoJuego();
 	public Observer registrarElemento(ElementoLogico elementoLogico);
+	public void eliminarme(ElementoJuego elemento);
 
 	public void setVida(int v);
 	

@@ -11,6 +11,7 @@ import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
 public class Azul extends PowerUp {
+	protected int velocidadAgregado = 7;
 
 	public Azul(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
@@ -21,7 +22,9 @@ public class Azul extends PowerUp {
 
 	@Override
 	public void afectar(Bro b) {
-		// TODO Auto-generated method stub
+		b.setVelocidad(velocidadAgregado);
+		miNivel.eliminarElemento(this);
+		miJuego.eliminarme(this);
 		
 	}
 
