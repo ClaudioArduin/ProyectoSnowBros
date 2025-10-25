@@ -23,7 +23,7 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoTrollRojo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.jpg");
+		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
 		//aca llenamos el mapeo.
 		
 		return new Ropero(retornar, 0);

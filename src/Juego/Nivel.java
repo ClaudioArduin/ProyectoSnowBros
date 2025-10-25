@@ -26,25 +26,7 @@ public class Nivel {
 		hiloMovibles = new HiloMovibles();
 		 
 	}
-	/* COMENTO PQ CREO QUE SOLO DEBE HABER UN HILO SINO ES ASI POR LAS DUDAS DEJO LO DE SANTI 1/2
-	public void agregarMovibleHilo(Movible m) {
-		hiloMovibles.agregar(m);
-	}
 	
-	public void agregarPlataformaMovilHilo(PlataformaMovil m) {
-		hiloPlataformas.agregar(m);
-	}
-	
-	public void agergarBroHilo(Bro bro) {
-		hiloBro.agregar(bro);
-	}
-	
-	public void iniciarHilos() {
-		hiloBro.start();
-		hiloPlataformas.start();
-		hiloMovibles.start();
-	}
-	*/
 	public void iniciarHilos() {
 		hiloBro.agregar(this);
 		hiloBro.start();
@@ -66,9 +48,6 @@ public class Nivel {
 		misMovibles.addLast(m);
 		elementosDeJuego.addLast((ElementoJuego) m);
 	}
-	public void agregarElementoEstatico(ElementoJuego e) {
-		elementosDeJuego.addLast(e);
-	}
 	
 	public void agregarBro(Bro b) {
 		bro = b;	
@@ -77,18 +56,14 @@ public class Nivel {
 	public Bro getBro() {
 		return bro;
 	}
-	
-	public void moverAbajo(boolean b) {
-		bro.moverAbajo(b);
-	}
-	public void moverArriba(boolean b) {
-		bro.moverArriba(b);
-	}
 	public void moverIzquierda(boolean b) {
 		bro.moverIzquierda(b);
 	}
 	public void moverDerecha(boolean b) {
 		bro.moverDerecha(b);
+	}
+	public void saltar(Boolean b) {
+		bro.saltar(b);
 	}
 	
 	public LinkedList<ElementoJuego> getElementosJuego(){
@@ -101,18 +76,30 @@ public class Nivel {
 		return misEnemigos;
 	}
 	public void verificarColisiones() {
-        Bro bro = getBro();
-        if (bro == null) return; 
-
-        Rectangle broBounds = bro.getBounds();
-
-        
-        for (ElementoJuego estatico : elementosDeJuego) {
-        if (broBounds.intersects(estatico.getBounds())) {
-             
-            bro.afectar((Colisionador) estatico); // el Bro es el visitado y será modificado por el visitor
-        }
+        verificarColisionBro();
+        verificarColisionEnemigo();
 	}
 	
-}
+	private void verificarColisionBro() {
+		boolean estaSobrePlataforma = false;
+		for (ElementoJuego elemento : elementosDeJuego) {
+        	if (bro.getBounds().intersects(elemento.getBounds())) {
+        		bro.chocar(elemento);
+        		estaSobrePlataforma= true;
+        	} 
+		}
+		bro.setEnSuelo(estaSobrePlataforma);
+	}
+	
+	public void verificarColisionEnemigo(){
+		for(Enemigo e: misEnemigos) {
+			Rectangle boundsEnemigo = e.getBounds();
+			for (ElementoJuego elemento : elementosDeJuego) {
+				if (boundsEnemigo.intersects(elemento.getBounds())) {
+					e.chocar(elemento);
+				}
+			}
+		}
+	}
+	
 }

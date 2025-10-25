@@ -5,12 +5,13 @@ import java.util.LinkedList;
 
 import Fabricas.*;
 import Grafica.ControladorGrafica;
+import Grafica.ControladorJuego;
 import Grafica.Observer;
 import Grafica.ObserverGrafico;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class Juego implements ControladorJuego, Grafica.ControladorJuego{
+public class Juego implements ControladorJuego{
 	
 	protected Ranking [] misRanking;
 	protected ModoDeJuego modoActual;
@@ -48,49 +49,34 @@ public class Juego implements ControladorJuego, Grafica.ControladorJuego{
 		}
 		
 	}
-	@Override
-	public void controlarMovimiento() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 	
 	public void registrarObservers() {
 		LinkedList<ElementoJuego> elementosDeJuego; 
 		elementosDeJuego=nivelActual.getElementosJuego();
 		for(ElementoJuego elem:elementosDeJuego) {
-			Observer observerElem=controladorGrafica.registrarElemento(elem);
+			controladorGrafica.registrarElemento(elem);
 		}
-		Observer observerJugador = controladorGrafica.registrarElemento(nivelActual.getBro());
+		controladorGrafica.registrarElemento(nivelActual.getBro());
 		
 	}
 
-	@Override
-	public void setMoviendoArriba(boolean b) {
-		nivelActual.moverArriba(b);
-		
-	}
-
-	@Override
-	public void setMoviendoAbajo(boolean b) {
-		nivelActual.moverAbajo(b);
-		
-	}
-
-	@Override
+	
 	public void setMoviendoDerecha(boolean b) {
 		nivelActual.moverDerecha(b);
 		
 	}
 
-	@Override
+
 	public void setMoviendoIzquierda(boolean b) {
 		nivelActual.moverIzquierda(b);
 		
 	}
-	
-	
+
+
+	public void setSaltando(Boolean b) {
+		nivelActual.saltar(b); 
+		
+	}
+
 }
-
-	
-
-

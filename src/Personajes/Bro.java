@@ -1,84 +1,108 @@
 package Personajes;
 
-
 import java.util.LinkedList;
-
-import javax.swing.ImageIcon;
-
 import Fabricas.Ropero;
+import Juego.Colisionable;
 import Juego.Colisionador;
-import Juego.Movible;
-import Plataforma.Plataforma;
 
-public class Bro extends Personaje{
-	protected int puntaje, vidas, velocidadX, velocidadY;
-	protected LinkedList<Efecto> efectos;
-	protected InfoJugador miInformacion;
-	protected boolean movimientoDerecha;
-	protected boolean movimientoIzquierda;
-	protected boolean movimientoArriba;
-	protected boolean movimientoAbajo;
-	
-	public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x,y,alto,ancho,ropero);
-		this.puntaje = 0;// como asocio esto con info jugador
-		this.vidas = 0;
-		velocidadX = 5;
-		velocidadY = 5;// como asocio esto con info jugador
-	
-	} 
-	public void moverDerecha(boolean b) {
-		movimientoDerecha = b;
-	}
+public class Bro extends Personaje {
+    protected int puntaje, vidas;
+    protected int velocidadX;
+    protected float velocidadY;
+    protected LinkedList<Efecto> efectos;
+    protected InfoJugador miInformacion;
 
-	public void moverIzquierda(boolean b) {
-		movimientoIzquierda = b;
-	}
-	
-	public void moverArriba(boolean b) {
-		movimientoArriba = b;
-	}
-	
-	public void moverAbajo(boolean b) {
-		movimientoAbajo = b;
-	}
+    protected boolean movimientoDerecha;
+    protected boolean movimientoIzquierda;
+    protected boolean saltando;
 
-	public void mover() {
-		if (movimientoArriba){ 
-			y -= velocidadY;
-			
-		}
-	    if (movimientoAbajo) y += velocidadY;
-	    if (movimientoIzquierda) x -= velocidadX;
-	    if (movimientoDerecha) x += velocidadX;
+    protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
+    protected static final float IMPULSO_SALTO = -20; // velocidad hacia arriba
+    protected static final int VELOCIDAD_MOV = 8;     // velocidad horizontal
+    protected boolean enSuelo;
 
-	    // Opcional: límites de la pantalla
-	    if (x < 0) x = 0;
-	    if (y < 0) y = 0;
-	    if (x + ancho > 800) x = 800 - ancho;
-	    if (y + alto > 600) y = 600 - alto;
-		
-	}
+    public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
+        super(x, y, alto, ancho, ropero);
+        this.puntaje = 0;
+        this.vidas = 3;
+        this.velocidadY = 0;
+        this.enSuelo = false;
+    }
 
-	public void noCaer(){
-		y -= 5;
-	}
-  
-	@Override
-	public void chocar(Bro bro) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'chocar'");
-	}
-	@Override
-	public void chocar(Plataforma plataforma) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'chocar'");
-	}
-	@Override
-	public void afectar(Colisionador colisionador) {
-		colisionador.chocar(this);
-	} 
-	
-	
-	
+    public void moverDerecha(boolean b) {
+        movimientoDerecha = b;
+    }
+
+    public void moverIzquierda(boolean b) {
+        movimientoIzquierda = b;
+    }
+
+    public void saltar(boolean b) {
+        saltando = b;
+    }
+
+    public void mover() {
+        //Movimiento lateral
+        if (movimientoIzquierda) {
+            velocidadX = -VELOCIDAD_MOV;
+        } else if (movimientoDerecha) {
+            velocidadX = VELOCIDAD_MOV;
+        } else {
+            velocidadX = 0;
+        }
+
+        x += velocidadX;
+
+        //Salto
+        if (saltando && enSuelo) {
+            velocidadY = IMPULSO_SALTO;
+            enSuelo = false;
+        }
+
+        controlarCaida();
+
+        //Límites de la pantalla
+        if (x < 0) x = 0;
+        if (x + ancho > 780) x = 780 - ancho;
+        if (y + alto > 550) {
+            y = 550 - alto;
+            enSuelo = true;
+            velocidadY = 0;
+        }
+    }
+
+    public void controlarCaida() {
+        // aplica gravedad solo si no está en el suelo
+        if (!enSuelo) {
+            velocidadY += GRAVEDAD;
+            if (velocidadY > 15) velocidadY = 15;
+            y += velocidadY;
+        }
+    }
+
+    public void setEnSuelo(boolean b) {
+        enSuelo = b;
+        if (b) {
+            velocidadY = 0;
+        }
+    }
+
+    public void chocar(Colisionable c) {
+        c.afectar(this);
+    }
+
+    @Override
+    public void afectar(Bro b) {}
+    @Override
+    public void afectar(TrollAmarillo b) {}
+    @Override
+    public void afectar(TrollRojo b) {}
+    @Override
+    public void afectar(Calabaza b) {}
+    @Override
+    public void afectar(RanaDeFuego b) {}
+    @Override
+    public void afectar(Fantasma b) {}
+    @Override
+    public void afectar(Jefe b) {}
 }

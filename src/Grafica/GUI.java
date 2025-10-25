@@ -154,5 +154,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		return miControladorJuego;
 	}
 
+	
+
 		
 }

@@ -1,32 +1,61 @@
 package Plataforma;
 
 import Fabricas.Ropero;
+import Juego.Colisionable;
 import Juego.Colisionador;
 import Personajes.Bro;
+import Personajes.Calabaza;
+import Personajes.Fantasma;
+import Personajes.Jefe;
+import Personajes.RanaDeFuego;
+import Personajes.TrollAmarillo;
+import Personajes.TrollRojo;
 
 
-public class PlataformaEstatica  extends Plataforma implements Colisionador {
+public class PlataformaEstatica  extends Plataforma  {
 
 	public PlataformaEstatica(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
 	}
 
-	@Override 
-	public void afectar(Colisionador colisionador) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'afectar'");
+	@Override
+	public void afectar(Bro b) {
+		
 	}
 
 	@Override
-	public void chocar(Bro bro) {
-		bro.noCaer();
+	public void afectar(TrollAmarillo b) {
+		// TODO Auto-generated method stub
+		
 	}
 
 	@Override
-	public void chocar(Plataforma plataforma) {
+	public void afectar(TrollRojo b) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'chocar'");
+		
 	}
 
+	@Override
+	public void afectar(Calabaza b) {
+		// TODO Auto-generated method stub
+		
+	}
 
+	@Override
+	public void afectar(RanaDeFuego b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void afectar(Fantasma b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void afectar(Jefe b) {
+		// TODO Auto-generated method stub
+		
+	}
 }

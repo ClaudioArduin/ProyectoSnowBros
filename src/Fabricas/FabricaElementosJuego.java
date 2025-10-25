@@ -20,31 +20,31 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	
 	public TrollRojo crearTrollRojo(int x, int y) {
 		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
-		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 3, 3, roperoParaTrollRojo);
+		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 50, 50, roperoParaTrollRojo);
 		return nuevoTrollRojo;
 	}
 	
 	public TrollAmarillo crearTrollAmarillo(int x, int y) {
 		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
-		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 3, 3, roperoParaTrollAmarillo);
+		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 50, 50, roperoParaTrollAmarillo);
 		return nuevoTrollAmarillo;
 	}
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
 		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 3, 3, roperoParaRanaDeFuego);
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 50, 50, roperoParaRanaDeFuego);
 		return nuevoRanaDeFuego;
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
 		Ropero roperoParaCalabaza = fabricaDeRoperos.crearRoperoCalabaza();
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 3, 3, roperoParaCalabaza);
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 50, 50, roperoParaCalabaza);
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
 		Ropero roperoParaFantasma = fabricaDeRoperos.crearRoperoFantasma();
-		Fantasma nuevoFantasma = new Fantasma(x, y, 3, 3, roperoParaFantasma);
+		Fantasma nuevoFantasma = new Fantasma(x, y, 50, 50, roperoParaFantasma);
 		return nuevoFantasma;
 	}
 	

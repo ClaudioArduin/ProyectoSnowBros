@@ -22,5 +22,7 @@ public interface ControladorVistas {
 	public void setModoJuego(ModoDeJuego modo);
 	
 	public void iniciarJuego();
+	
 	public ControladorJuego getControlador();
+	
 }

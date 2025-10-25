@@ -75,7 +75,6 @@ public class GeneradorDeNivel {
 	                case "ESTATICA":
 	                	PlataformaEstatica estatica= fabricaDeElementos.crearPlataformaEstatica(x, y);
 	                    nuevoNivel.agregarElemento(estatica);
-	                    nuevoNivel.agregarElementoEstatico(estatica);
 						break;
 	                 
 	                case "PARED": 

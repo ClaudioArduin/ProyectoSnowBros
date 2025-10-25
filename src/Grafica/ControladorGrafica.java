@@ -12,7 +12,7 @@ public interface ControladorGrafica {
 	public void mostrarPanelDominio();
 	public void mostrarPanelModoJuego();
 	public Observer registrarElemento(ElementoLogico elementoLogico);
-
+	
 	
 	
 }
