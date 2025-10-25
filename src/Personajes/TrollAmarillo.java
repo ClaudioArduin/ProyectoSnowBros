@@ -16,7 +16,6 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	@Override
 	public void mover() {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
 	}
 
 

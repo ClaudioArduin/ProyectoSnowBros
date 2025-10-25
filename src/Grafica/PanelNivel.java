@@ -22,8 +22,9 @@ import Personajes.Bro;
 
 public class PanelNivel extends PanelVista implements java.awt.event.KeyListener { 
 
-	protected JLabel imagenFondoNivel;
-	protected int vidas = 3, puntaje = 0000000000, velocidad = 5;
+	protected JLabel imagenFondoNivel, labelVida;
+	protected JPanel panelInfo;
+	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
@@ -40,13 +41,13 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	private void configurarPanelInfo(){
-		JPanel panelInfo = new JPanel();
+		panelInfo = new JPanel();
 		Font pixelFont = FontLoader.loadPixelFont(36f);
 		panelInfo.setBackground(Color.black);
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
 		//controladorVistas.getControlador().
-		JLabel labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
+		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
 		labelVida.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
 		panelInfo.add(labelVida);
@@ -82,14 +83,22 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	public void setVida(int v) {
 		vidas = v;
+		actualizarPanelInfo();
 	}
 	
 	public void setPuntaje(int p) {
 		puntaje = p;
+		actualizarPanelInfo();
 	}
 	
 	public void setVelocidad(int v) {
 		velocidad= v;
+		actualizarPanelInfo();
+	}
+	public void actualizarPanelInfo() {
+        String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
+        
+        labelVida.setText(nuevoTexto);
 	}
 	
 	public void eliminarme(ElementoJuego elemento) {

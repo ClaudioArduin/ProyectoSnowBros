@@ -18,14 +18,12 @@ public class Azul extends PowerUp {
 		// TODO Auto-generated constructor stub
 	}
 
-	
-
 	@Override
 	public void afectar(Bro b) {
 		b.setVelocidad(velocidadAgregado);
-		miNivel.eliminarElemento(this);
+		miNivel.agregarAListaParaEliminarElementos(this);
 		miJuego.eliminarme(this);
-		
+		miJuego.setVelocidad(b.getVelocidad());
 	}
 
 	@Override

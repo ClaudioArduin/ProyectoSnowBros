@@ -18,7 +18,7 @@ public class Bro extends Personaje {
 
     protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
     protected static final float IMPULSO_SALTO = -20; // velocidad hacia arriba
-    protected static  int VELOCIDAD_MOV = 8;     // velocidad horizontal
+    protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
     protected boolean enSuelo;
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -92,7 +92,7 @@ public class Bro extends Personaje {
     }
     
     public void setVelocidad(int velocidad) {
-    	VELOCIDAD_MOV += velocidad; 
+    	VELOCIDAD_MOV += velocidad;
     }
 
     public void chocar(Colisionable c) {

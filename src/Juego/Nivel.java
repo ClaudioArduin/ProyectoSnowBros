@@ -11,6 +11,7 @@ public class Nivel {
 	protected LinkedList<ElementoJuego> elementosDeJuego; 
 	protected LinkedList<Movible> misMovibles; 
 	protected LinkedList<Enemigo> misEnemigos;
+	protected LinkedList<ElementoJuego> listaParaEliminarElementos;
 	protected HiloParaBro hiloBro;
 	protected HiloPlataformaMovil hiloPlataformas;
 	protected HiloMovibles hiloMovibles;
@@ -28,6 +29,9 @@ public class Nivel {
 	public void iniciarHilos() {
 		hiloBro.agregar(this);
 		hiloBro.start();
+	}
+	public void agregarAListaParaEliminarElementos(ElementoJuego e) {
+		listaParaEliminarElementos.addLast(e);
 	}
 
 	
@@ -48,7 +52,21 @@ public class Nivel {
 	}
 	
 	public void eliminarElemento(ElementoJuego e) {
-		elementosDeJuego.remove(e); 
+		elementosDeJuego.remove(e);
+		hiloBro.eliminarElemento(e);
+	}
+	public void eliminarMovible(Movible m) {
+		misMovibles.remove(m);
+		elementosDeJuego.remove(m);
+		hiloBro.eliminarElemento((ElementoJuego) m);
+		hiloBro.eliminarMovible(m);
+	}
+	public void eliminarEnemigo(Enemigo m) {
+		misMovibles.remove(m);
+		elementosDeJuego.remove(m);
+		misEnemigos.remove(m);
+		hiloBro.eliminarElemento((ElementoJuego) m);
+		hiloBro.eliminarMovible(m);
 	}
 	
 	public void agregarBro(Bro b) {

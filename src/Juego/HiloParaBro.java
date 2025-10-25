@@ -20,6 +20,14 @@ public class HiloParaBro extends Thread {
         this.elementosMovibles = nivel.getMisMovibles();
         this.nivel = nivel; 
     }
+    public void eliminarElemento(ElementoJuego e) {
+    	elementosDeJuego.remove(e);
+    }
+    
+    public void eliminarMovible(Movible m) {
+    	elementosMovibles.remove(m);
+    	elementosDeJuego.remove(m);
+    }
     @Override
     public void run() {
         while (true) {  
@@ -35,7 +43,7 @@ public class HiloParaBro extends Thread {
             nivel.verificarColisiones();
             
             try {
-                Thread.sleep(50);
+                Thread.sleep(70);
                 
             } catch (InterruptedException e) {
                 e.printStackTrace();

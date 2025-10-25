@@ -92,6 +92,7 @@ public class GeneradorDeNivel {
 	                    Bro bro = fabricaDeElementos.crearBro(x, y);
 	                    nuevoNivel.agregarBro(bro);
 	                    bro.setNivel(nuevoNivel);
+	                    bro.setJuego(j);
 	                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
 	                    break;
 	                case "AZUL" : 
