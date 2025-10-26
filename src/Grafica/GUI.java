@@ -118,13 +118,11 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 
 	@Override
 	public void registrarControladorJuego() {
-		// TODO Auto-generated method stub
 		refrescar();
 	}
 
 	@Override
 	public void setModoJuego(ModoDeJuego modo) {
-		// TODO Auto-generated method stub
 		refrescar();
 		
 	}
@@ -154,7 +152,9 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		return miControladorJuego;
 	}
 
-	public void setVida(int v) { panelNivel.setVida(v);	}
+	public void setVida(int v) { 
+		panelNivel.setVida(v);	
+	}
 	
 	public void setPuntaje(int p) {
 		panelNivel.setPuntaje(p);
@@ -167,7 +167,6 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	@Override
 	public void eliminarme(ElementoJuego elemento) {
 		panelNivel.eliminarme(elemento);
-		
 	}
 		
 }

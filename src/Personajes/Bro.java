@@ -11,6 +11,7 @@ public class Bro extends Personaje {
     protected float velocidadY;
     protected LinkedList<Efecto> efectos;
     protected InfoJugador miInformacion;
+    protected int danio = 200;
 
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;
@@ -93,6 +94,21 @@ public class Bro extends Personaje {
     
     public void setVelocidad(int velocidad) {
     	VELOCIDAD_MOV += velocidad;
+    }
+    
+    public int getDanio() {
+    	return danio;
+    }
+    
+    public void setDanio(int d) {
+    	danio += d;
+    }
+    public int getVida() {
+    	return vidas;
+    }
+    
+    public void disminuirVida() {
+    	vidas -- ;
     }
 
     public void chocar(Colisionable c) {

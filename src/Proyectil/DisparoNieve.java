@@ -29,8 +29,7 @@ public class DisparoNieve extends Proyectil{
 
 	@Override
 	public void afectar(Bro b) {
-		// TODO Auto-generated method stub
-		
+	
 	}
 
 	@Override

@@ -131,7 +131,11 @@ public class FabricaRopero {
 	public Ropero crearRoperoAzul() {
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_azul.png");
-		//llenar el mapeo
+		return new Ropero(retornar, 0);
+	}
+	public Ropero crearRoperoRojo() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_roja.png");
 		return new Ropero(retornar, 0);
 	}
 }

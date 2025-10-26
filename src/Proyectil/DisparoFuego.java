@@ -29,8 +29,10 @@ public class DisparoFuego extends Proyectil{
 
 	@Override
 	public void afectar(Bro b) {
-		// TODO Auto-generated method stub
-		
+		b.disminuirVida();
+		miNivel.agregarAListaParaEliminarElementos(this);
+		miJuego.eliminarme(this);
+		miJuego.setVida(b.getVida());
 	}
 
 	@Override

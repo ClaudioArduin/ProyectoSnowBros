@@ -7,15 +7,10 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 import Fabricas.FabricaElementosJuego;
-import Obstaculos.Pared;
-import Personajes.Bro;
-import Personajes.RanaDeFuego;
-import Personajes.TrollAmarillo;
-import Personajes.TrollRojo;
-import Plataforma.PlataformaEstatica;
-import Plataforma.PlataformaMovil;
-import Plataforma.PlataformaQuebradiza;
-import PowerUps.Azul;
+import Obstaculos.*;
+import Personajes.*;
+import Plataforma.*;
+import PowerUps.*;
 
 public class GeneradorDeNivel {
 
@@ -96,10 +91,16 @@ public class GeneradorDeNivel {
 	                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
 	                    break;
 	                case "AZUL" : 
-	                	Azul azul = fabricaDeElementos.crearPoweUpAzul(x, y);
+	                	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y);
 	                	nuevoNivel.agregarElemento(azul);
 	                	azul.setNivel(nuevoNivel);
 	                	azul.setJuego(j);
+	                	break;
+	                case "ROJO" : 
+	                	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y);
+	                	nuevoNivel.agregarElemento(rojo);
+	                	rojo.setNivel(nuevoNivel);
+	                	rojo.setJuego(j);
 	                	break;
 	               }//switch 
 	            }//while

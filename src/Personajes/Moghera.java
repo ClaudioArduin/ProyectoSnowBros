@@ -19,53 +19,34 @@ public class Moghera extends Jefe{
 	}
 
 	@Override
-	public void chocar(Colisionable colisionable) {
-		// TODO Auto-generated method stub
-		
+	public void chocar(Colisionable c) {
+		c.afectar(this);
 	}
 
 	@Override
 	public void afectar(Bro b) {
-		// TODO Auto-generated method stub
-		
+		b.disminuirVida();
+		miNivel.agregarAListaParaEliminarElementos(this);
+		miJuego.eliminarme(this);
+		miJuego.setVida(b.getVida());
 	}
 
 	@Override
-	public void afectar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void afectar(TrollAmarillo b) {}
 
 	@Override
-	public void afectar(TrollRojo b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void afectar(TrollRojo b) {}
 
 	@Override
-	public void afectar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void afectar(Calabaza b) {}
 
 	@Override
-	public void afectar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void afectar(RanaDeFuego b) {}
 
 	@Override
-	public void afectar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void afectar(Fantasma b) {}
 
 	@Override
-	public void afectar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
-
-
+	public void afectar(Jefe b) {}
 
 }
