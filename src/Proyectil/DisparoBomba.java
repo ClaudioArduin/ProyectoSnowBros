@@ -1,6 +1,7 @@
 package Proyectil;
 
 import Fabricas.Ropero;
+import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
@@ -29,7 +30,7 @@ public class DisparoBomba extends Proyectil{
 	@Override
 	public void afectar(Bro b) {
 		b.disminuirVida();
-		miNivel.agregarAListaParaEliminarElementos(this);
+		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVida());
 	}

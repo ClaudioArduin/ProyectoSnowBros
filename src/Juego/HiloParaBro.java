@@ -29,7 +29,7 @@ public class HiloParaBro extends Thread {
     	elementosDeJuego.remove(m);
     }
     @Override
-    public void run() {
+    public void run() { 
         while (true) {  
             for (ElementoJuego e : elementosDeJuego) {
                 e.notificarObserver();
@@ -41,7 +41,7 @@ public class HiloParaBro extends Thread {
                 e.notificarObserver();
             }
             nivel.verificarColisiones();
-            
+            nivel.eliminarPendientes();
             try {
                 Thread.sleep(70);
                 

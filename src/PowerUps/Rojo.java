@@ -2,6 +2,7 @@ package PowerUps;
 
 import Fabricas.Ropero;
 import Juego.Colisionador;
+import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
@@ -21,7 +22,7 @@ public class Rojo extends PowerUp{
 	@Override
 	public void afectar(Bro b) {
 		b.setDanio(100);
-		miNivel.agregarAListaParaEliminarElementos(this);
+		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
 		// System.out.println(b.getDanio());
 	}

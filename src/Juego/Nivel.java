@@ -1,17 +1,18 @@
 package Juego;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
 import Plataforma.PlataformaMovil;
 import java.awt.Rectangle;
 public class Nivel {
-	
+	 
 	protected Bro bro;
 	protected LinkedList<ElementoJuego> elementosDeJuego; 
 	protected LinkedList<Movible> misMovibles; 
 	protected LinkedList<Enemigo> misEnemigos;
-	protected LinkedList<ElementoJuego> listaParaEliminarElementos;
+	protected LinkedList<ElementoJuego> paraEliminar;
 	protected HiloParaBro hiloBro;
 	protected HiloPlataformaMovil hiloPlataformas;
 	protected HiloMovibles hiloMovibles;
@@ -20,6 +21,7 @@ public class Nivel {
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
+		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
 		hiloPlataformas = new HiloPlataformaMovil();
 		hiloMovibles = new HiloMovibles();
@@ -30,10 +32,7 @@ public class Nivel {
 		hiloBro.agregar(this);
 		hiloBro.start();
 	}
-	public void agregarAListaParaEliminarElementos(ElementoJuego e) {
-		listaParaEliminarElementos.addLast(e);
-	}
-
+	
 	
 	public void agregarEnemigo(Enemigo e) {
 		misEnemigos.addLast(e);
@@ -69,6 +68,21 @@ public class Nivel {
 		hiloBro.eliminarMovible(m);
 	}
 	
+	public void eliminarPendientes() {
+		for (ElementoJuego e : paraEliminar) {
+            elementosDeJuego.remove(e);
+            misMovibles.remove(e);
+            misEnemigos.remove(e);
+        }
+        paraEliminar.clear();
+	}
+	
+	 public void marcarParaEliminar(ElementoJuego e) {
+	        if (!paraEliminar.contains(e)) {
+	            paraEliminar.add(e);
+	        }
+	    }
+	
 	public void agregarBro(Bro b) {
 		bro = b;	
 	}
@@ -101,25 +115,31 @@ public class Nivel {
 	}
 	
 	private void verificarColisionBro() {
-		boolean estaSobrePlataforma = false;
-		for (ElementoJuego elemento : elementosDeJuego) {
-        	if (bro.getBounds().intersects(elemento.getBounds())) {
-        		bro.chocar(elemento);
-        		estaSobrePlataforma= true;
-        	} 
-		}
-		bro.setEnSuelo(estaSobrePlataforma);
+	    boolean estaSobrePlataforma = false;
+	    Iterator<ElementoJuego> it = elementosDeJuego.iterator();
+	    while (it.hasNext()) {
+	        ElementoJuego elemento = it.next();
+	        if (bro.getBounds().intersects(elemento.getBounds())) {
+	            bro.chocar(elemento);
+	            estaSobrePlataforma = true;
+	        }
+	    }
+	    bro.setEnSuelo(estaSobrePlataforma);
 	}
-	
-	public void verificarColisionEnemigo(){
-		for(Enemigo e: misEnemigos) {
-			Rectangle boundsEnemigo = e.getBounds();
-			for (ElementoJuego elemento : elementosDeJuego) {
-				if (boundsEnemigo.intersects(elemento.getBounds())) {
-					e.chocar(elemento);
-				}
-			}
-		}
+
+	public void verificarColisionEnemigo() {
+	    Iterator<Enemigo> itEnemigos = misEnemigos.iterator();
+	    while (itEnemigos.hasNext()) {
+	        Enemigo e = itEnemigos.next();
+	        Rectangle boundsEnemigo = e.getBounds();
+	        Iterator<ElementoJuego> itElementos = elementosDeJuego.iterator();
+	        while (itElementos.hasNext()) {
+	            ElementoJuego elemento = itElementos.next();
+	            if (boundsEnemigo.intersects(elemento.getBounds())) {
+	                e.chocar(elemento);
+	            }
+	        }
+	    }
 	}
 	
 }

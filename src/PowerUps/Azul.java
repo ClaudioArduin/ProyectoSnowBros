@@ -1,6 +1,7 @@
 package PowerUps;
 
 import Fabricas.Ropero;
+import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
@@ -22,10 +23,10 @@ public class Azul extends PowerUp {
 	public void afectar(Bro b) {
 		b.setVelocidad(velocidadAgregado);
 		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-		miNivel.agregarAListaParaEliminarElementos(this);
 		miJuego.eliminarme(this);
 		miJuego.setVelocidad(b.getVelocidad());
 		miJuego.setPuntaje(b.getPuntaje());
+		miNivel.marcarParaEliminar((ElementoJuego) this);
 	}
 
 	@Override

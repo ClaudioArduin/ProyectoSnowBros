@@ -50,7 +50,7 @@ public class GeneradorDeNivel {
 	                    // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
 	                	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
 	                    nuevoNivel.agregarEnemigo(trollRojo);
-	                   // trollRojo.setJuego(j);
+	                    trollRojo.setJuego(j);
 	                    //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
 	                    break;
 	                

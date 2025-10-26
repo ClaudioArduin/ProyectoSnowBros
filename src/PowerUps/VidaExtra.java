@@ -2,6 +2,7 @@ package PowerUps;
 
 import Fabricas.Ropero;
 import Juego.Colisionador;
+import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
@@ -23,7 +24,7 @@ public class VidaExtra extends PowerUp{
 		// TODO Auto-generated method stub
 		b.setVida(b.getVidas()+1);
 		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-		miNivel.agregarAListaParaEliminarElementos(this);
+		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVidas());
 		miJuego.setPuntaje(b.getPuntaje());
@@ -63,7 +64,4 @@ public class VidaExtra extends PowerUp{
 		// TODO Auto-generated method stub
 		
 	}
-
-	
-
 }
