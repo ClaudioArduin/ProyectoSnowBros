@@ -21,9 +21,13 @@ public class VidaExtra extends PowerUp{
 	@Override
 	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
-		
+		b.setVida(b.getVidas()+1);
+		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
+		miNivel.agregarAListaParaEliminarElementos(this);
+		miJuego.eliminarme(this);
+		miJuego.setVida(b.getVidas());
+		miJuego.setPuntaje(b.getPuntaje());
 	}
-
 	@Override
 	public void afectar(TrollAmarillo b) {
 		// TODO Auto-generated method stub

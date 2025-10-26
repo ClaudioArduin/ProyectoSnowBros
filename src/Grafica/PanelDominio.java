@@ -58,8 +58,7 @@ public class PanelDominio extends PanelVista {
 	private class oyenteBotonAlternativo implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.setDominio(2);;
-			
+			controladorVistas.setDominio(2);
 		}
 	}
 

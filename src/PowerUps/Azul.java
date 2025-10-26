@@ -21,9 +21,11 @@ public class Azul extends PowerUp {
 	@Override
 	public void afectar(Bro b) {
 		b.setVelocidad(velocidadAgregado);
+		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
 		miNivel.agregarAListaParaEliminarElementos(this);
 		miJuego.eliminarme(this);
 		miJuego.setVelocidad(b.getVelocidad());
+		miJuego.setPuntaje(b.getPuntaje());
 	}
 
 	@Override

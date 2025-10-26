@@ -68,7 +68,9 @@ public class PanelModoJuego extends PanelVista{
 	private class oyenteContrarreloj implements ActionListener{
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				
+				ModoDeJuego modo = new Contrareloj();
+				controladorVistas.setModoJuego(modo);
+				controladorVistas.iniciarJuego();
 				
 			}
 	}
@@ -76,7 +78,9 @@ public class PanelModoJuego extends PanelVista{
 	private class oyenteSupervivencia implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-		
+			ModoDeJuego modo = new Supervivencia();
+			controladorVistas.setModoJuego(modo);
+			controladorVistas.iniciarJuego();
 			
 		}
 }

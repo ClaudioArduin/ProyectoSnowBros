@@ -36,10 +36,6 @@ public class Juego implements ControladorJuego{
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 	}
-	
-	public void controlarMovimientoBro(String direccion) {
-		   
-	}
 	public void setDominio(int dominio){
 		if(dominio == 1){
 			miFabrica = new FabricaElementosJuego(new RoperoOriginal());

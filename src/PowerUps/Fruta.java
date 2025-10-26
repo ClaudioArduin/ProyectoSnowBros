@@ -11,7 +11,7 @@ import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
 public class Fruta extends PowerUp{
-
+	protected int puntajeFruta=500;
 	public Fruta(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
@@ -20,7 +20,10 @@ public class Fruta extends PowerUp{
 	@Override
 	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
-		
+		b.setPuntaje(b.getPuntaje()+puntaje+puntajeFruta);
+		miNivel.agregarAListaParaEliminarElementos(this);
+		miJuego.eliminarme(this);
+		miJuego.setPuntaje(b.getPuntaje());
 	}
 
 	@Override

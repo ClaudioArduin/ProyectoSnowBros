@@ -114,6 +114,8 @@ public class Bro extends Personaje {
     public void chocar(Colisionable c) {
         c.afectar(this);
     }
+    public int getVidas() {return vidas;}
+    public int getPuntaje() {return puntaje;}
 
     @Override
     public void afectar(Bro b) {}

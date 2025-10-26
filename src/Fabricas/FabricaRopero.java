@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 public class FabricaRopero {
 	protected String rutaCarpeta;
+	protected int i=0;
 	
 	public FabricaRopero(String ruta) {
 		
@@ -18,6 +19,7 @@ public class FabricaRopero {
 		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando_izq.png"); // pie derecho adelante
 		retornar.put(2, rutaCarpeta+"/Bros/bro_caminando_2_izq.png"); // pie izquierdo adelante
 		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion_izq.png");
+		i++;
 		return new Ropero(retornar, 0);
 	}
 
@@ -52,7 +54,7 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoFantasma() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Fantasma/fantasma_parado.jpg");
+		retornar.put(0, rutaCarpeta+"/Fantasma/fantasma_.png");
 		
 		return new Ropero(retornar, 0);
 	}
@@ -136,6 +138,12 @@ public class FabricaRopero {
 	public Ropero crearRoperoRojo() {
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_roja.png");
+		return new Ropero(retornar, 0);
+	}
+	public Ropero crearRoperoVidaExtra() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		//llenar el mapeo
 		return new Ropero(retornar, 0);
 	}
 }

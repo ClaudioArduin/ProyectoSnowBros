@@ -113,4 +113,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return rojo;
 	}
 
+
+	public VidaExtra crearPowerUpVidaExtra(int x, int y) {
+		// TODO Auto-generated method stub
+		VidaExtra vidaExtra= new VidaExtra(x,y,20,20,fabricaDeRoperos.crearRoperoVidaExtra());
+		return vidaExtra;
+	}
 }

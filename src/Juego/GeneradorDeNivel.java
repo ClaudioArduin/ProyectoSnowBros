@@ -7,10 +7,17 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 import Fabricas.FabricaElementosJuego;
-import Obstaculos.*;
-import Personajes.*;
-import Plataforma.*;
-import PowerUps.*;
+import Obstaculos.Pared;
+import Personajes.Bro;
+import Personajes.RanaDeFuego;
+import Personajes.TrollAmarillo;
+import Personajes.TrollRojo;
+import Plataforma.PlataformaEstatica;
+import Plataforma.PlataformaMovil;
+import Plataforma.PlataformaQuebradiza;
+import PowerUps.Azul;
+import PowerUps.Rojo;
+import PowerUps.VidaExtra;
 
 public class GeneradorDeNivel {
 
@@ -101,6 +108,11 @@ public class GeneradorDeNivel {
 	                	nuevoNivel.agregarElemento(rojo);
 	                	rojo.setNivel(nuevoNivel);
 	                	rojo.setJuego(j);
+	                case "VIDA_EXTRA":
+	                	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y);
+	                	nuevoNivel.agregarElemento(vidaExtra);
+	                	vidaExtra.setNivel(nuevoNivel);
+	                	vidaExtra.setJuego(j);
 	                	break;
 	               }//switch 
 	            }//while

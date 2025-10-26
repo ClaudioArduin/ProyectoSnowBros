@@ -1,5 +1,7 @@
 package Grafica;
 
+import Juego.ModoDeJuego;
+
 public interface ControladorJuego {
 	public void setDominio(int dominio);
 	public void iniciarPartida();
