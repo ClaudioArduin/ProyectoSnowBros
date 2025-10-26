@@ -25,9 +25,10 @@ public class Bro extends Personaje {
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.puntaje = 0;
-        this.vidas = 3;
+        this.vidas = 100;
         this.velocidadY = 0;
         this.enSuelo = false;
+        this.miInformacion = new InfoJugador();
     }
 
     public void moverDerecha(boolean b) {

@@ -8,7 +8,7 @@ public class InfoJugador {
 	protected int vidas;
 	
 	public InfoJugador() {
-		vidas=3;
+		vidas=100;
 	}
 	
 	public void restarVida() { 
