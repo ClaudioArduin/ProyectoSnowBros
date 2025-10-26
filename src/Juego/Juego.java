@@ -21,31 +21,16 @@ public class Juego implements ControladorJuego{
 	protected FabricaElementosJuego miFabrica;
 	
 	public Juego() {
-		
+		misRanking = new Ranking [5];
+		generador = new GeneradorDeNivel();		
 	}
-	
-	public void setControladorGrafica(ControladorGrafica cg) {
-        this.controladorGrafica = cg;
-	}
-	
 	
 	public void iniciarPartida() {
-		generador = new GeneradorDeNivel();
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarObservers();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 	}
-	public void setDominio(int dominio){
-		if(dominio == 1){
-			miFabrica = new FabricaElementosJuego(new RoperoOriginal());
-			}
-		else{
-			miFabrica = new FabricaElementosJuego(new RoperoAlternativo());
-		}
-		
-	}
-	
 	
 	public void registrarObservers() {
 		LinkedList<ElementoJuego> elementosDeJuego; 
@@ -54,32 +39,39 @@ public class Juego implements ControladorJuego{
 			controladorGrafica.registrarElemento(elem);
 		}
 		controladorGrafica.registrarElemento(nivelActual.getBro());
-		
 	}
 
+	public Nivel getNivel() {
+		return nivelActual;
+	}
 	
+	public void setControladorGrafica(ControladorGrafica cg) {
+        this.controladorGrafica = cg;
+	}
+	
+	public void setDominio(int dominio){
+		if(dominio == 1){
+			miFabrica = new FabricaElementosJuego(new RoperoOriginal());
+			}
+		else{
+			miFabrica = new FabricaElementosJuego(new RoperoAlternativo());
+		}
+	}
+
 	public void setMoviendoDerecha(boolean b) {
 		nivelActual.moverDerecha(b);
 		
 	}
-
-
+	
 	public void setMoviendoIzquierda(boolean b) {
 		nivelActual.moverIzquierda(b);
 		
 	}
 
-
-	public Nivel getNivel() {
-		return nivelActual;
-	}
-
-
 	public void setSaltando(Boolean b) {
 		nivelActual.saltar(b); 
 		
 	}
-
 
 	public void setVida(int v) {
 		controladorGrafica.setVida(v);
@@ -95,5 +87,10 @@ public class Juego implements ControladorJuego{
 	
 	public void eliminarme(ElementoJuego elemento) {
 		controladorGrafica.eliminarme(elemento);
+	}
+
+	public void perder() {
+		controladorGrafica.mostrarPanelGameOver();
+		nivelActual = null;		
 	}
 } 
