@@ -17,12 +17,17 @@ public class Fruta extends PowerUp{
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
 	}
-
+	public int getPuntajeFruta() {return puntajeFruta;}
 	@Override
 	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
+<<<<<<< HEAD
 		b.setPuntaje(b.getPuntaje()+puntaje+puntajeFruta);
 		miNivel.marcarParaEliminar((ElementoJuego) this);
+=======
+		b.setPuntaje(b.getPuntaje()+this.getPuntaje()+this.getPuntajeFruta());
+		miNivel.agregarAListaParaEliminarElementos(this);
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		miJuego.eliminarme(this);
 		miJuego.setPuntaje(b.getPuntaje());
 	}
