@@ -28,8 +28,6 @@ public class Fantasma extends Enemigo {
 	@Override
 	public void afectar(Bro b) {
 		b.disminuirVida();
-		miNivel.agregarAListaParaEliminarElementos(this);
-		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVida());
 	}
 

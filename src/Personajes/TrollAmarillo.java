@@ -24,8 +24,6 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	@Override
 	public void afectar(Bro b) {
 		b.disminuirVida();
-		miNivel.agregarAListaParaEliminarElementos(this);
-		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVida());
 	}
 
