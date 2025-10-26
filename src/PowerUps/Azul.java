@@ -1,5 +1,8 @@
 package PowerUps;
 
+import java.util.Timer;
+import java.util.TimerTask;
+
 import Fabricas.Ropero;
 import Juego.ElementoJuego;
 import Personajes.Bro;
@@ -13,20 +16,37 @@ import Personajes.TrollRojo;
 
 public class Azul extends PowerUp {
 	protected int velocidadAgregado = 7;
-
 	public Azul(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
-		// TODO Auto-generated constructor stub
 	}
-
 	@Override
 	public void afectar(Bro b) {
-		b.setVelocidad(velocidadAgregado);
-		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-		miJuego.eliminarme(this);
-		miJuego.setVelocidad(b.getVelocidad());
-		miJuego.setPuntaje(b.getPuntaje());
-		miNivel.marcarParaEliminar((ElementoJuego) this);
+		if (!eliminado) {
+	        eliminado = true;
+
+	        // Guardar velocidad actual ANTES de modificarla
+	        final int velocidadOriginal = b.getVelocidad(); // ← usamos 'final' para que sea accesible dentro del TimerTask
+
+	        // Aplicar efecto temporal
+	        b.aumentarVelocidad(velocidadAgregado); // sube a 15
+	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+	        miJuego.setVelocidad(b.getVelocidad());
+	        miJuego.setPuntaje(b.getPuntaje());
+
+	        // Eliminar el power-up del mapa
+	        miNivel.marcarParaEliminar(this);
+	        miJuego.eliminarme(this);
+
+	        // Restaurar velocidad original después de tiempoEfecto
+	        Timer timer = new Timer();
+	        timer.schedule(new TimerTask() {
+	            @Override
+	            public void run() {
+	                b.disminuirVelocidad(velocidadOriginal); // vuelve a la velocidad que tenía antes de agarrar el power-up
+	                miJuego.setVelocidad(b.getVelocidad());
+	            }
+	        }, tiempoEfecto);
+	    }
 	}
 
 	@Override

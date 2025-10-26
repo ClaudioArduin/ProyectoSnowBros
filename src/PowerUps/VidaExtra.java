@@ -13,12 +13,9 @@ import Personajes.TrollRojo;
 
 
 public class VidaExtra extends PowerUp{
-
 	public VidaExtra(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
-		// TODO Auto-generated constructor stub
 	}
-
 	@Override
 	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
@@ -28,6 +25,7 @@ public class VidaExtra extends PowerUp{
 		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVidas());
 		miJuego.setPuntaje(b.getPuntaje());
+		eliminado=true;
 	}
 	@Override
 	public void afectar(TrollAmarillo b) {

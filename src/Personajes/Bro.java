@@ -92,9 +92,13 @@ public class Bro extends Personaje {
     	return VELOCIDAD_MOV;
     }
     
-    public void setVelocidad(int velocidad) {
+    public void aumentarVelocidad(int velocidad) {
     	VELOCIDAD_MOV += velocidad;
     }
+    public void disminuirVelocidad(int velocidad) {
+    	VELOCIDAD_MOV -= velocidad;
+    }
+    
     
     public int getDanio() {
     	return danio;

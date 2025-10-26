@@ -146,4 +146,9 @@ public class FabricaRopero {
 		//llenar el mapeo
 		return new Ropero(retornar, 0);
 	}
+	public Ropero crearRoperoFruta() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/fruta.png");
+		return new Ropero(retornar, 0);
+	}
 }

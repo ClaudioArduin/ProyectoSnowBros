@@ -20,7 +20,7 @@ public class Fruta extends PowerUp{
 	public int getPuntajeFruta() {return puntajeFruta;}
 	@Override
 	public void afectar(Bro b) {
-		b.setPuntaje(b.getPuntaje()+puntaje+puntajeFruta);
+		b.setPuntaje(b.getPuntaje()+getPuntaje()+getPuntajeFruta());
 		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
 		miJuego.setPuntaje(b.getPuntaje());

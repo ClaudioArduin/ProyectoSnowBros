@@ -15,9 +15,7 @@ import Personajes.TrollRojo;
 import Plataforma.PlataformaEstatica;
 import Plataforma.PlataformaMovil;
 import Plataforma.PlataformaQuebradiza;
-import PowerUps.Azul;
-import PowerUps.Rojo;
-import PowerUps.VidaExtra;
+import PowerUps.*;
 
 public class GeneradorDeNivel {
 
@@ -113,6 +111,12 @@ public class GeneradorDeNivel {
 	                	nuevoNivel.agregarElemento(vidaExtra);
 	                	vidaExtra.setNivel(nuevoNivel);
 	                	vidaExtra.setJuego(j);
+	                	break;
+	                case "FRUTA":
+	                	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y);
+	                	nuevoNivel.agregarElemento(fruta);
+	                	fruta.setNivel(nuevoNivel);
+	                	fruta.setJuego(j);
 	                	break;
 	               }//switch 
 	            }//while
