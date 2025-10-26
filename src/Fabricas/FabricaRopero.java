@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 public class FabricaRopero {
 	protected String rutaCarpeta;
-	protected int i=0;
 	
 	public FabricaRopero(String ruta) {
 		
@@ -15,17 +14,16 @@ public class FabricaRopero {
 	//luego los roperos reciven ese mapeo y el estado actual en el que se encuentran (inicia en 0).
 	public Ropero crearRoperoBro() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Bro/bro_parado.png");
+		retornar.put(0, rutaCarpeta+"/Bro/bro_parado_izq.png");
 		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando_izq.png"); // pie derecho adelante
 		retornar.put(2, rutaCarpeta+"/Bros/bro_caminando_2_izq.png"); // pie izquierdo adelante
 		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion_izq.png");
-		i++;
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoTrollRojo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
+		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.jpg");
 		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
 		retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
@@ -42,18 +40,18 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoRanaDeFuego() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
-		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_caminando_izquierda.jpg");
-		retornar.put(2, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
-		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
-		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
+		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_der.png");
+		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_caminando_izq.png");
+		retornar.put(2, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.png");
+		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.png");
+		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.png");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoCalabaza() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Calabaza/Calabaza.png");
+		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_der.png");
 		
 		return new Ropero(retornar, 0);
 	}
