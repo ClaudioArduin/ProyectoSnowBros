@@ -188,5 +188,5 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	@Override
 	public void eliminarme(ElementoJuego elemento) {
 		panelNivel.eliminarme(elemento);
-	}	
+	}
 }

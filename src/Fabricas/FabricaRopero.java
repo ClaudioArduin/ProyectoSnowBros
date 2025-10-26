@@ -26,8 +26,10 @@ public class FabricaRopero {
 	public Ropero crearRoperoTrollRojo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
-		//aca llenamos el mapeo.
-		
+		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
+		retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
+		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
+		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		return new Ropero(retornar, 0);
 	}
 
@@ -41,13 +43,17 @@ public class FabricaRopero {
 	public Ropero crearRoperoRanaDeFuego() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
+		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_caminando_izquierda.jpg");
+		retornar.put(2, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
+		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
+		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada.jpg");
 		
 		return new Ropero(retornar, 0);
 	}
 
 	public Ropero crearRoperoCalabaza() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada.jpg");
+		retornar.put(0, rutaCarpeta+"/Calabaza/Calabaza.png");
 		
 		return new Ropero(retornar, 0);
 	}
@@ -121,12 +127,19 @@ public class FabricaRopero {
 	}
 	public Ropero crearRoperoDisparoFuego() {
 		Map<Integer, String> retornar = new HashMap<>();
-		//llenar el mapeo
+		retornar.put(0, rutaCarpeta+"/BolaFuego/bola_fuego.png");
 		return new Ropero(retornar, 0);
 	}
+	
 	public Ropero crearRoperoDisparoNieve() {
 		Map<Integer, String> retornar = new HashMap<>();
-		//llenar el mapeo
+		retornar.put(0, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
+		retornar.put(1, rutaCarpeta+"/BolaNieve/bola_nieve_2.png");
+		retornar.put(2, rutaCarpeta+"/BolaNieve/bola_nieve_3.png");
+		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_4.png");
+		retornar.put(4, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_1.png");
+		retornar.put(5, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_2.png");
+		retornar.put(6, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_3.png");
 		return new Ropero(retornar, 0);
 	}
 	
@@ -143,7 +156,32 @@ public class FabricaRopero {
 	public Ropero crearRoperoVidaExtra() {
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		return new Ropero(retornar, 0);
+	}
+	public Ropero crearRoperoVerde() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_verde.png");
 		//llenar el mapeo
 		return new Ropero(retornar, 0);
 	}
+	public Ropero crearRoperoFruta() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/fruta.png");
+		return new Ropero(retornar, 0);
+	}
+	
+	public Ropero crearRoperoMoghera() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		//llenar el mapeo
+		return new Ropero(retornar, 0);
+	}
+	
+	public Ropero crearRoperoKamakichi() {
+		Map<Integer, String> retornar = new HashMap<>();
+		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		//llenar el mapeo
+		return new Ropero(retornar, 0);
+	}
+	
 }
