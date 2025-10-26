@@ -22,7 +22,7 @@ public class Juego implements ControladorJuego{
 	
 	public Juego() {
 		misRanking = new Ranking [5];
-		generador = new GeneradorDeNivel();		
+		generador = new GeneradorDeNivel();	
 	}
 	
 	public void iniciarPartida() {
@@ -30,6 +30,8 @@ public class Juego implements ControladorJuego{
 		registrarObservers();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
+		nivelActual.setModoJuego(modoActual);
+		modoActual.setJuego(this);
 	}
 	
 	public void registrarObservers() {
@@ -56,6 +58,11 @@ public class Juego implements ControladorJuego{
 		else{
 			miFabrica = new FabricaElementosJuego(new RoperoAlternativo());
 		}
+	}
+	
+	public void setModoJuego(ModoDeJuego modo) {
+		modoActual=modo;
+		
 	}
 
 	public void setMoviendoDerecha(boolean b) {

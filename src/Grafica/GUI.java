@@ -144,6 +144,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 
 	@Override
 	public void setModoJuego(ModoDeJuego modo) {
+		miControladorJuego.setModoJuego(modo);
 		refrescar();
 		
 	}

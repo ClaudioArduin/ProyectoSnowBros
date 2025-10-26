@@ -4,9 +4,9 @@ import java.util.LinkedList;
 import Fabricas.Ropero;
 import Juego.Colisionable;
 import Juego.Colisionador;
+import Juego.ModoDeJuego;
 
 public class Bro extends Personaje {
-    protected int puntaje, vidas;
     protected int velocidadX;
     protected float velocidadY;
     protected LinkedList<Efecto> efectos;
@@ -24,8 +24,6 @@ public class Bro extends Personaje {
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
-        this.puntaje = 0;
-        this.vidas = 100;
         this.velocidadY = 0;
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
@@ -33,6 +31,10 @@ public class Bro extends Personaje {
 
     public void moverDerecha(boolean b) {
         movimientoDerecha = b;
+    }
+    
+    public void setModoJuego(ModoDeJuego modo) {
+    	miInformacion.setModoJuego(modo);
     }
 
     public void moverIzquierda(boolean b) {
@@ -109,7 +111,7 @@ public class Bro extends Personaje {
     	danio += d;
     }
     public int getVida() {
-    	return vidas;
+    	return miInformacion.getVidas();
     }
     
     public void disminuirVida() {
@@ -119,11 +121,8 @@ public class Bro extends Personaje {
     public void chocar(Colisionable c) {
         c.afectar(this);
     }
-    public int getVidas() {
-    	return vidas;
-    }
     public int getPuntaje() {
-    	return puntaje;
+    	return miInformacion.getPuntaje();
     }
 
     @Override

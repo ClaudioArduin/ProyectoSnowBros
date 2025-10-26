@@ -5,10 +5,11 @@ import Juego.ModoDeJuego;
 public class InfoJugador {
 	
 	protected ModoDeJuego modo;
-	protected int vidas;
+	protected int vidas, puntaje;
 	
 	public InfoJugador() {
-		vidas=100;
+		vidas=3;
+		puntaje=0;
 	}
 	
 	public void restarVida() { 
@@ -23,4 +24,10 @@ public class InfoJugador {
 	}
 	
 	public int getVidas() { return vidas; }
+	
+	public int getPuntaje() { return puntaje; }
+	
+	public void setModoJuego(ModoDeJuego m) {
+		modo=m;
+	}
 }

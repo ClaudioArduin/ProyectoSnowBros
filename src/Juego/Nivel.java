@@ -114,6 +114,10 @@ public class Nivel {
         verificarColisionEnemigo();
 	}
 	
+	public void setModoJuego(ModoDeJuego modo) {
+		bro.setModoJuego(modo);
+	}
+	
 	private void verificarColisionBro() {
 	    boolean estaSobrePlataforma = false;
 	    Iterator<ElementoJuego> it = elementosDeJuego.iterator();
