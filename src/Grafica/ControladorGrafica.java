@@ -12,6 +12,7 @@ public interface ControladorGrafica {
 	public void mostrarPanelNivel();
 	public void mostrarPanelDominio();
 	public void mostrarPanelModoJuego();
+	public void mostrarPanelGameOver();
 	public Observer registrarElemento(ElementoLogico elementoLogico);
 	public void eliminarme(ElementoJuego elemento);
 

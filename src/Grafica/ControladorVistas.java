@@ -17,6 +17,8 @@ public interface ControladorVistas {
 
 	public void mostrarPanelModoJuego() ;
 	
+	public void mostrarPanelGameOver();
+	
 	public void setDominio(int dominio);
 	
 	public void setModoJuego(ModoDeJuego modo);

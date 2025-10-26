@@ -11,5 +11,5 @@ public abstract class PowerUp extends ElementoJuego {
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
 	}
-
+	public int getPuntaje() {return puntaje;}
 }

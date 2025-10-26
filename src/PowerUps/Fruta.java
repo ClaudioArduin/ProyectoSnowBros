@@ -16,11 +16,11 @@ public class Fruta extends PowerUp{
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
 	}
-
+	public int getPuntajeFruta() {return puntajeFruta;}
 	@Override
 	public void afectar(Bro b) {
 		// TODO Auto-generated method stub
-		b.setPuntaje(b.getPuntaje()+puntaje+puntajeFruta);
+		b.setPuntaje(b.getPuntaje()+this.getPuntaje()+this.getPuntajeFruta());
 		miNivel.agregarAListaParaEliminarElementos(this);
 		miJuego.eliminarme(this);
 		miJuego.setPuntaje(b.getPuntaje());
