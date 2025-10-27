@@ -2,7 +2,6 @@ package Grafica;
 
 import Juego.ElementoJuego;
 import Juego.ElementoLogico;
-import Juego.Nivel;
 
 public interface ControladorGrafica {
 	

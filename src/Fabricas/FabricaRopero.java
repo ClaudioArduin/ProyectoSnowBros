@@ -35,8 +35,8 @@ public class FabricaRopero {
 	public Ropero crearRoperoTrollRojo() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
-		//retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
-		//retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
+		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
+		//retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
 		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
 		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		return new Ropero(retornar, 0);
@@ -85,6 +85,9 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoPared() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
+
+		retornar.put(0, rutaCarpeta+"/Estructuras/pared.png");
+		
 		return new Ropero(retornar, 0);
 	}
 
@@ -117,7 +120,8 @@ public class FabricaRopero {
 
 	public Ropero crearRoperoPlataformaMovil() {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Estructuras/.png");
+		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.png");
+		
 		return new Ropero(retornar, 0);
 	}
 	
@@ -178,7 +182,8 @@ public class FabricaRopero {
 	
 	public Ropero crearRoperoMoghera() {
 		Map<Integer, String> retornar = new HashMap<>();
-		retornar.put(0, rutaCarpeta+".png");
+		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		//llenar el mapeo
 		return new Ropero(retornar, 0);
 	}
 	

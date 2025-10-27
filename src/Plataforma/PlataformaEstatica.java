@@ -1,10 +1,10 @@
 package Plataforma;
 
 import Fabricas.Ropero;
-import Juego.Colisionable;
-import Juego.Colisionador;
 import Personajes.Bro;
 import Personajes.Calabaza;
+import Personajes.EstrategiaBasicaDeMovimientoLateral;
+import Personajes.EstrategiaDeMovimiento;
 import Personajes.Fantasma;
 import Personajes.Jefe;
 import Personajes.RanaDeFuego;
@@ -19,43 +19,48 @@ public class PlataformaEstatica  extends Plataforma  {
 	}
 
 	@Override
-	public void afectar(Bro b) {
+	public void visitar(Bro b) {
 		
 	}
 
 	@Override
-	public void afectar(TrollAmarillo b) {
+	public void visitar(TrollAmarillo b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(TrollRojo b) {
+	public void visitar(TrollRojo b) {
+		EstrategiaDeMovimiento estrategiaNuevaIzquierdaDerecha = new EstrategiaBasicaDeMovimientoLateral();
+		b.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
+		b.setY(b.getY()-10);
+		
+	}
+
+	@Override
+	public void visitar(Calabaza b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Calabaza b) {
+	public void visitar(RanaDeFuego b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(RanaDeFuego b) {
+	public void visitar(Fantasma b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Fantasma b) {
+	public void visitar(Jefe b) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
-	public void afectar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
+	
+
 }

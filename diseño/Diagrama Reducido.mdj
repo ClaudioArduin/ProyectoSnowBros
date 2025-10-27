@@ -11940,7 +11940,7 @@
 											"top": 1068,
 											"width": 78.2890625,
 											"height": 13,
-											"text": "Colisionable"
+											"text": "Visitor"
 										},
 										{
 											"_type": "LabelView",
@@ -12703,7 +12703,7 @@
 											"top": 1212,
 											"width": 80.447265625,
 											"height": 13,
-											"text": "Colisionador"
+											"text": "Visitable"
 										},
 										{
 											"_type": "LabelView",
@@ -30586,7 +30586,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Colisionable",
+					"name": "Visitor",
 					"ownedElements": [
 						{
 							"_type": "UMLInterfaceRealization",
@@ -30625,7 +30625,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Colisionador"
+					"name": "Visitable"
 				},
 				{
 					"_type": "UMLClass",

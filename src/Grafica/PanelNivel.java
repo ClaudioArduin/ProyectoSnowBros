@@ -17,8 +17,6 @@ import javax.swing.JPanel;
 
 import Juego.ElementoJuego;
 import Juego.ElementoLogico;
-import Juego.Nivel;
-import Personajes.Bro;
 
 public class PanelNivel extends PanelVista implements java.awt.event.KeyListener { 
 

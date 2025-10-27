@@ -6,9 +6,16 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Launcher",
+            "request": "launch",
+            "mainClass": "snowB/Launcher.Launcher",
+            "projectName": "src"
+        },
+        {
+            "type": "java",
             "name": "Launch Launcher",
             "request": "launch",
-            "mainClass": "Launcher.Launcher",
+            "mainClass": "Launcher.Launcher"
         },
         {
             "type": "java",
@@ -25,10 +32,10 @@
         },
         {
             "type": "java",
-            "name": "Launcher(1)",
+            "name": "Launcher",
             "request": "launch",
-            "mainClass": "snowB/Launcher.Launcher",
-            "projectName": "src"
+            "mainClass": "src/Launcher.Launcher",
+            "projectName": "p-comision-08"
         }
     ]
 }

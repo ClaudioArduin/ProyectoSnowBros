@@ -13,7 +13,7 @@ public class InfoJugador {
 	}
 	
 	public void restarVida() { 
-		if(vidas>0)
+		if(vidas>1)
 			vidas--; 
 		else
 			modo.perder();

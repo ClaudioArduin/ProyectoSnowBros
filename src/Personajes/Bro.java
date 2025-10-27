@@ -2,8 +2,7 @@ package Personajes;
 
 import java.util.LinkedList;
 import Fabricas.Ropero;
-import Juego.Colisionable;
-import Juego.Colisionador;
+import Juego.Visitor;
 import Juego.ModoDeJuego;
 
 public class Bro extends Personaje {
@@ -16,7 +15,7 @@ public class Bro extends Personaje {
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;
     protected boolean saltando;
-
+    protected Ropero ropero;
     protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
     protected static final float IMPULSO_SALTO = -20; // velocidad hacia arriba
     protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
@@ -25,6 +24,7 @@ public class Bro extends Personaje {
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.velocidadY = 0;
+        this.ropero=ropero;
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
     }
@@ -49,10 +49,13 @@ public class Bro extends Personaje {
         //Movimiento lateral
         if (movimientoIzquierda) {
             velocidadX = -VELOCIDAD_MOV;
+            ropero.setEstadoActual(1);
+
         } else if (movimientoDerecha) {
             velocidadX = VELOCIDAD_MOV;
         } else {
             velocidadX = 0;
+            ropero.setEstadoActual(0);
         }
 
         x += velocidadX;
@@ -68,7 +71,7 @@ public class Bro extends Personaje {
         //Límites de la pantalla
         if (x < 0) x = 0;
         if (x + ancho > 780) x = 780 - ancho;
-        if (y + alto > 550) {
+        if (y + alto > 700) {
             y = 550 - alto;
             enSuelo = true;
             velocidadY = 0;
@@ -118,26 +121,28 @@ public class Bro extends Personaje {
     	miInformacion.restarVida();
     }
 
-    public void chocar(Colisionable c) {
-        c.afectar(this);
+    public void aceptar(Visitor c) {
+        c.visitar(this);
     }
     public int getPuntaje() {
     	return miInformacion.getPuntaje();
     }
 
     @Override
-    public void afectar(Bro b) {}
+    public void visitar(Bro b) {}
     @Override
-    public void afectar(TrollAmarillo b) {}
+    public void visitar(TrollAmarillo b) {}
     @Override
-    public void afectar(TrollRojo b) {}
+    public void visitar(TrollRojo b) {}
     @Override
-    public void afectar(Calabaza b) {}
+    public void visitar(Calabaza b) {}
     @Override
-    public void afectar(RanaDeFuego b) {}
+    public void visitar(RanaDeFuego b) {}
     @Override
-    public void afectar(Fantasma b) {}
+    public void visitar(Fantasma b) {}
     @Override
-    public void afectar(Jefe b) {}
-
+    protected void setEstadoVisual(int i) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+    }
 }

@@ -4,7 +4,6 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
-import Plataforma.PlataformaMovil;
 import java.awt.Rectangle;
 public class Nivel {
 	 
@@ -124,7 +123,7 @@ public class Nivel {
 	    while (it.hasNext()) {
 	        ElementoJuego elemento = it.next();
 	        if (bro.getBounds().intersects(elemento.getBounds())) {
-	            bro.chocar(elemento);
+	            bro.aceptar(elemento);
 	            estaSobrePlataforma = true;
 	        }
 	    }
@@ -140,7 +139,7 @@ public class Nivel {
 	        while (itElementos.hasNext()) {
 	            ElementoJuego elemento = itElementos.next();
 	            if (boundsEnemigo.intersects(elemento.getBounds())) {
-	                e.chocar(elemento);
+	                e.aceptar(elemento);
 	            }
 	        }
 	    }

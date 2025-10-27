@@ -1,11 +1,12 @@
 package Personajes;
 
 import Fabricas.Ropero;
-import Juego.Colisionador;
+import Juego.Visitor;
+import Juego.Visitable;
 import Juego.ElementoJuego;
 import Juego.Movible;
 
-public abstract class Personaje extends ElementoJuego implements Colisionador, Movible {
+public abstract class Personaje extends ElementoJuego implements Visitor,Visitable, Movible {
 	
 	protected int velocidadX, velocidadY;
 
@@ -13,5 +14,7 @@ public abstract class Personaje extends ElementoJuego implements Colisionador, M
 		super(x, y, alto, ancho, ropero);
 		// TODO Auto-generated constructor stub
 	}
+
+    protected abstract void setEstadoVisual(int i);
 
 }

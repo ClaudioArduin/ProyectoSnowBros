@@ -1,7 +1,6 @@
 package PowerUps;
 
 import Fabricas.Ropero;
-import Juego.Colisionador;
 import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
@@ -17,7 +16,7 @@ public class VidaExtra extends PowerUp{
 		super(x, y, alto, ancho, ropero);
 	}
 	@Override
-	public void afectar(Bro b) {
+	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
 		b.setVida(b.getVida()+1);
 		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
@@ -28,37 +27,37 @@ public class VidaExtra extends PowerUp{
 		eliminado=true;
 	}
 	@Override
-	public void afectar(TrollAmarillo b) {
+	public void visitar(TrollAmarillo b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(TrollRojo b) {
+	public void visitar(TrollRojo b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Calabaza b) {
+	public void visitar(Calabaza b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(RanaDeFuego b) {
+	public void visitar(RanaDeFuego b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Fantasma b) {
+	public void visitar(Fantasma b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Jefe b) {
+	public void visitar(Jefe b) {
 		// TODO Auto-generated method stub
 		
 	}

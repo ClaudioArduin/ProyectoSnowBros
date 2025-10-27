@@ -29,7 +29,7 @@ public class DisparoFuego extends Proyectil{
 	}
 
 	@Override
-	public void afectar(Bro b) {
+	public void visitar(Bro b) {
 		b.disminuirVida();
 		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
@@ -37,37 +37,37 @@ public class DisparoFuego extends Proyectil{
 	}
 
 	@Override
-	public void afectar(TrollAmarillo b) {
+	public void visitar(TrollAmarillo b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(TrollRojo b) {
+	public void visitar(TrollRojo b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Calabaza b) {
+	public void visitar(Calabaza b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(RanaDeFuego b) {
+	public void visitar(RanaDeFuego b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Fantasma b) {
+	public void visitar(Fantasma b) {
 		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
-	public void afectar(Jefe b) {
+	public void visitar(Jefe b) {
 		// TODO Auto-generated method stub
 		
 	}

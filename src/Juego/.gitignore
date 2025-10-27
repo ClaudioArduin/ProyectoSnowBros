@@ -1,6 +1,6 @@
 /Clasico.class
-/Colisionable.class
-/Colisionador.class
+/Visitor.class
+/Visitable.class
 /Contrareloj.class
 /ControladorJuego.class
 /ElementoJuego.class
