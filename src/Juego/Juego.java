@@ -97,7 +97,7 @@ public class Juego implements ControladorJuego{
 	}
 
 	public void perder() {
+		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
-		nivelActual = null;		
 	}
 } 

@@ -28,6 +28,11 @@ public class Nivel {
 		hiloBro.start();
 	}
 	
+
+	public void pararHilo() {
+		hiloBro.parar();
+	}
+	
 	
 	public void agregarEnemigo(Enemigo e) {
 		misEnemigos.addLast(e);

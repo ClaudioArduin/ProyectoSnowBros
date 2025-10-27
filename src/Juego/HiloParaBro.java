@@ -11,6 +11,7 @@ public class HiloParaBro extends Thread {
     private LinkedList<ElementoJuego> elementosDeJuego;
     private LinkedList<Movible> elementosMovibles;
     private Nivel nivel;
+    private boolean seguir;
     public HiloParaBro() {
         elementosDeJuego = new LinkedList<ElementoJuego>();
     }
@@ -30,7 +31,9 @@ public class HiloParaBro extends Thread {
     }
     @Override
     public void run() { 
-        while (true) {  
+    	seguir = true;
+        while (seguir) {  
+        System.out.println("sigo");
             for (ElementoJuego e : elementosDeJuego) {
                 e.notificarObserver();
             } 
@@ -49,5 +52,9 @@ public class HiloParaBro extends Thread {
                 e.printStackTrace();
             }
         }
+    }
+    
+    public void parar() {
+    	seguir = false;
     }
 }

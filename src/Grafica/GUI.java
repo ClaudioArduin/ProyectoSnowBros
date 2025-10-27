@@ -148,6 +148,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		refrescar();
 		
 	}
+	
 	public void iniciarJuego() {
 		miControladorJuego.iniciarPartida();
 		refrescar();
@@ -170,6 +171,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelNivel.setFocusable(true); // muy importante para que reciba teclas
 		panelNivel.requestFocusInWindow(); // enfoca el panel
 	}
+	
 	public ControladorJuego getControlador() {
 		return miControladorJuego;
 	}
@@ -189,5 +191,13 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	@Override
 	public void eliminarme(ElementoJuego elemento) {
 		panelNivel.eliminarme(elemento);
+	}
+	
+	public void configuracionPanelNivel() {
+		panelNivel = new PanelNivel(this);
+		panelNivel.setBounds(0, 0, 800, 700);
+		ventana.add(panelNivel);
+        panelNivel.setVisible(false);
+		refrescar();
 	}
 }
