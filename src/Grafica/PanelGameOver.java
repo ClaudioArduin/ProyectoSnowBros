@@ -1,5 +1,7 @@
 package Grafica;
 
+import java.awt.Color;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -17,7 +19,7 @@ public class PanelGameOver extends PanelVista{
 		imagenFondo.setBounds(0, 0, 800, 700);
 		//boton invisible
 		botonVolver= new JButton();
-		botonVolver.setBounds(310, 580, 180, 40);
+		botonVolver.setBounds(310, 618, 180, 40);
 		//agregar oyentes
 		OyenteBotonVolver oyenteBotonVolver= new OyenteBotonVolver();
 		botonVolver.addActionListener(oyenteBotonVolver);
@@ -28,7 +30,6 @@ public class PanelGameOver extends PanelVista{
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
 		this.add(imagenFondo);		
-		
 	}
 	private class OyenteBotonVolver implements ActionListener{
 		@Override

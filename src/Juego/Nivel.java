@@ -14,8 +14,6 @@ public class Nivel {
 	protected LinkedList<Enemigo> misEnemigos;
 	protected LinkedList<ElementoJuego> paraEliminar;
 	protected HiloParaBro hiloBro;
-	protected HiloPlataformaMovil hiloPlataformas;
-	protected HiloMovibles hiloMovibles;
 	
 	public Nivel() {
 		elementosDeJuego = new LinkedList<ElementoJuego>();
@@ -23,9 +21,6 @@ public class Nivel {
 		misEnemigos = new LinkedList<Enemigo>();
 		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
-		hiloPlataformas = new HiloPlataformaMovil();
-		hiloMovibles = new HiloMovibles();
-		 
 	}
 	
 	public void iniciarHilos() {

@@ -13,8 +13,6 @@ import Plataforma.*;
 import PowerUps.*;
 
 public class GeneradorDeNivel {
-
-	
 	public GeneradorDeNivel() {
 	}
 	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos, Juego j) { 

@@ -139,4 +139,5 @@ public class Bro extends Personaje {
     public void afectar(Fantasma b) {}
     @Override
     public void afectar(Jefe b) {}
+
 }
