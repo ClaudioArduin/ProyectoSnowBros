@@ -1112,7 +1112,7 @@
 											"top": 235,
 											"width": 325.822265625,
 											"height": 13,
-											"text": "+afectar(p: Personaje)",
+											"text": "+visitar(p: Personaje)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1729,7 +1729,7 @@
 											"top": 692,
 											"width": 551,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1747,7 +1747,7 @@
 											"top": 707,
 											"width": 551,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2065,7 +2065,7 @@
 											"top": 834,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2083,7 +2083,7 @@
 											"top": 849,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+chocacr(c: Colisionable)",
+											"text": "+chocacr(c: Visitor)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2363,7 +2363,7 @@
 											"top": 978,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2381,7 +2381,7 @@
 											"top": 993,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2624,7 +2624,7 @@
 											"top": 1334,
 											"width": 167.89892578125,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2660,7 +2660,7 @@
 											"top": 1349,
 											"width": 167.89892578125,
 											"height": 13,
-											"text": "+afectar()",
+											"text": "+visitar()",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2940,7 +2940,7 @@
 											"top": 1122,
 											"width": 163.93798828125,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2958,7 +2958,7 @@
 											"top": 1137,
 											"width": 163.93798828125,
 											"height": 13,
-											"text": "+chocar(c: Colisinable)",
+											"text": "+aceptar(c: Colisinable)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -3200,7 +3200,7 @@
 											"top": 1238,
 											"width": 167.89892578125,
 											"height": 13,
-											"text": "+afectar()",
+											"text": "+visitar()",
 											"horizontalAlignment": 0
 										}
 									],
@@ -3552,7 +3552,7 @@
 											"top": 574,
 											"width": 390.84130859375,
 											"height": 13,
-											"text": "+chocar(e: ElementoJuego): void",
+											"text": "+aceptar(e: ElementoJuego): void",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4784,7 +4784,7 @@
 											"top": 858,
 											"width": 429.1240234375,
 											"height": 13,
-											"text": "+afectar(p: Personaje)",
+											"text": "+visitar(p: Personaje)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -5008,7 +5008,7 @@
 											"top": 943,
 											"width": 298.34326171875,
 											"height": 13,
-											"text": "+afectar(p:Personaje)()",
+											"text": "+visitar(p:Personaje)()",
 											"horizontalAlignment": 0
 										}
 									],
@@ -5214,7 +5214,7 @@
 											"top": 1016,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(p: Personaje)",
+											"text": "+visitar(p: Personaje)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -5644,7 +5644,7 @@
 											"top": 564,
 											"width": 273.0224609375,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5662,7 +5662,7 @@
 											"top": 579,
 											"width": 273.0224609375,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -5886,7 +5886,7 @@
 											"top": 759,
 											"width": 154.55615234375,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5904,7 +5904,7 @@
 											"top": 774,
 											"width": 154.55615234375,
 											"height": 13,
-											"text": "+afectar(e: ElemetoJuego)",
+											"text": "+visitar(e: ElemetoJuego)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -6128,7 +6128,7 @@
 											"top": 463,
 											"width": 170.4443359375,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)()",
+											"text": "+visitar(e: ElementoJuego)()",
 											"horizontalAlignment": 0
 										}
 									],
@@ -6352,7 +6352,7 @@
 											"top": 375,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -6576,7 +6576,7 @@
 											"top": 671,
 											"width": 184.17431640625,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -7008,7 +7008,7 @@
 											"top": 584,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -7214,7 +7214,7 @@
 											"top": 384,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -7420,7 +7420,7 @@
 											"top": 448,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -7626,7 +7626,7 @@
 											"top": 520,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -7832,7 +7832,7 @@
 											"top": 648,
 											"width": 129.984375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -9809,7 +9809,7 @@
 											"top": 52,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "Colisionable"
+											"text": "Visitor"
 										},
 										{
 											"_type": "LabelView",
@@ -9903,7 +9903,7 @@
 											"top": -365,
 											"width": 122.75439453125,
 											"height": 13,
-											"text": "+afectar(e: Enemigo)",
+											"text": "+visitar(e: Enemigo)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9921,7 +9921,7 @@
 											"top": 77,
 											"width": 161.7861328125,
 											"height": 13,
-											"text": "+afectar(e: ElementoJuego)",
+											"text": "+visitar(e: ElementoJuego)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9940,7 +9940,7 @@
 											"top": -335,
 											"width": 122.75439453125,
 											"height": 13,
-											"text": "+afectar(j: Jefe)",
+											"text": "+visitar(j: Jefe)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -10056,7 +10056,7 @@
 											"top": 52,
 											"width": 140.8134765625,
 											"height": 13,
-											"text": "Colisionador"
+											"text": "Visitable"
 										},
 										{
 											"_type": "LabelView",
@@ -10149,7 +10149,7 @@
 											"top": 75,
 											"width": 140.8134765625,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -10502,7 +10502,7 @@
 											"top": 1582,
 											"width": 715.80322265625,
 											"height": 13,
-											"text": "+chocar(c: Colisionable)",
+											"text": "+aceptar(c: Visitor)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -10742,7 +10742,7 @@
 											"top": 1688,
 											"width": 151.15380859375,
 											"height": 13,
-											"text": "+afectar(t: Transformable)",
+											"text": "+visitar(t: Transformable)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -10948,7 +10948,7 @@
 											"top": 1688,
 											"width": 151.15380859375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -11154,7 +11154,7 @@
 											"top": 1688,
 											"width": 151.15380859375,
 											"height": 13,
-											"text": "+afectar(b: Bro)",
+											"text": "+visitar(b: Bro)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -14793,7 +14793,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnhm1ioBJWA="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15111,7 +15111,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnj67ipZO3k="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15132,7 +15132,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnj67ipZO3k="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15250,7 +15250,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnkjGCqFU14="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15360,7 +15360,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnldmiqyKpQ="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15381,7 +15381,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnldmiqyKpQ="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15448,7 +15448,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnl6tSrd/YI="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15477,7 +15477,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnl6tSrd/YI="
 							},
-							"name": "afectar"
+							"name": "visitar"
 						}
 					]
 				},
@@ -15553,7 +15553,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnmf4SsIK3M="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15574,7 +15574,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnmf4SsIK3M="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -15639,7 +15639,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnnGSCsza1w="
 							},
-							"name": "afectar"
+							"name": "visitar"
 						}
 					]
 				},
@@ -15816,7 +15816,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnnheiteUxI="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16246,7 +16246,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnrz8iw8dQQ="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16323,7 +16323,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnsfSCxpXTI="
 							},
-							"name": "afectar(p:Personaje)"
+							"name": "visitar(p:Personaje)"
 						}
 					]
 				},
@@ -16341,7 +16341,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnszWyyTDq4="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16438,7 +16438,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnuHHC0QFms="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16459,7 +16459,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnuHHC0QFms="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16518,7 +16518,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnukGi06fOg="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16539,7 +16539,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnukGi06fOg="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16596,7 +16596,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnu87C1kXww="
 							},
-							"name": "afectar(e: ElementoJuego)"
+							"name": "visitar(e: ElementoJuego)"
 						}
 					]
 				},
@@ -16642,7 +16642,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnvPNy2O2X8="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16701,7 +16701,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnvkAy24QW4="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16774,7 +16774,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnwQ0i4MlpE="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16805,7 +16805,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnwb/i42ZfA="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16836,7 +16836,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnwigS5gWEc="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16867,7 +16867,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnwvci6KsBg="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -16898,7 +16898,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgnw9zy60SbU="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17141,7 +17141,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Colisionable",
+					"name": "Visitor",
 					"operations": [
 						{
 							"_type": "UMLOperation",
@@ -17149,7 +17149,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgpZzuzIST58="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17170,7 +17170,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgpZzuzIST58="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17191,7 +17191,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgpZzuzIST58="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17214,7 +17214,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Colisionador",
+					"name": "Visitable",
 					"operations": [
 						{
 							"_type": "UMLOperation",
@@ -17222,7 +17222,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgpa4rjI/C98="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17416,7 +17416,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZgspknTQdBAQ="
 							},
-							"name": "chocar",
+							"name": "aceptar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17459,7 +17459,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZubKwE90mGc4="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17490,7 +17490,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZubK/Rd1P/aE="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",
@@ -17521,7 +17521,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGZubLCQN14268="
 							},
-							"name": "afectar",
+							"name": "visitar",
 							"parameters": [
 								{
 									"_type": "UMLParameter",

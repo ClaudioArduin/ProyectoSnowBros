@@ -1,10 +1,8 @@
 package Grafica;
 
-import Grafica.Observer;
 import Juego.ElementoLogico;
 
 import java.awt.Image;
-import java.util.*; 
 import javax.swing.*; 
 
 public class ObserverGrafico extends JLabel implements Observer {

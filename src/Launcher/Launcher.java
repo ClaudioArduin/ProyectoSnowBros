@@ -5,8 +5,7 @@ import Juego.Juego;
 import Grafica.ControladorJuego;
 
 public class Launcher {
-	
-	public static void main (String [] args) {
+		public static void main (String [] args) {
 				
 				// 1. Crea los objetos
 				Juego miJuego = new Juego();

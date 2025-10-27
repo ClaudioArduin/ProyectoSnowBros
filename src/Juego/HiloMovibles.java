@@ -2,7 +2,6 @@ package Juego;
 
 import java.util.LinkedList;
 
-import Personajes.Bro;
 
 public class HiloMovibles extends Thread {
 	protected LinkedList<Movible> listaMovibles;

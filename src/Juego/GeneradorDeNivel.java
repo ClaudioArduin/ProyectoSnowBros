@@ -1,8 +1,6 @@
 
 package Juego;
 
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.util.Scanner;
 

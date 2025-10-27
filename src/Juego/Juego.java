@@ -6,10 +6,6 @@ import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
-import Grafica.Observer;
-import Grafica.ObserverGrafico;
-import Personajes.Bro;
-import Personajes.Enemigo;
 
 public class Juego implements ControladorJuego{
 	

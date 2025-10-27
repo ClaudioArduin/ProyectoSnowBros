@@ -1,7 +1,6 @@
 package Juego;
 
 import Fabricas.Ropero;
-import Grafica.ControladorJuego;
 import Grafica.Observer;
 
 public interface ElementoLogico {

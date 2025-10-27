@@ -6,9 +6,8 @@ import java.awt.Rectangle;
 
 import Fabricas.Ropero;
 import Grafica.Observer;
-import Personajes.Personaje;
 
-public abstract class ElementoJuego implements Colisionable, ElementoLogico{
+public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	 protected int x, y, alto, ancho;
 	 protected Ropero miEstilo;
 	 protected Observer observer; 

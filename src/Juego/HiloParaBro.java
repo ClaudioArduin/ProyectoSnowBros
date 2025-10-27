@@ -3,8 +3,6 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.Bro;
-import Personajes.Enemigo;
-import Plataforma.PlataformaMovil;
 
 public class HiloParaBro extends Thread {
     private Bro bro;
@@ -43,7 +41,7 @@ public class HiloParaBro extends Thread {
             nivel.verificarColisiones();
             nivel.eliminarPendientes();
             try {
-                Thread.sleep(70);
+                Thread.sleep(16,67);
                 
             } catch (InterruptedException e) {
                 e.printStackTrace();
