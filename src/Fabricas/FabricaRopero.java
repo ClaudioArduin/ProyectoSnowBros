@@ -1,5 +1,8 @@
 package Fabricas;
 
+import javax.swing.ImageIcon;
+
+import java.awt.Image;
 import java.util.HashMap;
 import java.util.Map;
 public class FabricaRopero {
@@ -13,6 +16,7 @@ public class FabricaRopero {
 	// mapeo<estado(int) ; rutaDeLaImagen(String)> donde la imagen se saca de rutaCarpeta
 	//luego los roperos reciven ese mapeo y el estado actual en el que se encuentran (inicia en 0).
 	public Ropero crearRoperoBro() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Bro/bro_parado_izq.png");
 		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando_izq.png"); // pie derecho adelante
@@ -20,7 +24,7 @@ public class FabricaRopero {
 		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion_izq.png");
 		retornar.put(4, rutaCarpeta+"/Bro/bro_parado_der.png");
 		retornar.put(5, rutaCarpeta+"/Bro/bro_caminando_der.png");
-		retornar.put(6, rutaCarpeta+"/Bros/bro_caminando_2_der.png");
+		retornar.put(6, rutaCarpeta+"/Bro/bro_caminando_2_der.png");
 		retornar.put(7, rutaCarpeta+"/Bro/bro_transicion_der.png");
 		retornar.put(8, rutaCarpeta+"/Bro/bro_saltando_izq.png");
 		retornar.put(9, rutaCarpeta+"/Bro/bro_saltando_der.png");
@@ -29,27 +33,42 @@ public class FabricaRopero {
 		retornar.put(12, rutaCarpeta+"/Bro/bro_disp_izq.png");
 		retornar.put(13, rutaCarpeta+"/Bro/bro_disp_der.png"); 
 		retornar.put(14, rutaCarpeta+"/Bro/bro_muriendo.png"); 
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoTrollRojo() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
 		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
 		//retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
 		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
 		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoTrollAmarillo() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
 		
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoRanaDeFuego() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_der.png");
 		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_izq.png");
@@ -61,77 +80,137 @@ public class FabricaRopero {
 		retornar.put(7, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_izq.png");
 		retornar.put(8, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_der.png");
 		retornar.put(9, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_izq.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoCalabaza() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_der.png");
 		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoFantasma() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Fantasma/fantasma.png");
 	
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoParedDestructible() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoPared() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 
 		retornar.put(0, rutaCarpeta+"/Estructuras/pared.png");
 		
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoSueloResbaladizo() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoTrampa() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoEscalera() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoPlataformaQuebradiza() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Estructuras/.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoPlataformaEstatica() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 
 	public Ropero crearRoperoPlataformaMovil() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.png");
 		
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoDisparoBomba() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+".png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoDisparoFuego() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");
 		retornar.put(1, rutaCarpeta+"/BolaFuego/bola_fuego_der_1.png");
@@ -139,10 +218,15 @@ public class FabricaRopero {
 		retornar.put(3, rutaCarpeta+"/BolaFuego/bola_fuego_izq.png");
 		retornar.put(4, rutaCarpeta+"/BolaFuego/bola_fuego_izq_1.png");
 		retornar.put(5, rutaCarpeta+"/BolaFuego/bola_fuego_izq_2.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoDisparoNieve() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		retornar.put(1, rutaCarpeta+"/BolaNieve/bola_nieve_2.png");
@@ -151,46 +235,85 @@ public class FabricaRopero {
 		retornar.put(4, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_1.png");
 		retornar.put(5, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_2.png");
 		retornar.put(6, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_3.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoAzul() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_azul.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	public Ropero crearRoperoRojo() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_roja.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	public Ropero crearRoperoVidaExtra() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	public Ropero crearRoperoVerde() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_verde.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	public Ropero crearRoperoFruta() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/fruta.png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoMoghera() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
 		//llenar el mapeo
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 	}
 	
 	public Ropero crearRoperoKamakichi() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+".png");
-		return new Ropero(retornar, 0);
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			cache.put(entry.getKey(), imagen);
+		}
+		return new Ropero(cache, 0);
 
 	}
 	

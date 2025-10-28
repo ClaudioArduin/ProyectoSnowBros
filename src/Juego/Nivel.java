@@ -118,16 +118,14 @@ public class Nivel {
 	}
 	
 	private void verificarColisionBro() {
-	    boolean estaSobrePlataforma = false;
+	    bro.setEnSuelo(false);
 	    Iterator<ElementoJuego> it = elementosDeJuego.iterator();
 	    while (it.hasNext()) {
 	        ElementoJuego elemento = it.next();
 	        if (bro.getBounds().intersects(elemento.getBounds())) {
 	            bro.aceptar(elemento);
-	            estaSobrePlataforma = true;
 	        }
 	    }
-	    bro.setEnSuelo(estaSobrePlataforma);
 	}
 
 	public void verificarColisionEnemigo() {

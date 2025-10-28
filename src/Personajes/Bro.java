@@ -138,11 +138,17 @@ public class Bro extends Personaje {
     public void visitar(Calabaza b) {}
     @Override
     public void visitar(RanaDeFuego b) {}
-    @Override
+    @Override 
     public void visitar(Fantasma b) {}
     @Override
     protected void setEstadoVisual(int i) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
     }
+
+	@Override
+	public void visitar(Jefe b) {
+		// TODO Auto-generated method stub
+		
+	}
 }

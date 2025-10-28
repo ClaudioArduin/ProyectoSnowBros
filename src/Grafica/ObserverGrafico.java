@@ -18,17 +18,17 @@ public class ObserverGrafico extends JLabel implements Observer {
 	
 	@Override
 	  public void actualizar() {
-        String rutaImagen = elementoObservado.getRopero().getRutaImagenActual();
-        ImageIcon iconoOriginal = new ImageIcon(getClass().getResource(rutaImagen));
+        Image iconoOriginal = elementoObservado.getRopero().getRutaImagenActual();
 
         // Escalar según ancho y alto de la entidad
-        Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(elementoObservado.getAncho(), elementoObservado.getAlto(), Image.SCALE_SMOOTH);
+        Image imagenEscalada = iconoOriginal.getScaledInstance(elementoObservado.getAncho(), elementoObservado.getAlto(), Image.SCALE_SMOOTH);
         setIcon(new ImageIcon(imagenEscalada)); 
 
         // Posicionar el JLabel según coordenadas de la entidad
         int x = elementoObservado.getX();
         int y = elementoObservado.getY();
         setBounds(x, y, elementoObservado.getAncho(), elementoObservado.getAlto());
+        
     }
 	
 

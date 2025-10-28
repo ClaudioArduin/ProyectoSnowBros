@@ -31,7 +31,6 @@ public class HiloParaBro extends Thread {
     public void run() { 
     	seguir = true;
         while (seguir) {  
-        System.out.println("sigo");
             for (ElementoJuego e : elementosDeJuego) {
                 e.notificarObserver();
             } 
