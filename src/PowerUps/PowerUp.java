@@ -8,7 +8,7 @@ import Juego.ElementoJuego;
 
 public abstract class PowerUp extends ElementoJuego {
 	protected int puntaje=300;
-	protected int tiempoEnMapa=60000;
+	protected int tiempoEnMapa=6000;
 	protected int tiempoEfecto=10000;
 	protected boolean eliminado;
 	public PowerUp(int x, int y, int alto, int ancho, Ropero ropero) {

@@ -13,13 +13,19 @@ public class Nivel {
 	protected LinkedList<Enemigo> misEnemigos;
 	protected LinkedList<ElementoJuego> paraEliminar;
 	protected HiloParaBro hiloBro;
+	protected Juego miJuego;
 	
-	public Nivel() {
+	public Nivel(Juego j) {
+		miJuego = j;
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
 		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
+	}
+	
+	public void repintarPanel() {
+		miJuego.repintarPanel();
 	}
 	
 	public void iniciarHilos() {

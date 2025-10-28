@@ -13,7 +13,7 @@ import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
 public class Azul extends PowerUp {
-	protected int velocidadAgregado = 7;
+	protected int velocidadAgregado = 2;
 	public Azul(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
 	}
@@ -40,7 +40,7 @@ public class Azul extends PowerUp {
 	        timer.schedule(new TimerTask() {
 	            @Override
 	            public void run() {
-	                b.disminuirVelocidad(velocidadOriginal); // vuelve a la velocidad que tenía antes de agarrar el power-up
+	                b.disminuirVelocidad(velocidadAgregado); // vuelve a la velocidad que tenía antes de agarrar el power-up
 	                miJuego.setVelocidad(b.getVelocidad());
 	            }
 	        }, tiempoEfecto);

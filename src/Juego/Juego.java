@@ -39,6 +39,10 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.registrarElemento(nivelActual.getBro());
 	}
 
+	public void repintarPanel() {
+		controladorGrafica.repintarPanel();
+	}
+	
 	public Nivel getNivel() {
 		return nivelActual;
 	}

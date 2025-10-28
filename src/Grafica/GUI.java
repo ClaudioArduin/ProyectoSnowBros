@@ -156,11 +156,10 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 
 	@Override
-	public Observer registrarElemento(ElementoLogico elementoLogico) {
-		Observer observerElemento = panelNivel.incorporarElemento(elementoLogico);
-		elementoLogico.registrarObserver(observerElemento);
+	public void registrarElemento(ElementoLogico elementoLogico) {
+		panelNivel.incorporarElemento(elementoLogico);
+		panelNivel.repaint();
 		refrescar();
-		return observerElemento;
 	}
 	
 	public void registrarOyenteVentana() {
@@ -170,6 +169,10 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	
 	public ControladorJuego getControlador() {
 		return miControladorJuego;
+	}
+	
+	public void repintarPanel() {
+		panelNivel.repaint();
 	}
 
 	public void setVida(int v) { 

@@ -24,7 +24,7 @@ public class Rojo extends PowerUp{
 	public void visitar(Bro b) {
 		if (!eliminado) {
 	        eliminado = true;
-
+ 
 	        // Guardar daño actual ANTES de modificarla
 	        final int danioOriginal = b.getDanio(); // ← usamos 'final' para que sea accesible dentro del TimerTask
 

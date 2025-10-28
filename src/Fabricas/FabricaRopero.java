@@ -35,7 +35,8 @@ public class FabricaRopero {
 		retornar.put(14, rutaCarpeta+"/Bro/bro_muriendo.png"); 
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -50,7 +51,8 @@ public class FabricaRopero {
 		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -62,7 +64,8 @@ public class FabricaRopero {
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -82,7 +85,8 @@ public class FabricaRopero {
 		retornar.put(9, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -94,7 +98,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -106,7 +111,8 @@ public class FabricaRopero {
 	
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -116,7 +122,8 @@ public class FabricaRopero {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -129,7 +136,8 @@ public class FabricaRopero {
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 800, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -139,7 +147,8 @@ public class FabricaRopero {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -149,7 +158,8 @@ public class FabricaRopero {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -159,7 +169,8 @@ public class FabricaRopero {
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -170,7 +181,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/Estructuras/.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -181,7 +193,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/Estructuras/estatica.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(250, 70, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -193,7 +206,8 @@ public class FabricaRopero {
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -204,7 +218,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+".png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -220,7 +235,8 @@ public class FabricaRopero {
 		retornar.put(5, rutaCarpeta+"/BolaFuego/bola_fuego_izq_2.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -237,7 +253,8 @@ public class FabricaRopero {
 		retornar.put(6, rutaCarpeta+"/BolaNieve/bola_nieve_derritiendose_3.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -248,7 +265,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_azul.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -258,7 +276,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_roja.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -268,7 +287,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -278,7 +298,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/PowerUps/pocion_verde.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -288,7 +309,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/PowerUps/fruta.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -300,7 +322,8 @@ public class FabricaRopero {
 		//llenar el mapeo
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
@@ -311,7 +334,8 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+".png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			cache.put(entry.getKey(), imagen);
+			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 

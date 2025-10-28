@@ -17,7 +17,7 @@ public class Bro extends Personaje {
     protected boolean saltando;
     protected Ropero ropero;
     protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
-    protected static final float IMPULSO_SALTO = -20; // velocidad hacia arriba
+    protected static final float IMPULSO_SALTO = -31; // velocidad hacia arriba
     protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
     protected boolean enSuelo;
 
@@ -151,4 +151,9 @@ public class Bro extends Personaje {
 		// TODO Auto-generated method stub
 		
 	}
+	
+	public float getVelocidadY() {
+		return velocidadY;
+	} 
+
 }

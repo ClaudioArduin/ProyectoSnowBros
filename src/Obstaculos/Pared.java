@@ -17,7 +17,6 @@ public class Pared extends Obstaculo {
 
 	@Override
 	public void visitar(Bro b) {
-		// TODO Auto-generated method stub
 		
 	}
 

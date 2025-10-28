@@ -2,7 +2,7 @@ package Personajes;
 
 public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento {
     
-    private static int VELOCIDAD = 10; // Velocidad lenta para movimiento básico
+    private static int VELOCIDAD = 3; // Velocidad lenta para movimiento básico
     
     
     private static int direccion = 1; 

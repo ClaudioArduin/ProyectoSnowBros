@@ -30,20 +30,16 @@ public class HiloParaBro extends Thread {
     @Override
     public void run() { 
     	seguir = true;
-        while (seguir) {  
-            for (ElementoJuego e : elementosDeJuego) {
-                e.notificarObserver();
-            } 
+        while (seguir) {
+        	nivel.repintarPanel();
         	bro.mover();
-            bro.notificarObserver();
             for (Movible e : elementosMovibles) {
                 e.mover();
-                e.notificarObserver();
             }
             nivel.verificarColisiones();
             nivel.eliminarPendientes();
             try {
-                Thread.sleep(16,67);
+                Thread.sleep(20);
                 
             } catch (InterruptedException e) {
                 e.printStackTrace();

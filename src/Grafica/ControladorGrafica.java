@@ -12,7 +12,7 @@ public interface ControladorGrafica {
 	public void mostrarPanelDominio();
 	public void mostrarPanelModoJuego();
 	public void mostrarPanelGameOver();
-	public Observer registrarElemento(ElementoLogico elementoLogico);
+	public void registrarElemento(ElementoLogico elementoLogico);
 	public void eliminarme(ElementoJuego elemento);
 
 	public void setVida(int v);
@@ -20,5 +20,6 @@ public interface ControladorGrafica {
 	public void setPuntaje(int p);
 	
 	public void setVelocidad(int v);
+	public void repintarPanel();
 	
 }

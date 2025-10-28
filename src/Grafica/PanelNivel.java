@@ -6,10 +6,13 @@ import java.awt.Component;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.LinkedList;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.FontFormatException;
+import java.awt.Graphics;
+import java.awt.Image;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -20,20 +23,20 @@ import Juego.ElementoLogico;
 
 public class PanelNivel extends PanelVista implements java.awt.event.KeyListener { 
 
-	protected JLabel imagenFondoNivel, labelVida;
+	protected JLabel labelVida;
+	protected Image imagenFondoNivel;
 	protected JPanel panelInfo;
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
+	protected LinkedList<ElementoLogico> elementosADibujar;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
-		
-		imagenFondoNivel = new JLabel(new ImageIcon(getClass().getResource("/Recursos/FondoNivel.png")));
-		imagenFondoNivel.setBounds(0, 0, 800, 700);
+		elementosADibujar= new LinkedList<>();
+		imagenFondoNivel = new ImageIcon(getClass().getResource("/Recursos/FondoNivel.png")).getImage();
 		setLayout(new BorderLayout());
 		this.setFocusable(true);
 		this.requestFocusInWindow();
 		addKeyListener(this);
-		this.add(imagenFondoNivel, BorderLayout.CENTER);
 		configurarPanelInfo();
 		
 	}
@@ -52,11 +55,8 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		this.add(panelInfo, BorderLayout.NORTH);
 	}
 	
-	public Observer incorporarElemento(ElementoLogico elementoLogico) {
-		ObserverGrafico observerGrafico = new ObserverGrafico(elementoLogico);
-		observerGrafico.setBounds(elementoLogico.getX(), elementoLogico.getY(), 600, 300);
-		imagenFondoNivel.add(observerGrafico);	
-		return observerGrafico;
+	public void incorporarElemento(ElementoLogico elementoLogico) {
+		this.elementosADibujar.add(elementoLogico);
 	
 	}
 	public void keyPressed(KeyEvent e) {
@@ -99,9 +99,24 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
         labelVida.setText(nuevoTexto);
 	}
 	
+	
+	
 	public void eliminarme(ElementoJuego elemento) {
-		imagenFondoNivel.remove((Component)elemento.getObserver());
-		imagenFondoNivel.repaint();
+		elementosADibujar.remove(elemento);
+		this.repaint();
+	}
+	
+	protected void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		if(this.imagenFondoNivel !=null) {
+			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+		}
+		for (ElementoLogico elemento : elementosADibujar) {
+			Image spriteActual = elemento.getRopero().getRutaImagenActual();
+			if(spriteActual!=null) {
+				g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+			}
+		}
 	}
 	
 	private class FontLoader {
