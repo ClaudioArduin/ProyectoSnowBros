@@ -16,18 +16,23 @@ public class TrollRojo extends Enemigo implements Transformable{
 	public void setEstadoVisual(int estadoVisual){
 		ropero.setEstadoActual(estadoVisual);
 	}
+	
 	public void setX(int x) {
 		this.x =x;
 	}
+	
 	public void setY(int y) {
 		this.y =y;
 	}
+	
 	public void mover() {
   		estrategiaActual.mover(this);
 	}
+	
 	public void cambiarSentido() {
 		estrategiaActual.cambiarDireccion();
 	}
+	
 	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);
@@ -39,22 +44,17 @@ public class TrollRojo extends Enemigo implements Transformable{
 		b.setY(0);
 		miJuego.setVida(b.getVida());
 	}
-
+	
 	@Override
 	public void visitar(TrollAmarillo b) {}
-
 	@Override
 	public void visitar(TrollRojo b) {}
-
 	@Override
 	public void visitar(Calabaza b) {}
-
 	@Override
 	public void visitar(RanaDeFuego b) {}
-
 	@Override
 	public void visitar(Fantasma b) {}
-
 	@Override
 	public void visitar(Jefe b) {}
 }

@@ -14,11 +14,12 @@ public class DisparoNieve extends Proyectil{
 	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero) {
 		super(x, y, ancho, alto, ropero);
 	}
+	
+	
 
 	@Override
 	public void mover() {
 		// TODO Auto-generated method stub
-		
 	}
 
 	@Override
@@ -28,28 +29,22 @@ public class DisparoNieve extends Proyectil{
 	}
 
 	@Override
-	public void visitar(Bro b) {
-	
-	}
-
+	public void visitar(Bro b) {}
 	@Override
 	public void visitar(TrollAmarillo b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(TrollRojo b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(Calabaza b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(RanaDeFuego b) {
 		// TODO Auto-generated method stub

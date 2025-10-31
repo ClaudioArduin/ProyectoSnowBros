@@ -48,39 +48,15 @@ public class Azul extends PowerUp {
 	}
 
 	@Override
-	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollAmarillo b) {}
 	@Override
-	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollRojo b) {}
 	@Override
-	public void visitar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(RanaDeFuego b) {}
 	@Override
-	public void visitar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Jefe b) {}
 }

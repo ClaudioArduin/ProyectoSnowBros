@@ -1,7 +1,5 @@
 package Juego;
 
-
-
 import java.awt.Rectangle;
 
 import Fabricas.Ropero;
@@ -59,24 +57,20 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	  }
 	  public Rectangle getBounds() {
 	        return new Rectangle(x, y, ancho, alto);
-		}
+	  }
 	  public void setVida(int v) {
 			miJuego.setVida(v);
-		}
-		
-		public void setPuntaje(int p) {
+	  }
+	  public void setPuntaje(int p) {
 			miJuego.setPuntaje(p);
-		}
-		
-		public void setVelocidad(int v) {
+	  }
+	  public void setVelocidad(int v) {
 			miJuego.setVelocidad(v);
-		}
-		
-		public void setJuego(Juego j) {
+	  }
+	  public void setJuego(Juego j) {
 			miJuego= j;
-		}
-		
-		public Observer getObserver() {
-			return observer;
-		}
+	  }
+	  public Observer getObserver() {
+		  return observer;
+	  }
 }
