@@ -148,5 +148,11 @@ public class Nivel {
 	        }
 	    }
 	}
+
+	public void disparar() {
+		bro.disparar();
+		System.out.println("Disparo");
+		
+	}
 	
 }

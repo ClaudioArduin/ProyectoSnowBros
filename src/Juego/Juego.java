@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import Proyectil.*;
 
 public class Juego implements ControladorJuego{
 	
@@ -99,5 +100,15 @@ public class Juego implements ControladorJuego{
 	public void perder() {
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
+	}
+
+	@Override
+	public void disparar() {
+		nivelActual.disparar();
+		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY());
+		nivelActual.agregarMovible(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
+		controladorGrafica.registrarElemento(disparo);
 	}
 } 

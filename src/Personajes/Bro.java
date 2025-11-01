@@ -178,6 +178,11 @@ public class Bro extends Personaje {
 	
 	public float getVelocidadY() {
 		return velocidadY;
+	}
+
+	public void disparar() {
+		miEstilo.setEstadoActual(14);
+		
 	} 
 
 }

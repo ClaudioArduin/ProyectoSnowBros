@@ -63,7 +63,8 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	    int key = e.getKeyCode();
 	    if (key == KeyEvent.VK_A) controladorVistas.getControlador().setMoviendoIzquierda(true);
 	    if (key == KeyEvent.VK_D) controladorVistas.getControlador().setMoviendoDerecha(true);
-	    if (key == KeyEvent.VK_SPACE) controladorVistas.getControlador().setSaltando(true);
+	    if (key == KeyEvent.VK_W) controladorVistas.getControlador().setSaltando(true);
+	    if(key == KeyEvent.VK_SPACE) controladorVistas.getControlador().disparar();
 	}
 
 
@@ -71,7 +72,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	    int key = e.getKeyCode();
 	    if (key == KeyEvent.VK_A) controladorVistas.getControlador().setMoviendoIzquierda(false);
 	    if (key == KeyEvent.VK_D) controladorVistas.getControlador().setMoviendoDerecha(false);
-	    if (key == KeyEvent.VK_SPACE) controladorVistas.getControlador().setSaltando(false);
+	    if (key == KeyEvent.VK_W) controladorVistas.getControlador().setSaltando(false);
 	}
 	@Override
 	public void keyTyped(KeyEvent e) {

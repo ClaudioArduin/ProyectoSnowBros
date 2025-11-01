@@ -9,7 +9,6 @@ import Proyectil.*;
 public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQUE LA FABRICA SE TIENE QUE ENCARGAR DE DECIDIR CON QUE ANVHO Y ALTO CREARLOS
 	
 	protected FabricaRopero fabricaDeRoperos;
-	protected EstrategiaDeMovimiento estrategiaInicialCaer;
 	public FabricaElementosJuego(FabricaRopero fabricaDeRoperos) {
 		this.fabricaDeRoperos = fabricaDeRoperos;
 	} 
@@ -21,34 +20,29 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}  
 	
 	public TrollRojo crearTrollRojo(int x, int y) {
-		estrategiaInicialCaer= new EstrategiaBasicaDeMovimientoCaida();
 		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
-		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 80, 60, roperoParaTrollRojo,estrategiaInicialCaer );
+		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 80, 60, roperoParaTrollRojo,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoTrollRojo;
 	}
 	
 	public TrollAmarillo crearTrollAmarillo(int x, int y) {
-		estrategiaInicialCaer= new EstrategiaBasicaDeMovimientoCaida();
 		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
-		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 80, 80, roperoParaTrollAmarillo,estrategiaInicialCaer);
+		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 80, 80, roperoParaTrollAmarillo,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoTrollAmarillo;
 	}
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
-		estrategiaInicialCaer= new EstrategiaBasicaDeMovimientoCaida();
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80, fabricaDeRoperos.crearRoperoRanaDeFuego(),estrategiaInicialCaer);
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80, fabricaDeRoperos.crearRoperoRanaDeFuego(),new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoRanaDeFuego;
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
-		estrategiaInicialCaer= new EstrategiaBasicaDeMovimientoCaida();
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, fabricaDeRoperos.crearRoperoCalabaza(),estrategiaInicialCaer);
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
-		estrategiaInicialCaer= new EstrategiaBasicaDeMovimientoCaida();
-		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, fabricaDeRoperos.crearRoperoFantasma(),estrategiaInicialCaer);
+		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoFantasma;
 	}
 	
@@ -120,6 +114,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public VidaExtra crearPowerUpVidaExtra(int x, int y) {
 		VidaExtra vidaExtra= new VidaExtra(x,y,20,20,fabricaDeRoperos.crearRoperoVidaExtra());
 		return vidaExtra;
+	}
+
+	public DisparoNieve crearDisparoNieve(int x, int y) {
+		DisparoNieve disparo = new DisparoNieve(x, y, 40, 40, fabricaDeRoperos.crearRoperoDisparoNieve());
+		return disparo;
 	}
 
 }
