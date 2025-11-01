@@ -10,4 +10,5 @@ public interface ControladorJuego {
 	public void setMoviendoIzquierda(boolean b);
 	public void setSaltando(Boolean b);
 	public void setModoJuego(ModoDeJuego modo);
+	public void disparar();
 }

@@ -26,11 +26,11 @@ public class Azul extends PowerUp {
 	        final int velocidadOriginal = b.getVelocidad(); // ← usamos 'final' para que sea accesible dentro del TimerTask
 
 	        // Aplicar efecto temporal
-	        b.aumentarVelocidad(velocidadAgregado); // sube a 15
-	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+	        b.aumentarVelocidad(velocidadAgregado); // sube a 10
+	        b.setPuntaje(b.getPuntaje()+this.getPuntaje()); // sumamos puntaje al bro
 	        miJuego.setVelocidad(b.getVelocidad());
 	        miJuego.setPuntaje(b.getPuntaje());
-
+	        
 	        // Eliminar el power-up del mapa
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
@@ -44,7 +44,7 @@ public class Azul extends PowerUp {
 	                miJuego.setVelocidad(b.getVelocidad());
 	            }
 	        }, tiempoEfecto);
-	    }
+	     }
 	}
 
 	@Override

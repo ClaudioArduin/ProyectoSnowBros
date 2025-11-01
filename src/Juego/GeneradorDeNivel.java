@@ -128,6 +128,7 @@ public class GeneradorDeNivel {
 	                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
 	                    break;
 	                    
+	                    
 	                case "AZUL" : 
 	                	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y);
 	                	nuevoNivel.agregarElemento(azul);
@@ -135,11 +136,14 @@ public class GeneradorDeNivel {
 	                	azul.setJuego(j);
 	                	break;
 	                	
+	                	
 	                case "ROJO" : 
 	                	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y);
 	                	nuevoNivel.agregarElemento(rojo);
 	                	rojo.setNivel(nuevoNivel);
 	                	rojo.setJuego(j);
+	                	break;
+	                	
 	                	
 	                case "VERDE":
 	                	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y);
@@ -147,12 +151,14 @@ public class GeneradorDeNivel {
 	                	verde.setNivel(nuevoNivel);
 	                	verde.setJuego(j);
 	                	break;
+	                	
 	                case "FRUTA":
 	                	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y);
 	                	nuevoNivel.agregarElemento(fruta);
 	                	fruta.setNivel(nuevoNivel);
 	                	fruta.setJuego(j);
 	                	break;
+	                	
 	                case "VIDA_EXTRA":
 	                	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y);
 	                	nuevoNivel.agregarElemento(vidaExtra);

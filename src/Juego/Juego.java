@@ -7,6 +7,7 @@ import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
 import PowerUps.GeneradorRandomPowerUp;
+import Proyectil.*;
 
 public class Juego implements ControladorJuego{
 	
@@ -99,6 +100,16 @@ public class Juego implements ControladorJuego{
 	public void perder() {
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
+	}
+
+	@Override
+	public void disparar() {
+		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
+		nivelActual.agregarMovible(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
+		nivelActual.disparaBro(disparo);
+		controladorGrafica.registrarElemento(disparo);
 	}
 	
 	public void generarPowerUpRandom() {

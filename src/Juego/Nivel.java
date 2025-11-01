@@ -4,6 +4,8 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
+import Proyectil.*;
+
 import java.awt.Rectangle;
 public class Nivel {
 	 
@@ -148,5 +150,11 @@ public class Nivel {
 	        }
 	    }
 	}
-	
+	public void disparaBro(DisparoNieve d) {
+		bro.disparar();
+		hiloBro.agregarElemento(d);
+		hiloBro.agregarMovible(d);
+		System.out.println("Disparo");
+		
+	}
 }

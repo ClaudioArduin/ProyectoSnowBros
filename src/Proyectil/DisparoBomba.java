@@ -12,8 +12,8 @@ import Personajes.TrollRojo;
 
 public class DisparoBomba extends Proyectil{
 	
-	public DisparoBomba(int x, int y, int ancho, int alto, Ropero ropero) {
-		super(x, y, ancho, alto, ropero);
+	public DisparoBomba(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
+		super(x, y, ancho, alto, ropero, direccion);
 	}
 
 	@Override

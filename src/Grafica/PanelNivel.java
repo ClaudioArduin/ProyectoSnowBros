@@ -64,6 +64,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	    if (key == KeyEvent.VK_A) controladorVistas.getControlador().setMoviendoIzquierda(true);
 	    if (key == KeyEvent.VK_D) controladorVistas.getControlador().setMoviendoDerecha(true);
 	    if (key == KeyEvent.VK_W) controladorVistas.getControlador().setSaltando(true);
+	    if(key == KeyEvent.VK_SPACE) controladorVistas.getControlador().disparar();
 	}
 
 
