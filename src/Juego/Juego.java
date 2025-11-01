@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import PowerUps.GeneradorRandomPowerUp;
 
 public class Juego implements ControladorJuego{
 	
@@ -23,25 +24,24 @@ public class Juego implements ControladorJuego{
 	
 	public void iniciarPartida() {
 		nivelActual = generador.generarNivel1(miFabrica, this);
-		registrarObservers();
+		registrarBro();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
 	}
 	
-	public void registrarObservers() {
-		LinkedList<ElementoJuego> elementosDeJuego; 
-		elementosDeJuego=nivelActual.getElementosJuego();
-		for(ElementoJuego elem:elementosDeJuego) {
-			controladorGrafica.registrarElemento(elem);
-		}
+	public void registrarBro() {
 		controladorGrafica.registrarElemento(nivelActual.getBro());
+	}
+	
+	public void registrarElemento(ElementoJuego elem){
+		controladorGrafica.registrarElemento(elem);
 	}
 
 	public void repintarPanel() {
 		controladorGrafica.repintarPanel();
-	}
+	} 
 	
 	public Nivel getNivel() {
 		return nivelActual;
@@ -87,7 +87,7 @@ public class Juego implements ControladorJuego{
 	public void setPuntaje(int p) {
 		controladorGrafica.setPuntaje(p);
 	}
-	
+	 
 	public void setVelocidad(int v) {
 		controladorGrafica.setVelocidad(v);
 	}
@@ -100,4 +100,8 @@ public class Juego implements ControladorJuego{
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
 	}
-} 
+	
+	public void generarPowerUpRandom() {
+		new GeneradorRandomPowerUp(this, nivelActual, miFabrica);
+	}
+}
