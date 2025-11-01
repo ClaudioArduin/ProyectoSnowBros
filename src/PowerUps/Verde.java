@@ -1,15 +1,19 @@
 package PowerUps;
 
 import Fabricas.Ropero;
+import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
+import Personajes.Enemigo;
 import Personajes.Fantasma;
 import Personajes.Jefe;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
-
+//Detiene temporalmente a todos los enemigos en pantalla. Se genera al azar al eliminar
+//enemigos o al completar un nivel. El jugador al colisionar con él recibe el efecto
+//temporal. Desaparece después de un tiempo en pantalla si no se recoge.
 public class Verde extends PowerUp{
 
 	public Verde(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -20,44 +24,30 @@ public class Verde extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
-		
+		if(!eliminado) { //para que el power up afecte una sola vez
+			b.setPuntaje(b.getPuntaje()+this.getPuntaje());
+			miNivel.marcarParaEliminar((ElementoJuego) this);
+			miJuego.eliminarme(this);
+			miJuego.setPuntaje(b.getPuntaje());
+			eliminado=true;
+			for(Enemigo e: miNivel.getMisEnemigos()) {
+				e.detenerTemporalmente(tiempoEfecto);
+			}
+		}
 	}
-
+		
+	
 	@Override
-	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollAmarillo b) {}
 	@Override
-	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollRojo b) {}
 	@Override
-	public void visitar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(RanaDeFuego b) {}
 	@Override
-	public void visitar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Jefe b) {}
 
 }

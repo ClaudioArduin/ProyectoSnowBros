@@ -2,7 +2,6 @@ package PowerUps;
 
 import java.util.Timer;
 import java.util.TimerTask;
-
 import Fabricas.Ropero;
 import Juego.ElementoJuego;
 
@@ -12,14 +11,8 @@ public abstract class PowerUp extends ElementoJuego {
 	protected int tiempoEfecto=10000;
 	protected boolean eliminado;
 	public PowerUp(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
-		// TODO Auto-generated constructor stub
-		//desaparece el power up despues de cierto tiempo
-		
-		//crea temporizador
-		Timer timer = new Timer();
-		// Programar una tarea que se ejecutará una 
-		//sola vez después de 'tiempoEnMapa' milisegundos
+		super(x, y, alto, ancho, ropero);	//desaparece el power up despues de cierto tiempo
+		Timer timer = new Timer(); //crea temporizador
 	    timer.schedule(new TimerTask() {
 	        @Override
 	        // Esta es la tarea que se ejecutará cuando se cumpla el tiempo

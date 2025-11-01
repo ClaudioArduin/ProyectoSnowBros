@@ -10,8 +10,5 @@ public interface ElementoLogico {
 	public int getAncho();
 	public int getAlto();
 	public void registrarObserver(Observer observer);
-	
-	
-	
 }
  

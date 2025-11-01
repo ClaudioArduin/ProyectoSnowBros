@@ -11,15 +11,26 @@ import Personajes.TrollRojo;
 
 public class DisparoNieve extends Proyectil{
 	
-	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero) {
-		super(x, y, ancho, alto, ropero);
+	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
+		super(x, y, ancho, alto, ropero, direccion);
+		tiempoDeVida=2000;
+		estaVivo=true;
+		velocidad = 10*direccion;
+		
 	}
+	
+	
 
 	@Override
 	public void mover() {
-		// TODO Auto-generated method stub
-		
-	}
+		//Actualiza posicion
+		x += velocidad;
+		//resta tiempo de vida
+		tiempoDeVida-=20;
+		if(tiempoDeVida<=0) {
+			miNivel.marcarParaEliminar(this);
+		}
+}
 
 	@Override
 	public void notificarObserver() {
@@ -28,28 +39,22 @@ public class DisparoNieve extends Proyectil{
 	}
 
 	@Override
-	public void visitar(Bro b) {
-	
-	}
-
+	public void visitar(Bro b) {}
 	@Override
 	public void visitar(TrollAmarillo b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(TrollRojo b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(Calabaza b) {
 		// TODO Auto-generated method stub
 		
 	}
-
 	@Override
 	public void visitar(RanaDeFuego b) {
 		// TODO Auto-generated method stub

@@ -19,47 +19,24 @@ public class Fruta extends PowerUp{
 	public int getPuntajeFruta() {return puntajeFruta;}
 	@Override
 	public void visitar(Bro b) {
-		b.setPuntaje(b.getPuntaje()+getPuntaje()+getPuntajeFruta());
-		miNivel.marcarParaEliminar((ElementoJuego) this);
-		miJuego.eliminarme(this);
-		miJuego.setPuntaje(b.getPuntaje());
+		if(!eliminado) {
+			b.setPuntaje(b.getPuntaje()+getPuntaje()+getPuntajeFruta());
+			miNivel.marcarParaEliminar((ElementoJuego) this);
+			miJuego.eliminarme(this);
+			miJuego.setPuntaje(b.getPuntaje());
+		}
 	}
 
 	@Override
-	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollAmarillo b) {}
 	@Override
-	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollRojo b) {}
 	@Override
-	public void visitar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(RanaDeFuego b) {}
 	@Override
-	public void visitar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	
+	public void visitar(Jefe b) {}
 }

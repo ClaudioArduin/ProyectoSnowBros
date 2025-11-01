@@ -86,8 +86,13 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaParedDestructible;
 	}
 	
-	public DisparoBomba crearDisparoBomba(int x, int y) {
-		DisparoBomba disparo = new DisparoBomba(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba());
+	public DisparoBomba crearDisparoBomba(int x, int y, int direccion) {
+		DisparoBomba disparo = new DisparoBomba(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion);
+		return disparo;
+	}
+	
+	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) {
+		DisparoFuego disparo = new DisparoFuego(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion);
 		return disparo;
 	}
 	
@@ -116,9 +121,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return vidaExtra;
 	}
 
-	public DisparoNieve crearDisparoNieve(int x, int y) {
-		DisparoNieve disparo = new DisparoNieve(x, y, 40, 40, fabricaDeRoperos.crearRoperoDisparoNieve());
+	public DisparoNieve crearDisparoNieve(int x, int y, int direccion) {
+		DisparoNieve disparo = new DisparoNieve(x, y, 40, 40, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
 		return disparo;
 	}
-
 }

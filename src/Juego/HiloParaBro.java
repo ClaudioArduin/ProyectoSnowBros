@@ -50,4 +50,11 @@ public class HiloParaBro extends Thread {
     public void parar() {
     	seguir = false;
     }
+    public void agregarMovible(Movible m) {
+    	elementosMovibles.add(m);
+    }
+    
+    public void agregarElemento(ElementoJuego e) {
+    	elementosDeJuego.add(e);
+    }
 }

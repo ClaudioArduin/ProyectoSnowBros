@@ -28,15 +28,55 @@ public class Bro extends Personaje {
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
     }
-
+    
+    public void setEnSuelo(boolean b) {
+        enSuelo = b;
+        if (b) {
+            velocidadY = 0;
+        }
+    }
+    public void setModoJuego(ModoDeJuego modo) {
+    	miInformacion.setModoJuego(modo);
+    }
+    
+    public int getPuntaje() {
+    	return miInformacion.getPuntaje();
+    }
+    
+    public void disminuirVida() {
+    	miInformacion.restarVida();
+    }
+    
+    public void aumentarVelocidad(int velocidad) {
+    	VELOCIDAD_MOV += velocidad;
+    }
+    
+    public void disminuirVelocidad(int velocidad) {
+    	VELOCIDAD_MOV -= velocidad;
+    }
+    
+    public void setDanio(int d) {
+    	danio += d;
+    }
+    
+    public int getVelocidad() {
+    	return VELOCIDAD_MOV;
+    }
+   
+    public int getDanio() {
+    	return danio;
+    }
+    
+    
+    public int getVida() {
+    	return miInformacion.getVidas();
+    }
+    
     public void moverDerecha(boolean b) {
         movimientoDerecha = b;
     }
     
-    public void setModoJuego(ModoDeJuego modo) {
-    	miInformacion.setModoJuego(modo);
-    }
-
+   
     public void moverIzquierda(boolean b) {
         movimientoIzquierda = b;
     }
@@ -111,47 +151,16 @@ public class Bro extends Personaje {
         }
     }
 
-    public void setEnSuelo(boolean b) {
-        enSuelo = b;
-        if (b) {
-            velocidadY = 0;
-        }
-    }
-    
-    public int getVelocidad() {
-    	return VELOCIDAD_MOV;
-    }
-    
-    public void aumentarVelocidad(int velocidad) {
-    	VELOCIDAD_MOV += velocidad;
-    }
-    public void disminuirVelocidad(int velocidad) {
-    	VELOCIDAD_MOV -= velocidad;
-    }
-    
-    
-    public int getDanio() {
-    	return danio;
-    }
-    
-    public void setDanio(int d) {
-    	danio += d;
-    }
-    public int getVida() {
-    	return miInformacion.getVidas();
-    }
-    
-    public void disminuirVida() {
-    	miInformacion.restarVida();
-    }
-
+   
     public void aceptar(Visitor c) {
         c.visitar(this);
     }
-    public int getPuntaje() {
-    	return miInformacion.getPuntaje();
+    public void setPuntaje(int p) {
+        miInformacion.setPuntaje(p);
     }
-
+    public void setVida(int v) {
+    	miInformacion.setVida(v);
+    }
     @Override
     public void visitar(Bro b) {}
     @Override
@@ -180,8 +189,12 @@ public class Bro extends Personaje {
 		return velocidadY;
 	}
 
+	public int getDireccion() {
+		return ultimaDireccion;
+	}
+
 	public void disparar() {
-		miEstilo.setEstadoActual(14);
+		miEstilo.setEstadoActual(13);
 		
 	} 
 

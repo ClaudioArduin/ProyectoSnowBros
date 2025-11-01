@@ -50,20 +50,14 @@ public class Rojo extends PowerUp{
 
 	@Override
 	public void visitar(TrollAmarillo b) {}
-
 	@Override
 	public void visitar(TrollRojo b) {}
-
 	@Override
 	public void visitar(Calabaza b) {}
-
 	@Override
 	public void visitar(RanaDeFuego b) {}
-
 	@Override
 	public void visitar(Fantasma b) {}
-
 	@Override
 	public void visitar(Jefe b) {}
-	
 }
