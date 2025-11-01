@@ -131,7 +131,12 @@ public class Bro extends Personaje {
     public void aceptar(Visitor c) {
         c.visitar(this);
     }
-
+    public void setPuntaje(int p) {
+        miInformacion.setPuntaje(p);
+    }
+    public void setVida(int v) {
+    	miInformacion.setVida(v);
+    }
     @Override
     public void visitar(Bro b) {}
     @Override

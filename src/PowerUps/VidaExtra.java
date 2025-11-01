@@ -18,13 +18,15 @@ public class VidaExtra extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
-		b.setVida(b.getVida()+1);
-		b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-		miNivel.marcarParaEliminar((ElementoJuego) this);
-		miJuego.eliminarme(this);
-		miJuego.setVida(b.getVida());
-		miJuego.setPuntaje(b.getPuntaje());
-		eliminado=true;
+		if(!eliminado) {
+			b.setVida(b.getVida()+1);
+			b.setPuntaje(b.getPuntaje()+this.getPuntaje());
+			miNivel.marcarParaEliminar((ElementoJuego) this);
+			miJuego.eliminarme(this);
+			miJuego.setVida(b.getVida());
+			miJuego.setPuntaje(b.getPuntaje());
+			eliminado=true;
+		}
 	}
 	
 	@Override
