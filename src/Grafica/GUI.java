@@ -15,6 +15,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	protected PanelVista panelDominio;
 	protected PanelVista panelModoJuego;
 	protected PanelVista panelGameOver;
+	protected PanelGanar panelGanar;
 	
 	public GUI(ControladorJuego miJuego) {
 		miControladorJuego = miJuego;
@@ -24,6 +25,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelDominio = new PanelDominio(this);
 		panelModoJuego = new PanelModoJuego(this);
 		panelGameOver= new PanelGameOver(this);
+		panelGanar = new PanelGanar(this);
 		ventana = new JFrame("Snow Bros");
 		registrarOyenteVentana();
 	}
@@ -42,6 +44,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	    panelDominio.setBounds(0, 0, 800, 700);
 	    panelModoJuego.setBounds(0, 0, 800, 700);
 	    panelGameOver.setBounds(0,0,800,700);
+	    panelGanar.setBounds(0,0,800,700);
 	    
 	    ventana.add(panelGameOver);
 		ventana.add(panelModoJuego);
@@ -49,12 +52,14 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		ventana.add(panelPuntaje);
 		ventana.add(panelDominio);
 		ventana.add(panelNivel);
+		ventana.add(panelGanar);
 		
 		panelPuntaje.setVisible(false);
 	    panelNivel.setVisible(false);
 	    panelDominio.setVisible(false);
 	    panelModoJuego.setVisible(false);
 	    panelGameOver.setVisible(false);
+	    panelGanar.setVisible(false);
 	    
 		ventana.setVisible(true);
 		mostrarPanelPrincipal();
@@ -80,6 +85,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
         panelPrincipal.setVisible(true);
+        panelGanar.setVisible(false);
 		refrescar();
 	}
 
@@ -91,6 +97,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
         panelPuntaje.setVisible(true);
+        panelGanar.setVisible(false);
 		refrescar();
 	}
  
@@ -102,6 +109,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelModoJuego.setVisible(false);
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
+        panelGanar.setVisible(false);
 		refrescar();
 	}
 
@@ -113,6 +121,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelModoJuego.setVisible(true);
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
+        panelGanar.setVisible(false);
 		refrescar();
 	}
 	@Override
@@ -124,7 +133,21 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelModoJuego.setVisible(false);
         panelNivel.setVisible(false);
         panelGameOver.setVisible(true);
+        panelGanar.setVisible(false);
         refrescar();
+	}
+	
+	@Override
+	public void mostrarPanelGanar() {
+		panelPuntaje.setVisible(false);
+	    panelDominio.setVisible(false);
+	    panelPrincipal.setVisible(false);
+		panelModoJuego.setVisible(false);
+        panelNivel.setVisible(false);
+        panelGameOver.setVisible(false);
+        panelGanar.setVisible(true);
+        refrescar();
+		
 	}
 
 	@Override
@@ -146,7 +169,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	public void iniciarJuego() {
-		miControladorJuego.iniciarPartida();
+		miControladorJuego.generarNivelUno();
 		refrescar();
 	}
 	
@@ -199,4 +222,6 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
 		refrescar();
 	}
+
+	
 }

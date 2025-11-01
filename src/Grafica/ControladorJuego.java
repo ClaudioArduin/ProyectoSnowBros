@@ -4,7 +4,7 @@ import Juego.ModoDeJuego;
 
 public interface ControladorJuego {
 
-	public void iniciarPartida();
+	public void generarNivelUno();
 	public void setDominio(int dominio);
 	public void setMoviendoDerecha(boolean b);
 	public void setMoviendoIzquierda(boolean b);

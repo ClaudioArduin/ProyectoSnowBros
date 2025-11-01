@@ -15,6 +15,7 @@ public class GeneradorDeNivel {
 	}
 	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos, Juego j) { 
 	        Nivel nuevoNivel = new Nivel(j);
+	        nuevoNivel.setNumeroDeNivel(1);
 	        //leemos el archivo txt.
 	        InputStream inputStream = getClass().getResourceAsStream("/Recursos/Niveles/Nivel_Uno.txt");
 	        if (inputStream == null) {
@@ -171,7 +172,10 @@ public class GeneradorDeNivel {
 	        return nuevoNivel;
 	    }//metodo
 
-	public void generarNivel2(){
+	public Nivel generarNivel2(FabricaElementosJuego fabricaDeElementos, Juego j){
+		Nivel nuevoNivel = new Nivel(j);
+        nuevoNivel.setNumeroDeNivel(2);
+		return nuevoNivel;
 		
 	}
 	
