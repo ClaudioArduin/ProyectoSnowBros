@@ -28,7 +28,7 @@ public class Pared extends Obstaculo {
 
 	@Override
 	public void visitar(TrollRojo b) {
-		b.cambiarSentido();
+		b.setChoqueConPared();
 		
 		
 	}

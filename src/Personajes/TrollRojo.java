@@ -29,19 +29,31 @@ public class TrollRojo extends Enemigo implements Transformable{
   		estrategiaActual.mover(this);
 	}
 	
-	public void cambiarSentido() {
-		estrategiaActual.cambiarDireccion();
+	public void setChoqueConPared() {
+		estrategiaActual.recibirGolpePared(this);
+	}
+
+	/*
+	public void setColisionConBro() {
+		estrategiaActual.recibirColisionConBro(this);
+	}
+	*/
+	
+
+	public void setImpactosDeNieve() {
+		estrategiaActual.recibirImpactoDeNieve(this);
 	}
 	
-	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);
 	}
 
 	public void visitar(Bro b) {
-		b.disminuirVida();
+		/*b.disminuirVida();
 		b.setX(0);
 		b.setY(0);
+		*/
+		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
 	

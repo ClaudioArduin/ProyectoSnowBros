@@ -3,7 +3,7 @@ package Personajes;
 public class EstrategiaDetenida extends EstrategiaDeMovimiento{
 
 	@Override
-	public void mover(Personaje personaje) {
+	public void mover(Enemigo enemigo) {
 		// TODO Auto-generated method stub
 		
 	}
@@ -13,11 +13,11 @@ public class EstrategiaDetenida extends EstrategiaDeMovimiento{
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
-	@Override
-	public void cambiarDireccion() {
-		// TODO Auto-generated method stub
+	public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+		// No hacer nada, el enemigo está detenido , y no tiene sentido de ser
 		
-	}
+    }
+
+	
 	
 }

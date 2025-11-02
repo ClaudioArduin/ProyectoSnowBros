@@ -1,0 +1,33 @@
+package Personajes;
+
+public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
+    private static final int VELOCIDAD = 10;
+    private static final int BOLA_DE_NIEVE_ENEMIGO = 1;
+    private int direccion = 1; // 1 para derecha, -1 para izquierda 
+    @Override
+    public void mover(Enemigo enemigo) {
+        int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
+        int nuevaY = enemigo.getY() +5;
+        enemigo.setY(nuevaY);
+        enemigo.setX(nuevaX);
+        enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
+        
+        
+    }
+    public void setDireccion(int direccion) {
+        this.direccion = direccion;
+    }
+    
+    @Override
+    public int getClaveVisual() {
+        // Retornar la clave visual correspondiente a la estrategia avalancha
+        return 0; // Cambiar esto según la implementación
+    }
+    public void recibirGolpePared(Enemigo enemigo) {
+        enemigo.eliminarme();
+    }
+    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+        // No hacer nada, la avalancha no se ve afectada por Bros
+    }
+    
+}

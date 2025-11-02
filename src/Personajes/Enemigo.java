@@ -5,9 +5,11 @@ import java.util.TimerTask;
 
 import Fabricas.Ropero;
 
+
 public abstract class Enemigo extends Personaje{
 	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected EstrategiaDeMovimiento estrategiaActual;
+	protected boolean eliminado;
 	public Enemigo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
@@ -27,4 +29,16 @@ public abstract class Enemigo extends Personaje{
 	        }
 	    }, milisegundos);
 	}
+	public void eliminarme(){
+		eliminado = true;
+		//avisa al nivel que el elemento debe ser eliminado del mapa
+		miNivel.marcarParaEliminar(this);
+		//elimina el power up del juego
+		miJuego.eliminarme(this);
+	}
+	public void setChocarConPlataforma() {
+	    estrategiaActual.chocarConPlataforma(this);
+	}
+	
+	
 }

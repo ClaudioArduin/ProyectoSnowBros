@@ -3,6 +3,9 @@ package Proyectil;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
+import Personajes.EstrategiaBasicaDeMovimientoCaida;
+import Personajes.EstrategiaDeMovimiento;
+import Personajes.EstrategiaSemiCongelado;
 import Personajes.Fantasma;
 import Personajes.Jefe;
 import Personajes.RanaDeFuego;
@@ -47,7 +50,7 @@ public class DisparoNieve extends Proyectil{
 	}
 	@Override
 	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
+		b.setImpactosDeNieve();
 		
 	}
 	@Override

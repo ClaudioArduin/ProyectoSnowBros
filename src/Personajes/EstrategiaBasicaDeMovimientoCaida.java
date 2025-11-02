@@ -6,10 +6,16 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
  
 
     @Override
-    public void mover(Personaje contexto) {
-        int nuevaY = contexto.getY() + (1 * VELOCIDAD);
-        contexto.setY(nuevaY);
-        contexto.setEstadoVisual(0);
+    public void mover(Enemigo enemigo) {
+        int nuevaY = enemigo.getY() + (1 * VELOCIDAD);
+        enemigo.setY(nuevaY);
+        enemigo.setEstadoVisual(0);
+    }
+    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+        bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+		
     }
 
     @Override
@@ -18,9 +24,13 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    @Override
-    public void cambiarDireccion() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'cambiarDireccion'");
+    public void recibirImpactoDeNieve(Enemigo enemigo) {
+        EstrategiaDeMovimiento estrategiaSemicongelado=new EstrategiaSemiCongelado();
+        enemigo.setEstrategiaDeMovimiento(estrategiaSemicongelado);
+
+    }
+    public void chocarConPlataforma(Enemigo enemigo) {
+        EstrategiaBasicaDeMovimientoLateral estrategiaNuevaIzquierdaDerecha = new EstrategiaBasicaDeMovimientoLateral();
+        enemigo.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
     }
 }

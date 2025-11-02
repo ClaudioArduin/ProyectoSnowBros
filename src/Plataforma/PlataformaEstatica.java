@@ -31,9 +31,11 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(TrollRojo b) {
-		EstrategiaDeMovimiento estrategiaNuevaIzquierdaDerecha = new EstrategiaBasicaDeMovimientoLateral();
+
+		/*EstrategiaDeMovimiento estrategiaNuevaIzquierdaDerecha = new EstrategiaBasicaDeMovimientoLateral();
 		b.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
-		b.setY(b.getY()-10);
+		b.setY(b.getY()-5); */
+		b.setChocarConPlataforma();
 		
 	}
 

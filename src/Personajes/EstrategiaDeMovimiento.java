@@ -1,7 +1,16 @@
 package Personajes;
 
 public abstract class EstrategiaDeMovimiento {
-    public abstract void mover(Personaje personaje);
+    public abstract void mover(Enemigo enemigo);
     public abstract int getClaveVisual();
-    public abstract void cambiarDireccion();
+    public  void recibirGolpePared(Enemigo enemigo){
+        // Por defecto, no hacer nada.
+    }
+    public void recibirImpactoDeNieve(Enemigo enemigo) {
+        // Por defecto, no hacer nada.
+    }
+    public abstract void recibirColisionConBro(Enemigo enemigo, Bro bro) ;
+    public void chocarConPlataforma(Enemigo enemigo) {
+        enemigo.setY(enemigo.getY()-5);
+    }
 }

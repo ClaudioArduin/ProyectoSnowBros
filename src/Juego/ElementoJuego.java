@@ -73,4 +73,6 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	  public Observer getObserver() {
 		  return observer;
 	  }
+	  
+
 }

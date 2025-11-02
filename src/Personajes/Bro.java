@@ -29,6 +29,7 @@ public class Bro extends Personaje {
         this.miInformacion = new InfoJugador();
     }
     
+
     public void setEnSuelo(boolean b) {
         enSuelo = b;
         if (b) {

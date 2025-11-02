@@ -6,23 +6,29 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
     
     
     private static int direccion = 1; 
-    public void cambiarDireccion() {
+    public void recibirGolpePared(Enemigo enemigo) {
         direccion *= -1;
+    }
+    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+        bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+		
     }
 
     @Override
-    public void mover(Personaje contexto) {
-        int nuevaX = contexto.getX() + (direccion * VELOCIDAD);
-        int nuevaY = contexto.getY() +10;
-        contexto.setY(nuevaY);
+    public void mover(Enemigo  enemigo) {
+        int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
+        int nuevaY = enemigo.getY() + 5;
+        enemigo.setY(nuevaY);
         
-        contexto.setX(nuevaX);
+        enemigo.setX(nuevaX);
         
         // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
         if (direccion == 1) {
-            contexto.setEstadoVisual(1);
+            enemigo.setEstadoVisual(1);
         } else {
-            contexto.setEstadoVisual(0);
+            enemigo.setEstadoVisual(0);
         }
     }
 
@@ -31,4 +37,10 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
+
+    public void recibirImpactoDeNieve(Enemigo enemigo) {
+        EstrategiaSemiCongelado estrategiaSemicongelado=new EstrategiaSemiCongelado();
+        enemigo.setEstrategiaDeMovimiento(estrategiaSemicongelado);
+    }
+
 }

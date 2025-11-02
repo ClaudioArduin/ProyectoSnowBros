@@ -16,5 +16,6 @@ public abstract class Personaje extends ElementoJuego implements Visitor,Visitab
 	}
 
     protected abstract void setEstadoVisual(int i);
+	
 
 }
