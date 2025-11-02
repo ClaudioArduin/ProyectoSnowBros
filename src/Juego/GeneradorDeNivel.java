@@ -15,10 +15,14 @@ public class GeneradorDeNivel {
 	}
 	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos, Juego j) { 
 	        Nivel nuevoNivel = new Nivel(j);
+	        nuevoNivel.setNumeroDeNivel(1);
 	        return leerArchivoTXT("/Recursos/Niveles/Nivel_Uno.txt", fabricaDeElementos, j, nuevoNivel);
 	    }
 
-	public void generarNivel2(){
+	public Nivel generarNivel2(FabricaElementosJuego fabricaDeElementos, Juego j){
+		Nivel nuevoNivel = new Nivel(j);
+        nuevoNivel.setNumeroDeNivel(2);
+		return nuevoNivel;
 		
 	} 
 	

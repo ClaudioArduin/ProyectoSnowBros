@@ -16,6 +16,7 @@ public class Nivel {
 	protected LinkedList<ElementoJuego> paraEliminar;
 	protected HiloParaBro hiloBro;
 	protected Juego miJuego;
+	protected int numeroDeNivel;
 	
 	public Nivel(Juego j) {
 		miJuego = j;
@@ -80,6 +81,7 @@ public class Nivel {
 		misEnemigos.remove(m);
 		hiloBro.eliminarElemento((ElementoJuego) m);
 		hiloBro.eliminarMovible(m);
+		miJuego.getModoJuego().checkearGanar(misEnemigos);
 	}
 	
 	public void eliminarPendientes() {
@@ -123,6 +125,11 @@ public class Nivel {
 	public LinkedList<Enemigo> getMisEnemigos(){
 		return misEnemigos;
 	}
+	
+	public int getNumeroDeNivel() {
+		return numeroDeNivel;
+		
+	}
 	public void verificarColisiones() {
         verificarColisionBro();
         verificarColisionEnemigo();
@@ -130,6 +137,11 @@ public class Nivel {
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		bro.setModoJuego(modo);
+	}
+	
+	public void setNumeroDeNivel(int n) {
+		numeroDeNivel = n;
+		
 	}
 	
 	private void verificarColisionBro() {

@@ -12,13 +12,11 @@ public interface ControladorGrafica {
 	public void mostrarPanelDominio();
 	public void mostrarPanelModoJuego();
 	public void mostrarPanelGameOver();
+	public void mostrarPanelGanar();
 	public void registrarElemento(ElementoLogico elementoLogico);
 	public void eliminarme(ElementoJuego elemento);
-
 	public void setVida(int v);
-	
 	public void setPuntaje(int p);
-	
 	public void setVelocidad(int v);
 	public void repintarPanel();
 	

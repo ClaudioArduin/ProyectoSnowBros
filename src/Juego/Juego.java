@@ -2,7 +2,6 @@ package Juego;
 
 
 import java.util.LinkedList;
-
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
@@ -23,7 +22,7 @@ public class Juego implements ControladorJuego{
 		generador = new GeneradorDeNivel();	
 	}
 	
-	public void iniciarPartida() {
+	public void generarNivelUno() {
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarBro();
 		nivelActual.iniciarHilos();
@@ -32,6 +31,23 @@ public class Juego implements ControladorJuego{
 		modoActual.setJuego(this);
 	}
 	
+	public void generarNivelDos() {
+		nivelActual = generador.generarNivel2(miFabrica, this);
+		registrarObservers();
+		nivelActual.iniciarHilos();
+		controladorGrafica.mostrarPanelNivel();
+		nivelActual.setModoJuego(modoActual);
+		modoActual.setJuego(this);
+	}
+	
+	public void registrarObservers() {
+		LinkedList<ElementoJuego> elementosDeJuego; 
+		elementosDeJuego=nivelActual.getElementosJuego();
+		for(ElementoJuego elem:elementosDeJuego) {
+			controladorGrafica.registrarElemento(elem);
+		}
+	}
+
 	public void registrarBro() {
 		controladorGrafica.registrarElemento(nivelActual.getBro());
 	}
@@ -48,6 +64,10 @@ public class Juego implements ControladorJuego{
 		return nivelActual;
 	}
 	
+	public ModoDeJuego getModoJuego() {
+		return modoActual;
+	}
+	
 	public void setControladorGrafica(ControladorGrafica cg) {
         this.controladorGrafica = cg;
 	}
@@ -55,30 +75,25 @@ public class Juego implements ControladorJuego{
 	public void setDominio(int dominio){
 		if(dominio == 1){
 			miFabrica = new FabricaElementosJuego(new RoperoOriginal());
-			}
-		else{
+		}else{
 			miFabrica = new FabricaElementosJuego(new RoperoAlternativo());
 		}
 	}
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		modoActual=modo;
-		
 	}
 
 	public void setMoviendoDerecha(boolean b) {
 		nivelActual.moverDerecha(b);
-		
 	}
 	
 	public void setMoviendoIzquierda(boolean b) {
 		nivelActual.moverIzquierda(b);
-		
 	}
 
 	public void setSaltando(Boolean b) {
-		nivelActual.saltar(b); 
-		
+		nivelActual.saltar(b); 	
 	}
 
 	public void setVida(int v) {
@@ -101,7 +116,13 @@ public class Juego implements ControladorJuego{
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
 	}
-
+	public void ganar() {
+		if (nivelActual.getNumeroDeNivel() == 1){
+	  		generarNivelDos();
+		}else{ 
+			controladorGrafica.mostrarPanelGanar(); 
+		}
+	}
 
 	@Override
 	public void disparar() {
@@ -116,3 +137,4 @@ public class Juego implements ControladorJuego{
 		new GeneradorRandomPowerUp(this, nivelActual, miFabrica);
 	}
 }
+

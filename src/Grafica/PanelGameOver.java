@@ -1,17 +1,16 @@
 package Grafica;
 
-import java.awt.Color;
-import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+
 public class PanelGameOver extends PanelVista{
-	JButton botonVolver;
-	JLabel imagenFondo;
-	protected PanelGameOver(ControladorVistas controladorVistas) {
+	protected JButton botonVolver;
+	protected JLabel imagenFondo;
+	
+	public  PanelGameOver(ControladorVistas controladorVistas) {
 		super(controladorVistas);
 		setLayout(null); 
 		//Fondo de pantalla de game over
