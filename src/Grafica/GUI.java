@@ -6,7 +6,7 @@ import Juego.ElementoLogico;
 import Juego.ModoDeJuego;
 
 public class GUI implements ControladorGrafica, ControladorVistas{
-	
+	//atributos
 	protected JFrame ventana;
 	protected ControladorJuego miControladorJuego;
 	protected PanelVista panelPuntaje;
@@ -16,7 +16,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	protected PanelVista panelModoJuego;
 	protected PanelVista panelGameOver;
 	protected PanelGanar panelGanar;
-	
+	//constructor
 	public GUI(ControladorJuego miJuego) {
 		miControladorJuego = miJuego;
 		panelPuntaje = new PanelPuntaje(this);
@@ -29,7 +29,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		ventana = new JFrame("Snow Bros");
 		registrarOyenteVentana();
 	}
-	
+	//metodos
 	public void configurarVentana() {
 		
 		ventana.setSize(800,700);
@@ -65,7 +65,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		mostrarPanelPrincipal();
 		refrescar();
 	}
-	
+	//mostrar paneles
 	public void mostrarPanelNivel() {
 		panelPuntaje.setVisible(false);
 	    panelDominio.setVisible(false);
@@ -149,18 +149,13 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         refrescar();
 		
 	}
-
+	//setters
 	@Override
 	public void setDominio(int dominio) {
 		miControladorJuego.setDominio(dominio);
 		refrescar();
 	}
-
-	@Override
-	public void registrarControladorJuego() {
-		refrescar();
-	}
-
+	
 	@Override
 	public void setModoJuego(ModoDeJuego modo) {
 		miControladorJuego.setModoJuego(modo);
@@ -168,16 +163,27 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		
 	}
 	
-	public void iniciarJuego() {
-		miControladorJuego.generarNivelUno();
+	public void setVida(int v) { 
+		panelNivel.setVida(v);	
+	}
+	
+	public void setPuntaje(int p) {
+		panelNivel.setPuntaje(p);
+	}
+	
+	public void setVelocidad(int v) {
+		panelNivel.setVelocidad(v);
+	}
+	//getters
+	public ControladorJuego getControlador() {
+		return miControladorJuego;
+	}
+	//registrar
+	@Override
+	public void registrarControladorJuego() {
 		refrescar();
 	}
 	
-	public void refrescar() {
-		ventana.revalidate();
-		ventana.repaint();
-	}
-
 	@Override
 	public void registrarElemento(ElementoLogico elementoLogico) {
 		panelNivel.incorporarElemento(elementoLogico);
@@ -190,24 +196,18 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelNivel.requestFocusInWindow(); // enfoca el panel
 	}
 	
-	public ControladorJuego getControlador() {
-		return miControladorJuego;
+	public void iniciarJuego() {
+		miControladorJuego.generarNivelUno();
+		refrescar();
+	}
+	
+	public void refrescar() {
+		ventana.revalidate();
+		ventana.repaint();
 	}
 	
 	public void repintarPanel() {
 		panelNivel.repaint();
-	}
-
-	public void setVida(int v) { 
-		panelNivel.setVida(v);	
-	}
-	
-	public void setPuntaje(int p) {
-		panelNivel.setPuntaje(p);
-	}
-	
-	public void setVelocidad(int v) {
-		panelNivel.setVelocidad(v);
 	}
 
 	@Override
@@ -221,7 +221,5 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		ventana.add(panelNivel);
         panelNivel.setVisible(false);
 		refrescar();
-	}
-
-	
+	}	
 }
