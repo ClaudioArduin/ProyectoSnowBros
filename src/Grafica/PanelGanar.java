@@ -11,6 +11,7 @@ public class PanelGanar extends PanelVista{
 	
 	protected JButton botonVolver;
 	protected JLabel imagenFondo;
+	protected JButton botonVerPuntajes;
 	
 	public PanelGanar(ControladorVistas controladorVistas) {
 		super(controladorVistas);
@@ -21,6 +22,9 @@ public class PanelGanar extends PanelVista{
 		
 		botonVolver= new JButton();
 		botonVolver.setBounds(310, 618, 180, 40);
+		
+		botonVerPuntajes = new JButton();
+		botonVerPuntajes.setBounds(200, 575, 420, 45); //ni idea las coordenadas todavia
 		
 		OyenteBotonVolver oyenteBotonVolver= new OyenteBotonVolver();
 		botonVolver.addActionListener(oyenteBotonVolver);
@@ -40,5 +44,15 @@ public class PanelGanar extends PanelVista{
 			controladorVistas.configuracionPanelNivel();
 			controladorVistas.mostrarPanelPrincipal();
 		}
+	}
+	private class OyenteBotonVerPuntajes implements ActionListener{
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			// TODO Auto-generated method stub
+			//cuando tengamos el panel hay que poner:
+			//controladorVistas.mostrarPanelPuntajes()
+		}
+		
 	}
 }
