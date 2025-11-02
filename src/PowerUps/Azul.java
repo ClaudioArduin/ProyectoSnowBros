@@ -21,7 +21,7 @@ public class Azul extends PowerUp {
 	public void visitar(Bro b) {
 		if (!eliminado) {
 	        eliminado = true;
-
+ 
 	        // Guardar velocidad actual ANTES de modificarla
 	        final int velocidadOriginal = b.getVelocidad(); // ← usamos 'final' para que sea accesible dentro del TimerTask
 

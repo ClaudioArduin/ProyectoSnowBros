@@ -21,7 +21,7 @@ public class GeneradorRandomPowerUp {
 	
     public void intentarGenerarPowerUp() {
         // Probabilidad de aparición global (por ejemplo 15%)
-        double probabilidad = 0.01;
+        double probabilidad = 0.005;
  
         if (random.nextDouble() < probabilidad) {
         	int x = random.nextInt(800); // ancho del mapa
@@ -36,10 +36,11 @@ public class GeneradorRandomPowerUp {
     private PowerUp generarPowerUpRandom(int x, int y) {
         int tipo = random.nextInt(2); // tres tipos distintos por ahora
 
-        switch (tipo) { 
-            case 0: return miFabrica.crearPowerUpVerde(x, y); 
-            case 1: return miFabrica.crearPowerUpVidaExtra(x, y);
-        }  
+        switch (tipo) {  
+            case 0: return miFabrica.crearPowerUpVidaExtra(x, y);
+            case 1: return miFabrica.crearPowerUpVerde(x, y); 
+        } 
+        System.out.println("aaaaaaa");
         return null; //nunca se llega hasta aca
     }
 }

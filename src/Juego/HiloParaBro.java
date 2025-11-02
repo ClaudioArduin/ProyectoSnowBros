@@ -3,6 +3,7 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.Bro;
+import PowerUps.GeneradorRandomPowerUp;
 
 public class HiloParaBro extends Thread {
     private Bro bro;
@@ -10,6 +11,8 @@ public class HiloParaBro extends Thread {
     private LinkedList<Movible> elementosMovibles;
     private Nivel nivel;
     private boolean seguir;
+    private int contParaGenerarPowerUpRandom;
+    
     public HiloParaBro() {
         elementosDeJuego = new LinkedList<ElementoJuego>();
     }
@@ -24,7 +27,7 @@ public class HiloParaBro extends Thread {
     }
     
     public void eliminarMovible(Movible m) {
-    	elementosMovibles.remove(m);
+    	elementosMovibles.remove(m); 
     	elementosDeJuego.remove(m);
     }
     @Override
@@ -38,6 +41,8 @@ public class HiloParaBro extends Thread {
             }
             nivel.verificarColisiones();
             nivel.eliminarPendientes();
+            if(contParaGenerarPowerUpRandom % 100000 == 0) nivel.generarPowerUpRandom();
+            
             try {
                 Thread.sleep(20);
                 

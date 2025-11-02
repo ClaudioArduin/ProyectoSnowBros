@@ -23,7 +23,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelNivel = new PanelNivel(this);
 		panelDominio = new PanelDominio(this);
 		panelModoJuego = new PanelModoJuego(this);
-		panelGameOver= new PanelGameOver(this);
+		panelGameOver= new PanelGameOver(this); 
 		ventana = new JFrame("Snow Bros");
 		registrarOyenteVentana();
 	}

@@ -102,6 +102,7 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.mostrarPanelGameOver();
 	}
 
+
 	@Override
 	public void disparar() {
 		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
@@ -109,7 +110,6 @@ public class Juego implements ControladorJuego{
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 		nivelActual.disparaBro(disparo);
-		controladorGrafica.registrarElemento(disparo);
 	}
 	
 	public void generarPowerUpRandom() {
