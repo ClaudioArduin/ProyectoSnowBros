@@ -28,63 +28,46 @@ public class Bro extends Personaje {
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
     }
-    
+    //setters
     public void setEnSuelo(boolean b) {
         enSuelo = b;
         if (b) {
             velocidadY = 0;
         }
     }
-    public void setModoJuego(ModoDeJuego modo) {
-    	miInformacion.setModoJuego(modo);
-    }
+    public void setModoJuego(ModoDeJuego modo) {miInformacion.setModoJuego(modo);}
     
-    public int getPuntaje() {
-    	return miInformacion.getPuntaje();
-    }
+    public void setPuntaje(int p) {miInformacion.setPuntaje(p);}
     
-    public void disminuirVida() {
-    	miInformacion.restarVida();
-    }
+    public void setVida(int v) {miInformacion.setVida(v);}
     
-    public void aumentarVelocidad(int velocidad) {
-    	VELOCIDAD_MOV += velocidad;
-    }
+    public void setDanio(int d) {danio += d;}
+    //geters
+    public int getPuntaje() {return miInformacion.getPuntaje();}
+    //getters
+    public int getVelocidad() {return VELOCIDAD_MOV;}
     
-    public void disminuirVelocidad(int velocidad) {
-    	VELOCIDAD_MOV -= velocidad;
-    }
+    public int getDanio() {return danio;}
     
-    public void setDanio(int d) {
-    	danio += d;
-    }
+    public int getVida() {return miInformacion.getVidas();}
     
-    public int getVelocidad() {
-    	return VELOCIDAD_MOV;
-    }
-   
-    public int getDanio() {
-    	return danio;
-    }
-    
-    
-    public int getVida() {
-    	return miInformacion.getVidas();
-    }
-    
-    public void moverDerecha(boolean b) {
-        movimientoDerecha = b;
-    }
-    
-   
-    public void moverIzquierda(boolean b) {
-        movimientoIzquierda = b;
-    }
+    public float getVelocidadY() {return velocidadY;}
 
-    public void saltar(boolean b) {
-        saltando = b;
-    }
-
+	public int getDireccion() {return ultimaDireccion;}
+    //velocidades
+    public void disminuirVida() {miInformacion.restarVida();}
+    
+    public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
+    
+    public void disminuirVelocidad(int velocidad) {VELOCIDAD_MOV -= velocidad;}
+    
+    //movimientos
+    public void moverDerecha(boolean b) {movimientoDerecha = b;}
+    
+    public void moverIzquierda(boolean b) {movimientoIzquierda = b;}
+    
+    public void saltar(boolean b) {saltando = b;}
+    
     public void mover() {
         //Movimiento lateral
         if (movimientoIzquierda) {
@@ -134,7 +117,6 @@ public class Bro extends Personaje {
             velocidadY = 0;
         }
     }
-
     public void controlarCaida() {
         // aplica gravedad solo si no está en el suelo
         if (!enSuelo) {
@@ -150,16 +132,9 @@ public class Bro extends Personaje {
 
         }
     }
-
-   
+    //visitor
     public void aceptar(Visitor c) {
         c.visitar(this);
-    }
-    public void setPuntaje(int p) {
-        miInformacion.setPuntaje(p);
-    }
-    public void setVida(int v) {
-    	miInformacion.setVida(v);
     }
     @Override
     public void visitar(Bro b) {}
@@ -183,14 +158,6 @@ public class Bro extends Personaje {
 	public void visitar(Jefe b) {
 		// TODO Auto-generated method stub
 		
-	}
-	
-	public float getVelocidadY() {
-		return velocidadY;
-	}
-
-	public int getDireccion() {
-		return ultimaDireccion;
 	}
 
 	public void disparar() {
