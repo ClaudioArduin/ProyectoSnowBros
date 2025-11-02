@@ -5,6 +5,8 @@ import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import PowerUps.GeneradorRandomPowerUp;
+import Proyectil.*;
 
 public class Juego implements ControladorJuego{
 	
@@ -22,7 +24,7 @@ public class Juego implements ControladorJuego{
 	
 	public void generarNivelUno() {
 		nivelActual = generador.generarNivel1(miFabrica, this);
-		registrarObservers();
+		registrarBro();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
@@ -44,12 +46,19 @@ public class Juego implements ControladorJuego{
 		for(ElementoJuego elem:elementosDeJuego) {
 			controladorGrafica.registrarElemento(elem);
 		}
+	}
+
+	public void registrarBro() {
 		controladorGrafica.registrarElemento(nivelActual.getBro());
+	}
+	
+	public void registrarElemento(ElementoJuego elem){
+		controladorGrafica.registrarElemento(elem);
 	}
 
 	public void repintarPanel() {
 		controladorGrafica.repintarPanel();
-	}
+	} 
 	
 	public Nivel getNivel() {
 		return nivelActual;
@@ -94,7 +103,7 @@ public class Juego implements ControladorJuego{
 	public void setPuntaje(int p) {
 		controladorGrafica.setPuntaje(p);
 	}
-	
+	 
 	public void setVelocidad(int v) {
 		controladorGrafica.setVelocidad(v);
 	}
@@ -107,7 +116,6 @@ public class Juego implements ControladorJuego{
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
 	}
-	
 	public void ganar() {
 		if (nivelActual.getNumeroDeNivel() == 1){
 	  		generarNivelDos();
@@ -115,4 +123,18 @@ public class Juego implements ControladorJuego{
 			controladorGrafica.mostrarPanelGanar(); 
 		}
 	}
-} 
+
+	@Override
+	public void disparar() {
+		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
+		nivelActual.agregarMovible(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
+		nivelActual.disparaBro(disparo);
+	}
+	
+	public void generarPowerUpRandom() {
+		new GeneradorRandomPowerUp(this, nivelActual, miFabrica);
+	}
+}
+

@@ -4,6 +4,8 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
+import Proyectil.*;
+
 import java.awt.Rectangle;
 public class Nivel {
 	 
@@ -25,7 +27,7 @@ public class Nivel {
 		hiloBro = new HiloParaBro();
 	}
 	
-	public void repintarPanel() {
+	public void repintarPanel() { 
 		miJuego.repintarPanel();
 	}
 	
@@ -39,21 +41,28 @@ public class Nivel {
 		hiloBro.parar();
 	}
 	
+	public void generarPowerUpRandom() {
+		miJuego.generarPowerUpRandom();
+	}
+	
 	
 	public void agregarEnemigo(Enemigo e) {
 		misEnemigos.addLast(e);
 		elementosDeJuego.addLast(e);
 		misMovibles.addLast(e);
+		miJuego.registrarElemento(e);
 
 	}
 
 	public void agregarElemento(ElementoJuego e) {
 		elementosDeJuego.addLast(e);
+		miJuego.registrarElemento(e);
 		
 	}
 	public void agregarMovible(Movible m) {
 		misMovibles.addLast(m);
 		elementosDeJuego.addLast((ElementoJuego) m);
+		miJuego.registrarElemento((ElementoJuego)m);
 	}
 	
 	public void eliminarElemento(ElementoJuego e) {
@@ -159,6 +168,13 @@ public class Nivel {
 	            }
 	        }
 	    }
-	}
+	} 
 	
+	public void disparaBro(DisparoNieve d) {
+		bro.disparar();
+		//hiloBro.agregarElemento(d);
+		//hiloBro.agregarMovible(d);
+		System.out.println("Disparo");
+		
+	}
 }

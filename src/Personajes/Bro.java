@@ -11,11 +11,11 @@ public class Bro extends Personaje {
     protected LinkedList<Efecto> efectos;
     protected InfoJugador miInformacion;
     protected int danio = 200;
+    protected int ultimaDireccion = 1; //1= derecha, -1= izquierda
 
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;
     protected boolean saltando;
-    protected Ropero ropero;
     protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
     protected static final float IMPULSO_SALTO = -31; // velocidad hacia arriba
     protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
@@ -24,7 +24,7 @@ public class Bro extends Personaje {
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.velocidadY = 0;
-        this.ropero=ropero;
+        this.miEstilo=ropero;
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
     }
@@ -89,13 +89,23 @@ public class Bro extends Personaje {
         //Movimiento lateral
         if (movimientoIzquierda) {
             velocidadX = -VELOCIDAD_MOV;
-            ropero.setEstadoActual(1);
+            miEstilo.setEstadoActual(2); 
+            ultimaDireccion= -1;
 
         } else if (movimientoDerecha) {
             velocidadX = VELOCIDAD_MOV;
+            miEstilo.setEstadoActual(6);
+            ultimaDireccion = 1;
+
         } else {
             velocidadX = 0;
-            ropero.setEstadoActual(0);
+            if(ultimaDireccion == 1) {
+            	miEstilo.setEstadoActual(4);
+            }
+            else {
+            	miEstilo.setEstadoActual(0);
+            }
+
         }
 
         x += velocidadX;
@@ -104,6 +114,13 @@ public class Bro extends Personaje {
         if (saltando && enSuelo) {
             velocidadY = IMPULSO_SALTO;
             enSuelo = false;
+            if(ultimaDireccion==1) {
+            	miEstilo.setEstadoActual(9);
+            }
+            else {
+            	miEstilo.setEstadoActual(8);
+            }
+
         }
 
         controlarCaida();
@@ -124,6 +141,13 @@ public class Bro extends Personaje {
             velocidadY += GRAVEDAD;
             if (velocidadY > 15) velocidadY = 15;
             y += velocidadY;
+            if(ultimaDireccion==1) {
+            	miEstilo.setEstadoActual(9);
+            }
+            else {
+            	miEstilo.setEstadoActual(8);
+            }
+
         }
     }
 
@@ -131,7 +155,12 @@ public class Bro extends Personaje {
     public void aceptar(Visitor c) {
         c.visitar(this);
     }
-
+    public void setPuntaje(int p) {
+        miInformacion.setPuntaje(p);
+    }
+    public void setVida(int v) {
+    	miInformacion.setVida(v);
+    }
     @Override
     public void visitar(Bro b) {}
     @Override
@@ -158,6 +187,15 @@ public class Bro extends Personaje {
 	
 	public float getVelocidadY() {
 		return velocidadY;
+	}
+
+	public int getDireccion() {
+		return ultimaDireccion;
+	}
+
+	public void disparar() {
+		miEstilo.setEstadoActual(13);
+		
 	} 
 
 }

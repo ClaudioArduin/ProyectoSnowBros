@@ -25,7 +25,7 @@ public abstract class PowerUp extends ElementoJuego {
 	                miNivel.marcarParaEliminar(PowerUp.this);
 	                //elimina el power up del juego
 	                miJuego.eliminarme(PowerUp.this);
-	            }
+	            } 
 	        }
 	    }, tiempoEnMapa);
 	}

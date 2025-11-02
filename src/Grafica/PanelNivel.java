@@ -33,7 +33,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		super(controladorVistas); 
 		elementosADibujar= new LinkedList<>();
 		imagenFondoNivel = new ImageIcon(getClass().getResource("/Recursos/FondoNivel.png")).getImage();
-		setLayout(new BorderLayout());
+		setLayout(new BorderLayout()); 
 		this.setFocusable(true);
 		this.requestFocusInWindow();
 		addKeyListener(this);
@@ -64,6 +64,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	    if (key == KeyEvent.VK_A) controladorVistas.getControlador().setMoviendoIzquierda(true);
 	    if (key == KeyEvent.VK_D) controladorVistas.getControlador().setMoviendoDerecha(true);
 	    if (key == KeyEvent.VK_W) controladorVistas.getControlador().setSaltando(true);
+	    if(key == KeyEvent.VK_SPACE) controladorVistas.getControlador().disparar();
 	}
 
 
@@ -112,10 +113,18 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
 		}
 		for (ElementoLogico elemento : elementosADibujar) {
-			Image spriteActual = elemento.getRopero().getRutaImagenActual();
-			if(spriteActual!=null) {
-				g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
-			}
+		    if (elemento == null) {
+		        System.err.println("⚠️ elemento nulo en elementosADibujar");
+		        continue;
+		    }
+		    if (elemento.getRopero() == null) {
+		        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
+		        continue;
+		    }
+		    Image spriteActual = elemento.getRopero().getRutaImagenActual();
+		    if (spriteActual != null) {
+		        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+		    }
 		}
 	}
 	
