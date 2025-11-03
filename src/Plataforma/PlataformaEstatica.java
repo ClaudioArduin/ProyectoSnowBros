@@ -36,7 +36,12 @@ public class PlataformaEstatica  extends Plataforma  {
 		b.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
 		b.setY(b.getY()-5); */
 		b.setChocarConPlataforma();
-		
+		if(b.getDireccion()==1) {
+			b.getRopero().setEstadoActual(1);
+		}
+		else {
+			b.getRopero().setEstadoActual(2);
+		}
 	}
 
 	@Override

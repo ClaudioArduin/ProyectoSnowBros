@@ -24,9 +24,9 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         
         // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
         if (enemigo.getDireccion() == 1) {
-            enemigo.setEstadoVisual(1);
+            enemigo.setEstadoVisual(6);
         } else {
-            enemigo.setEstadoVisual(2);
+            enemigo.setEstadoVisual(7);
         }
     }
 
