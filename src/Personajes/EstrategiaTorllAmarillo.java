@@ -23,24 +23,17 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         contadorCambio++;
         
         if (estaMoviendoVertical) {
+           
             // Moverse hacia el destino vertical
             if (enemigo.getY() < yDestino  ) {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
-                // Si se pasó, ajusta
-                if (enemigo.getY() >= yDestino) {
-                    finalizarMovimientoVertical((TrollAmarillo)enemigo);
-                }
             } else {
                 enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
-                // Si se pasó, ajusta
-                if (enemigo.getY() <= yDestino) {
-                    finalizarMovimientoVertical((TrollAmarillo)enemigo);
-                }
+                
             }
-            finalizarMovimientoVertical((TrollAmarillo)enemigo);
-            
+             finalizarMovimientoVertical((TrollAmarillo)enemigo);
         }else {//Horizontal
-            if (random.nextInt(200) < 50) { // 0.5% de chance por frame
+            if (random.nextInt(200) < 1) { // 0.5% de chance por frame
                 iniciarMovimientoVertical((TrollAmarillo)enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
@@ -59,10 +52,10 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         
         // Decide si sube o baja
         int direccionY = random.nextBoolean() ? 1 : -1; // 1=Abajo, -1=Arriba
-        int proxyYDestino = enemigo.getY() + (direccionY * DISTANCIA_SALTO);
-        if(proxyYDestino<LIMITE_INFERIOR_PANTALLA&&proxyYDestino>LIMITE_SUPERIOR_PANTALLA){
+        int proxYDestino = enemigo.getY() + (direccionY * DISTANCIA_SALTO);
+        if(proxYDestino<LIMITE_INFERIOR_PANTALLA&&proxYDestino>LIMITE_SUPERIOR_PANTALLA){
             enemigo.setIgnorarPlataforma(true); 
-            this.yDestino=proxyYDestino;
+            this.yDestino=proxYDestino;
         }
     }
     private void finalizarMovimientoVertical(TrollAmarillo enemigo) {

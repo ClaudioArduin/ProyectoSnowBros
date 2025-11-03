@@ -40,4 +40,5 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
     }
 
+
 }

@@ -103,7 +103,8 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_der.png");
-		retornar.put(0, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
+		retornar.put(1, rutaCarpeta+"/Calabaza/calabaza_parada_der.png");
+		retornar.put(2, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
@@ -115,7 +116,9 @@ public class FabricaRopero {
 	public Ropero crearRoperoFantasma() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/Fantasma/fantasma.png");
+		retornar.put(0, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");
+		retornar.put(1, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");//derecha
+		retornar.put(2, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");//izquierda
 	
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

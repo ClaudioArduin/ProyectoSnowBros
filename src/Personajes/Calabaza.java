@@ -4,17 +4,45 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Calabaza extends Enemigo{
-
+	private static final int CAMINANDO_DERECHA = 2;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+	private Ropero ropero;
 	public Calabaza(int x, int y, int ancho, int alto, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho,roperoParaCalabaza, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;
+		this.ropero=roperoParaCalabaza;
+		estrategiaOriginal = new EstrategiaCalabaza();
+	}
+	@Override
+	protected void setEstadoVisual(int estadoVisual) {
+		ropero.setEstadoActual(estadoVisual);
 	}
 
 	
-	@Override
+	public void setX(int x) {
+		this.x =x;
+	}
+	
+	public void setY(int y) {
+		this.y =y;
+	}
+	
 	public void mover() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
+		estrategiaActual.mover(this);
+	}
+	
+	public void setChoqueConPared() {
+		estrategiaActual.recibirGolpePared(this);
+		if(miEstilo.getEstadoActual()==1) {
+			miEstilo.setEstadoActual(CAMINANDO_DERECHA);
+		}
+		else {
+			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+		}
+	}
+	
+	public void setImpactosDeNieve() {
+		estrategiaActual.recibirImpactoDeNieve(this);
 	}
 	@Override
 	public void aceptar(Visitor c) {
@@ -22,9 +50,7 @@ public class Calabaza extends Enemigo{
 	}
 	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
+		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
 
@@ -41,10 +67,7 @@ public class Calabaza extends Enemigo{
 	@Override
 	public void visitar(Jefe b) {}
 
-	@Override
-	protected void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
-	}
+
+
 
 }

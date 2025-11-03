@@ -61,6 +61,18 @@ public class GeneradorDeNivel {
                     trollAmarillo.setNivel(nuevoNivel);
                     trollAmarillo.setJuego(j);
                     break;
+                case "FANTASMA":
+                	Fantasma fantasma= fabricaDeElementos.crearFantasma(x, y);
+                    nuevoNivel.agregarEnemigo(fantasma);
+                    fantasma.setNivel(nuevoNivel);
+                    fantasma.setJuego(j);
+                    break;
+				case "CALABAZA":
+                	Calabaza calabaza= fabricaDeElementos.crearCalabaza(x, y);
+                    nuevoNivel.agregarEnemigo(calabaza);
+                    calabaza.setNivel(nuevoNivel);
+                    calabaza.setJuego(j);
+                    break;
                 
                 case "RANA_DE_FUEGO":
                     // Le dice a la fábrica que cree un enemigo y lo añade al nivel
