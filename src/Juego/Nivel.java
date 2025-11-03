@@ -148,6 +148,10 @@ public class Nivel {
 		bro.setModoJuego(modo);
 	}
 	
+	public ModoDeJuego setModoJuego() {
+		 return miJuego.getModoJuego();
+	}
+	
 	public void setNumeroDeNivel(int n) {
 		numeroDeNivel = n;
 		
@@ -183,6 +187,11 @@ public class Nivel {
 		bro.disparar();
 		//hiloBro.agregarElemento(d);
 		//hiloBro.agregarMovible(d);
-		
+	}
+	
+	public void actualizar(float tiempoTranscurrido) {
+		LinkedList<Enemigo> enemigos = misEnemigos;
+		int puntaje = bro.getPuntaje();
+		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
 	}
 }
