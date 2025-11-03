@@ -45,4 +45,7 @@ public abstract class Enemigo extends Personaje{
 		//elimina el power up del juego
 		miJuego.eliminarme(this);
 	}
+	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
+		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
+	}
 }

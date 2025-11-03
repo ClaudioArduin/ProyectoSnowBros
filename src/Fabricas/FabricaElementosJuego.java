@@ -38,12 +38,12 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaBasicaDeMovimientoCaida());
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaCalabaza());
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
-		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaBasicaDeMovimientoCaida());
+		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFantasma());
 		return nuevoFantasma;
 	}
 	

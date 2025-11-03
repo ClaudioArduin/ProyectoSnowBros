@@ -4,32 +4,57 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Fantasma extends Enemigo {
-
+	private static final int CAMINANDO_DERECHA = 2;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+	private Ropero ropero;
 	public Fantasma(int x, int y, int ancho, int alto, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho,roperoParaFantasma, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;
+		this.ropero=roperoParaFantasma;
+		estrategiaOriginal = new EstrategiaCalabaza();
+	}
+
+	@Override
+	protected void setEstadoVisual(int estadoVisual) {
+		ropero.setEstadoActual(estadoVisual);
 	}
 
 	
-
-	@Override
-	public void mover() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
+	public void setX(int x) {
+		this.x =x;
 	}
-
+	
+	public void setY(int y) {
+		this.y =y;
+	}
+	
+	public void mover() {
+		estrategiaActual.mover(this);
+	}
+	
+	public void setChoqueConPared() {
+		estrategiaActual.recibirGolpePared(this);
+		if(miEstilo.getEstadoActual()==1) {
+			miEstilo.setEstadoActual(CAMINANDO_DERECHA);
+		}
+		else {
+			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+		}
+	}
+	
+	public void setImpactosDeNieve() {
+		estrategiaActual.recibirImpactoDeNieve(this);
+	}
 	@Override
-	public void aceptar(Visitor  c) {
+	public void aceptar(Visitor c) {
 		c.visitar(this);
 	}
-	
 	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
+		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
+
 
 	@Override
 	public void visitar(TrollAmarillo b) {}
@@ -44,9 +69,4 @@ public class Fantasma extends Enemigo {
 	@Override
 	public void visitar(Jefe b) {}
 
-	@Override
-	protected void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
-	}
 }
