@@ -174,7 +174,6 @@ public class Nivel {
 		bro.disparar();
 		//hiloBro.agregarElemento(d);
 		//hiloBro.agregarMovible(d);
-		System.out.println("Disparo");
 		
 	}
 }

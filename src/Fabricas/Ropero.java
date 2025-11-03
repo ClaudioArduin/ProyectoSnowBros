@@ -22,4 +22,8 @@ public class Ropero {
 		return misSprites.get(estadoActual);
 	}
 
+	public int getEstadoActual() {
+		return estadoActual;
+	}
+
 }

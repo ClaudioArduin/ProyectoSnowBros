@@ -13,7 +13,7 @@ public abstract class Enemigo extends Personaje{
 	public Enemigo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
-		
+		velocidadY=5; //Velocidad lenta para movimiento basico
 	}
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;

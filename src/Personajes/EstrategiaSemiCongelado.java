@@ -3,9 +3,11 @@ package Personajes;
 public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     private static final int MAX_IMPACTOS = 3;
     private int impactosRecibidos=1;
+    private int tiempoCongelado=1000;
     private static final int PRIMER_ESTADO_CONGELACION = 1;
     private static final int SEGUNDO_ESTADO_CONGELACION = 1;
-    private static final int BOLA_DE_NIEVE_ENEMIGO = 1;
+    private static final int TERCER_ESTADO_CONGELACION = 1;
+    private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     @Override
     public void mover(Enemigo enemigo) {
         int nuevoY = enemigo.getY() ;
@@ -17,10 +19,25 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
         }if(impactosRecibidos==2){
             enemigo.setEstadoVisual(SEGUNDO_ESTADO_CONGELACION);
+            if(impactosRecibidos==3){
+                enemigo.setEstadoVisual(TERCER_ESTADO_CONGELACION);
+            }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
-            EstrategiaCongelado estadoCongelado = new EstrategiaCongelado();
-            enemigo.setEstrategiaDeMovimiento(estadoCongelado);
+            enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado());
             enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
+        }
+        tiempoCongelado-=20;
+        if(tiempoCongelado==3000) {
+        	impactosRecibidos=3;
+        }
+        else if(tiempoCongelado==2000) {
+        	impactosRecibidos=2;
+        }
+        else if(tiempoCongelado==1000) {
+        	impactosRecibidos=1;
+        }
+        else if(tiempoCongelado==0){
+        	enemigo.setEstrategiaDeMovimiento(new EstrategiaBasicaDeMovimientoLateral());
         }
     }
 
@@ -32,6 +49,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         impactosRecibidos++;
+        tiempoCongelado+=1000;
     }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         System.out.println("Enemigo semi congelado choca con Bro, no pasa nada.");

@@ -16,7 +16,7 @@ public class DisparoNieve extends Proyectil{
 	
 	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
 		super(x, y, ancho, alto, ropero, direccion);
-		tiempoDeVida=2000;
+		tiempoDeVida=500;
 		estaVivo=true;
 		velocidad = 10*direccion;
 		
@@ -32,6 +32,7 @@ public class DisparoNieve extends Proyectil{
 		tiempoDeVida-=20;
 		if(tiempoDeVida<=0) {
 			miNivel.marcarParaEliminar(this);
+			miJuego.eliminarme(this);
 		}
 }
 
@@ -51,7 +52,8 @@ public class DisparoNieve extends Proyectil{
 	@Override
 	public void visitar(TrollRojo b) {
 		b.setImpactosDeNieve();
-		
+		miNivel.marcarParaEliminar(this);
+		miJuego.eliminarme(this);
 	}
 	@Override
 	public void visitar(Calabaza b) {

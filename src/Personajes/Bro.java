@@ -50,8 +50,6 @@ public class Bro extends Personaje {
     public int getDanio() {return danio;}
     
     public int getVida() {return miInformacion.getVidas();}
-    
-    public float getVelocidadY() {return velocidadY;}
 
 	public int getDireccion() {return ultimaDireccion;}
     //velocidades

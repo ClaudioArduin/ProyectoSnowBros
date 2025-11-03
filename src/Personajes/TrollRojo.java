@@ -31,6 +31,12 @@ public class TrollRojo extends Enemigo implements Transformable{
 	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
+		if(miEstilo.getEstadoActual()==1) {
+			miEstilo.setEstadoActual(2);
+		}
+		else {
+			miEstilo.setEstadoActual(1);
+		}
 	}
 
 	/*

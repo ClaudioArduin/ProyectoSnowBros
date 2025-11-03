@@ -45,10 +45,12 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
-		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izquierda.png");
-		//retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
-		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
-		//retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
+		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izq.png");
+		retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_der.png");
+		retornar.put(3, rutaCarpeta+"/TrollRojo/bola_nieve_1.png");
+		//retornar.put(4, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
+		//retornar.put(5, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
+		//retornar.put(6, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);

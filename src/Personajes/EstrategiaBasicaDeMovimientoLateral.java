@@ -39,8 +39,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
     }
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
-        EstrategiaSemiCongelado estrategiaSemicongelado=new EstrategiaSemiCongelado();
-        enemigo.setEstrategiaDeMovimiento(estrategiaSemicongelado);
+        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
     }
 
 }

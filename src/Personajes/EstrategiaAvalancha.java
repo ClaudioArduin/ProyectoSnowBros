@@ -2,7 +2,7 @@ package Personajes;
 
 public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
     private static final int VELOCIDAD = 10;
-    private static final int BOLA_DE_NIEVE_ENEMIGO = 1;
+    private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
     @Override
     public void mover(Enemigo enemigo) {
