@@ -28,19 +28,19 @@ public class GeneradorDePowerUpConEnemigo {
         	PowerUp powerUp = generarPowerUpRandom(x, y);
         	powerUp.setJuego(juego);
         	powerUp.setNivel(miNivel);
-            miNivel.agregarElemento(powerUp);
+            miNivel.agregarPowerUp(powerUp);
         }
     }
 
     private PowerUp generarPowerUpRandom(int x, int y) {
         int tipo = random.nextInt(3); // tres tipos distintos por ahora
-
+ 
         switch (tipo) { 
             case 0: return miFabrica.crearPowerUpAzul(x, y); 
             		
             case 1: return miFabrica.crearPowerUpRojo(x, y);             
             case 2: return miFabrica.crearPowerUpFruta(x, y);
+            default : return miFabrica.crearPowerUpRojo(x, y);
         } 
-        return null; //nunca se llega hasta aca
     }
 }

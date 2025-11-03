@@ -8,7 +8,6 @@ import Juego.ModoDeJuego;
 public class Bro extends Personaje {
     protected int velocidadX;
     protected float velocidadY;
-    protected LinkedList<Efecto> efectos;
     protected InfoJugador miInformacion;
     protected int danio = 200;
     protected int ultimaDireccion = 1; //1= derecha, -1= izquierda
@@ -41,7 +40,9 @@ public class Bro extends Personaje {
     
     public void setVida(int v) {miInformacion.setVida(v);}
     
-    public void setDanio(int d) {danio += d;}
+    public void aumentarDanio(int d) {danio += d;}
+    
+    public void disminuirDanio(int d) {danio -= d;}
     //geters
     public int getPuntaje() {return miInformacion.getPuntaje();}
     //getters

@@ -24,12 +24,8 @@ public class Rojo extends PowerUp{
 	public void visitar(Bro b) {
 		if (!eliminado) {
 	        eliminado = true;
- 
-	        // Guardar daño actual ANTES de modificarla
-	        final int danioOriginal = b.getDanio(); // ← usamos 'final' para que sea accesible dentro del TimerTask
-
 	        // Aplicar efecto temporal
-	        b.setDanio(100); // sube a 300
+	        b.aumentarDanio(100); // sube a 300
 	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
 
@@ -42,7 +38,7 @@ public class Rojo extends PowerUp{
 	        timer.schedule(new TimerTask() {
 	            @Override
 	            public void run() {
-	                b.disminuirVelocidad(danioOriginal); // vuelve a el daño que tenía antes de agarrar el power-up
+	                b.disminuirDanio(100); // vuelve a el daño que tenía antes de agarrar el power-up
 	            }
 	        }, tiempoEfecto);
 	    }

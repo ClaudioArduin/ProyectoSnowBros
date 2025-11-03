@@ -5,7 +5,7 @@ import Personajes.Enemigo;
 
 public class Contrareloj extends ModoDeJuego{
 	  
-	private float tiempoRestante = 90.0f;
+	private float tiempoRestante = 15f;
 	
 	@Override
 	protected void checkearGanar(LinkedList<Enemigo> l, int puntaje) {

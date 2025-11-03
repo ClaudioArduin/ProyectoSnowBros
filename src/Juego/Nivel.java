@@ -4,6 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
+import PowerUps.PowerUp;
 import Proyectil.*;
 
 import java.awt.Rectangle;
@@ -13,6 +14,7 @@ public class Nivel {
 	protected LinkedList<ElementoJuego> elementosDeJuego; 
 	protected LinkedList<Movible> misMovibles; 
 	protected LinkedList<Enemigo> misEnemigos;
+	protected LinkedList<PowerUp> misPowerUps;
 	protected LinkedList<ElementoJuego> paraEliminar;
 	protected HiloParaBro hiloBro;
 	protected Juego miJuego;
@@ -23,6 +25,7 @@ public class Nivel {
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
+		misPowerUps = new LinkedList<PowerUp>();
 		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
 	}
@@ -45,20 +48,24 @@ public class Nivel {
 		miJuego.generarPowerUpRandom();
 	}
 	
-	
 	public void agregarEnemigo(Enemigo e) {
 		misEnemigos.addLast(e);
 		elementosDeJuego.addLast(e);
 		misMovibles.addLast(e);
 		miJuego.registrarElemento(e);
-
 	}
 
 	public void agregarElemento(ElementoJuego e) {
 		elementosDeJuego.addLast(e);
-		miJuego.registrarElemento(e);
-		
+		miJuego.registrarElemento(e);	
 	}
+	
+	public void agregarPowerUp(PowerUp p) {
+		misPowerUps.addLast(p);
+		elementosDeJuego.addLast(p);
+		miJuego.registrarElemento(p);
+	}
+
 	public void agregarMovible(Movible m) {
 		misMovibles.addLast(m);
 		elementosDeJuego.addLast((ElementoJuego) m);
@@ -69,6 +76,7 @@ public class Nivel {
 		elementosDeJuego.remove(e);
 		hiloBro.eliminarElemento(e);
 	}
+	
 	public void eliminarMovible(Movible m) {
 		misMovibles.remove(m);
 		elementosDeJuego.remove(m);
@@ -89,6 +97,7 @@ public class Nivel {
             elementosDeJuego.remove(e);
             misMovibles.remove(e);
             misEnemigos.remove(e);
+            misPowerUps.remove(e);
         }
         paraEliminar.clear();
 	}
@@ -193,5 +202,8 @@ public class Nivel {
 		LinkedList<Enemigo> enemigos = misEnemigos;
 		int puntaje = bro.getPuntaje();
 		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
+		for (PowerUp p :misPowerUps) {
+			p.actualizar(tiempoTranscurrido);
+		}
 	}
 }
