@@ -42,7 +42,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         	impactosRecibidos=1;
         }
         else if(tiempoCongelado==0){
-        	enemigo.setEstrategiaDeMovimiento(new EstrategiaBasicaDeMovimientoLateral());
+        	enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
         }
     }
 

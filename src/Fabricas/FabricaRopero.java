@@ -65,6 +65,10 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
+		retornar.put(1, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
+		retornar.put(2, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
+		retornar.put(3, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
+		retornar.put(4, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

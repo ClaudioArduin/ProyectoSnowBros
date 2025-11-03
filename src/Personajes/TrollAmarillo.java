@@ -4,32 +4,56 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class TrollAmarillo extends Enemigo implements Transformable{
+	private static final int CAMINANDO_DERECHA = 2;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+	private Ropero ropero;
 
+	private boolean ignoraPlataformas = false;
 	public TrollAmarillo(int x, int y, int ancho, int alto, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto, ancho, roperoParaTrollAmarillo, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;	
+		this.ropero=roperoParaTrollAmarillo;
+		estrategiaOriginal = new EstrategiaTorllAmarillo();
+	}
+	public void setIgnorarPlataforma(boolean decide){
+		ignoraPlataformas=decide;
 	}
 	
-	@Override
-	protected void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+	public void setEstadoVisual(int estadoVisual){
+		ropero.setEstadoActual(estadoVisual);
 	}
-	@Override
+	public void setX(int x) {
+		this.x =x;
+	}
+	
+	public void setY(int y) {
+		this.y =y;
+	}
+	
 	public void mover() {
-		// TODO Auto-generated method stub
+  		estrategiaActual.mover(this);
+	}
+	
+	public void setChoqueConPared() {
+		estrategiaActual.recibirGolpePared(this);
+		if(miEstilo.getEstadoActual()==1) {
+		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
+		}
+		else {
+			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+		}
 	}
 
-	@Override
+	public void setImpactosDeNieve() {
+		estrategiaActual.recibirImpactoDeNieve(this);
+	}
+	
 	public void aceptar(Visitor c) {
 		c.visitar(this);
 	}
 
-	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
+		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
 

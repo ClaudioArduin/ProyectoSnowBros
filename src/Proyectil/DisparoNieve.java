@@ -46,7 +46,9 @@ public class DisparoNieve extends Proyectil{
 	public void visitar(Bro b) {}
 	@Override
 	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
+		b.setImpactosDeNieve();
+		miNivel.marcarParaEliminar(this);
+		miJuego.eliminarme(this);
 		
 	}
 	@Override

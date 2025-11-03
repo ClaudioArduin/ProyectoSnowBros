@@ -22,7 +22,7 @@ public class Pared extends Obstaculo {
 
 	@Override
 	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
+		b.setChoqueConPared();
 		
 	}
 
