@@ -32,7 +32,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80, fabricaDeRoperos.crearRoperoRanaDeFuego(),new EstrategiaBasicaDeMovimientoCaida());
+		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80,roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoRanaDeFuego;
 	}
 	
@@ -52,7 +53,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
-		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
+		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 70, 250, fabricaDeRoperos.crearRoperoPlataformaEstatica());
 		return nuevaEstatica;
 	}
 	

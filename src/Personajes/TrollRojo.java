@@ -4,15 +4,16 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class TrollRojo extends Enemigo implements Transformable{
-	int velocidad;
+	private static final int CAMINANDO_DERECHA = 2;
+	private static final int CAMINANDO_IZQUIERDA = 1;
 	private Ropero ropero;
 	public TrollRojo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero, estrategiaActual);
 		this.ropero=ropero;
 		this.estrategiaActual=estrategiaActual;
-		//velocidadX = 5;
+		estrategiaOriginal = new EstrategiaBasicaDeMovimientoLateral();
 	}
-	//
+	
 	public void setEstadoVisual(int estadoVisual){
 		ropero.setEstadoActual(estadoVisual);
 	}
@@ -32,19 +33,12 @@ public class TrollRojo extends Enemigo implements Transformable{
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		if(miEstilo.getEstadoActual()==1) {
-			miEstilo.setEstadoActual(2);
+		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
 		}
 		else {
-			miEstilo.setEstadoActual(1);
+			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
 		}
 	}
-
-	/*
-	public void setColisionConBro() {
-		estrategiaActual.recibirColisionConBro(this);
-	}
-	*/
-	
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
@@ -55,10 +49,6 @@ public class TrollRojo extends Enemigo implements Transformable{
 	}
 
 	public void visitar(Bro b) {
-		/*b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
-		*/
 		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
