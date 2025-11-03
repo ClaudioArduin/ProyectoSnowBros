@@ -13,5 +13,6 @@ public abstract class EstrategiaDeMovimiento {
     
     public void chocarConPlataforma(Enemigo enemigo) {
         enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
     }
 }

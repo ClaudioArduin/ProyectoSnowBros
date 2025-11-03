@@ -28,7 +28,7 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 enemigo.setEstadoVisual(7);
             }
                 // Verificar si el temporizador de movimiento terminó
-            if (contadorCiclos >= CICLOS_PARA_MOVER) {
+            if (contadorCiclos >= CICLOS_PARA_MOVER && enemigo.estaEnSuelo()) {
                 // Cambiar a estado de disparo
                 estaMoviendo = false;
                 System.out.println("Enemigo se detiene para disparar.");
@@ -47,6 +47,7 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 // Acción de disparar
                 if (auxUnDisparo) {
                     System.out.println("Enemigo dispara fuego!");
+                    
                     //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
                 }
