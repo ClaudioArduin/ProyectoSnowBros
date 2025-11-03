@@ -54,8 +54,7 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
+		b.setChocarConPlataforma();
 	}
 
 	@Override

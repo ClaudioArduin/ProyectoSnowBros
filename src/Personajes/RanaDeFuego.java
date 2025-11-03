@@ -6,18 +6,39 @@ import Juego.Visitor;
 
 
 public class RanaDeFuego extends Enemigo implements Transformable{
-
+	private static final int CAMINANDO_DERECHA = 2;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+	private Ropero ropero;
 	public RanaDeFuego(int x, int y, int ancho, int alto, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, roperoParaRanaDeFuego, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;	
+		this.ropero=roperoParaRanaDeFuego;
+		estrategiaOriginal= new EstrategiaDetenerseADisparar();
 	}
 
 	
-
 	@Override
+	protected void setEstadoVisual(int estadoVisual) {
+		ropero.setEstadoActual(estadoVisual);
+	}
+	
+	
 	public void mover() {
-		// TODO Auto-generated method stub
+  		estrategiaActual.mover(this);
+	}
+	
+	public void setChoqueConPared() {
+		estrategiaActual.recibirGolpePared(this);
+		if(miEstilo.getEstadoActual()==1) {
+		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
+		}
+		else {
+			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+		}
+	}
 
+	public void setImpactosDeNieve() {
+		estrategiaActual.recibirImpactoDeNieve(this);
 	}
 
 	@Override
@@ -25,11 +46,8 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 		c.visitar(this);
 	}
 
-	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
+		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
 
@@ -46,9 +64,4 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 	@Override
 	public void visitar(Jefe b) {}
 
-	@Override
-	protected void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
-	}
 }

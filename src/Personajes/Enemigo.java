@@ -8,8 +8,8 @@ import Plataforma.Plataforma;
 
 
 public abstract class Enemigo extends Personaje{
-	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected EstrategiaDeMovimiento estrategiaActual;
+	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected boolean eliminado;
 	public Enemigo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
@@ -19,6 +19,12 @@ public abstract class Enemigo extends Personaje{
 	}
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
+	}
+	public void setChocarConPlataforma() {
+		estrategiaActual.chocarConPlataforma(this);
+	}
+	public EstrategiaDeMovimiento getEstrategiaOriginal() {
+		return estrategiaOriginal;
 	}
 	public void detenerTemporalmente(int milisegundos) {
         EstrategiaDeMovimiento estrategiaAuxiliar= estrategiaActual;
@@ -31,6 +37,7 @@ public abstract class Enemigo extends Personaje{
             }
         }, milisegundos);
     }
+		
 	public void eliminarme(){
 		eliminado = true;
 		//avisa al nivel que el elemento debe ser eliminado del mapa
@@ -38,10 +45,4 @@ public abstract class Enemigo extends Personaje{
 		//elimina el power up del juego
 		miJuego.eliminarme(this);
 	}
-	public void setChocarConPlataforma() {
-	    estrategiaActual.chocarConPlataforma(this);
-	}
-	public EstrategiaDeMovimiento getEstrategiaOriginal() {
-        return estrategiaOriginal;
-    }
 }
