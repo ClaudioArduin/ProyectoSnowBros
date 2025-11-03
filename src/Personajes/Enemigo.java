@@ -4,6 +4,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import Fabricas.Ropero;
+import Plataforma.Plataforma;
 
 
 public abstract class Enemigo extends Personaje{
@@ -20,16 +21,16 @@ public abstract class Enemigo extends Personaje{
 		this.estrategiaActual = estrategia;
 	}
 	public void detenerTemporalmente(int milisegundos) {
-	    estrategiaOriginal = estrategiaActual;
-	    setEstrategiaDeMovimiento(new EstrategiaDetenida());
-	    Timer timer = new Timer();
-	    timer.schedule(new TimerTask() {
-	        @Override
-	        public void run() {
-	            setEstrategiaDeMovimiento(estrategiaOriginal);
-	        }
-	    }, milisegundos);
-	}
+        EstrategiaDeMovimiento estrategiaAuxiliar= estrategiaActual;
+        setEstrategiaDeMovimiento(new EstrategiaDetenida());
+        Timer timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                setEstrategiaDeMovimiento(estrategiaAuxiliar);
+            }
+        }, milisegundos);
+    }
 	public void eliminarme(){
 		eliminado = true;
 		//avisa al nivel que el elemento debe ser eliminado del mapa
@@ -40,6 +41,7 @@ public abstract class Enemigo extends Personaje{
 	public void setChocarConPlataforma() {
 	    estrategiaActual.chocarConPlataforma(this);
 	}
-	
-	
+	public EstrategiaDeMovimiento getEstrategiaOriginal() {
+        return estrategiaOriginal;
+    }
 }

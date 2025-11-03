@@ -10,6 +10,7 @@ public class TrollRojo extends Enemigo implements Transformable{
 		super(x, y, alto, ancho, ropero, estrategiaActual);
 		this.ropero=ropero;
 		this.estrategiaActual=estrategiaActual;
+		estrategiaOriginal = new EstrategiaBasicaDeMovimientoLateral();
 		//velocidadX = 5;
 	}
 	//

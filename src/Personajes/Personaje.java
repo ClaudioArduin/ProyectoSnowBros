@@ -23,4 +23,12 @@ public abstract class Personaje extends ElementoJuego implements Visitor,Visitab
     public int getVelocidadY() {
     	return velocidadY;
     }
+    
+    public void setVelocidadX(int x) {
+    	velocidadX=x;
+    }
+    public void setVelocidadY(int y) {
+    	velocidadY=y;
+    }
+    
 }

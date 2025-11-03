@@ -78,9 +78,9 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_der.png");
-		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_izq.png");
+		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_izq.png");
 		retornar.put(2, rutaCarpeta+"/RanaDeFuego/rana_fuego_camina_der.png");
-		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_camina_izq.png");
+		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_fuego_camina_izq.png");
 		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_cayendo_der.png");
 		retornar.put(5, rutaCarpeta+"/RanaDeFuego/rana_fuego_cayendo_izq.png");
 		retornar.put(6, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_der.png");
