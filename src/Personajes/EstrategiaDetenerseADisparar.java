@@ -16,13 +16,24 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
         if (estaMoviendo) {
             
             // --- ESTADO: MOVIENDO ---
-            enemigo.setEstrategiaDeMovimiento(new EstrategiaBasicaDeMovimientoLateral());;
-
-            // Verificar si el temporizador de movimiento terminó
+            int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadX());
+            int nuevaY = enemigo.getY() + 5;
+            enemigo.setY(nuevaY);
+            enemigo.setX(nuevaX);
+            
+            // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
+            if (enemigo.getDireccion() == 1) {
+                enemigo.setEstadoVisual(6);
+            } else {
+                enemigo.setEstadoVisual(7);
+            }
+                // Verificar si el temporizador de movimiento terminó
             if (contadorCiclos >= CICLOS_PARA_MOVER) {
                 // Cambiar a estado de disparo
                 estaMoviendo = false;
-                enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
+                System.out.println("Enemigo se detiene para disparar.");
+                //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
+                contadorCiclos = 0; // Reiniciar temporizador
             }
 
         } else {
@@ -35,6 +46,7 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 boolean auxUnDisparo=true;
                 // Acción de disparar
                 if (auxUnDisparo) {
+                    System.out.println("Enemigo dispara fuego!");
                     //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
                 }
@@ -44,6 +56,9 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 contadorCiclos = 0; // Reiniciar temporizador
             }
         }
+    }
+    public void recibirGolpePared(Enemigo enemigo) {
+        enemigo.cambiarDireccion();
     }
 
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
@@ -63,7 +78,5 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
 
     }
-    public void chocarConPlataforma(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
-    }
+    
 }
