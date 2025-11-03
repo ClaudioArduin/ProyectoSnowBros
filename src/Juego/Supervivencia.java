@@ -6,10 +6,17 @@ import Personajes.Enemigo;
 public class Supervivencia extends ModoDeJuego {
 
 	@Override
-	protected void checkearGanar(LinkedList<Enemigo> l) {
-		// TODO Auto-generated method stub
+	protected void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
+	
 		
 	}
+
+	@Override
+	public void actualizar(float tiempoTranscurrido, LinkedList<Enemigo> l, int puntaje) {}
+
+	@Override
+	protected void actualizarTiempo(float tiempoTranscurrido) {}
+	
 	
 
 }

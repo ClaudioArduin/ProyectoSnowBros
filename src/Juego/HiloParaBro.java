@@ -3,6 +3,7 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.Bro;
+import Personajes.Enemigo;
 import PowerUps.GeneradorRandomPowerUp;
 
 public class HiloParaBro extends Thread {
@@ -12,6 +13,7 @@ public class HiloParaBro extends Thread {
     private Nivel nivel;
     private boolean seguir;
     private int contParaGenerarPowerUpRandom;
+    private static final float tiempoTranscurrido = 0.020f;
     
     public HiloParaBro() {
         elementosDeJuego = new LinkedList<ElementoJuego>();
@@ -33,22 +35,31 @@ public class HiloParaBro extends Thread {
     @Override
     public void run() { 
     	seguir = true;
+    	ModoDeJuego modo = nivel.getModoDeJuego();
         while (seguir) {
+        	if (modo.getJuegoActivo()) {
+        		
+        		bro.mover();
+        		for (Movible e : elementosMovibles) {
+        			e.mover();
+        		}
+        		nivel.verificarColisiones();
+        		
+        		LinkedList<Enemigo> enemigos = nivel.getMisEnemigos();
+        		int puntaje = nivel.getPuntaje();
+        		modo.actualizar(tiempoTranscurrido, enemigos, puntaje);
+        		
+        		nivel.eliminarPendientes();
+        		if(contParaGenerarPowerUpRandom % 100000 == 0) nivel.generarPowerUpRandom();
+        		
+        	}
         	nivel.repintarPanel();
-        	bro.mover();
-            for (Movible e : elementosMovibles) {
-                e.mover();
-            }
-            nivel.verificarColisiones();
-            nivel.eliminarPendientes();
-            if(contParaGenerarPowerUpRandom % 100000 == 0) nivel.generarPowerUpRandom();
+        	try {
+    			Thread.sleep(20);
             
-            try {
-                Thread.sleep(20);
-                
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+    		} catch (InterruptedException e) {
+    			e.printStackTrace();
+    		}
         }
     }
     
