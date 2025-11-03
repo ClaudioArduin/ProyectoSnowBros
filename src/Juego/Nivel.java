@@ -81,7 +81,7 @@ public class Nivel {
 		misEnemigos.remove(m);
 		hiloBro.eliminarElemento((ElementoJuego) m);
 		hiloBro.eliminarMovible(m);
-		miJuego.getModoJuego().checkearGanar(misEnemigos, bro.getPuntaje());
+		getModoDeJuego().checkearGanar(misEnemigos, bro.getPuntaje());
 	}
 	
 	public void eliminarPendientes() {

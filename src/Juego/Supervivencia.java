@@ -7,8 +7,14 @@ public class Supervivencia extends ModoDeJuego {
 
 	@Override
 	protected void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
-	
 		
+		if (l.isEmpty() && puntaje >= 3000) {
+			ganar();
+		}
+		
+		if(l.isEmpty() && puntaje< 3000) {
+			perder();
+		}
 	}
 
 	@Override
