@@ -8,10 +8,12 @@ public class Clasico extends ModoDeJuego {
 	public Clasico() {}
 
 	@Override
-	protected void checkearGanar(LinkedList<Enemigo> l) {
+	protected void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
 		if (l.isEmpty()) {
-			miJuego.ganar();
+			ganar();
 		}
-		
 	}
+
+	@Override
+	protected void actualizarTiempo(float tiempoTranscurrido) {}
 }

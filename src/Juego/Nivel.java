@@ -81,7 +81,7 @@ public class Nivel {
 		misEnemigos.remove(m);
 		hiloBro.eliminarElemento((ElementoJuego) m);
 		hiloBro.eliminarMovible(m);
-		miJuego.getModoJuego().checkearGanar(misEnemigos);
+		miJuego.getModoJuego().checkearGanar(misEnemigos, bro.getPuntaje());
 	}
 	
 	public void eliminarPendientes() {
@@ -103,9 +103,6 @@ public class Nivel {
 		bro = b;	
 	}
 
-	public Bro getBro() {
-		return bro;
-	}
 	public void moverIzquierda(boolean b) {
 		bro.moverIzquierda(b);
 	}
@@ -126,10 +123,22 @@ public class Nivel {
 		return misEnemigos;
 	}
 	
-	public int getNumeroDeNivel() {
-		return numeroDeNivel;
-		
+	public Bro getBro() {
+		return bro;
 	}
+	
+	public int getNumeroDeNivel() {
+		return numeroDeNivel;	
+	}
+	
+	public int getPuntaje() {
+		return bro.getPuntaje();
+	}
+	
+	public ModoDeJuego getModoDeJuego() {
+		return miJuego.getModoJuego();
+	}
+	
 	public void verificarColisiones() {
         verificarColisionBro();
         verificarColisionEnemigo();
@@ -137,6 +146,10 @@ public class Nivel {
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		bro.setModoJuego(modo);
+	}
+	
+	public ModoDeJuego setModoJuego() {
+		 return miJuego.getModoJuego();
 	}
 	
 	public void setNumeroDeNivel(int n) {
@@ -174,6 +187,11 @@ public class Nivel {
 		bro.disparar();
 		//hiloBro.agregarElemento(d);
 		//hiloBro.agregarMovible(d);
-		
+	}
+	
+	public void actualizar(float tiempoTranscurrido) {
+		LinkedList<Enemigo> enemigos = misEnemigos;
+		int puntaje = bro.getPuntaje();
+		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
 	}
 }
