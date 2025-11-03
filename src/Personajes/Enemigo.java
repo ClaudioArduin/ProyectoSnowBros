@@ -4,7 +4,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import Fabricas.Ropero;
-import Plataforma.Plataforma;
+
 
 
 public abstract class Enemigo extends Personaje{

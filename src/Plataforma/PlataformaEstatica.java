@@ -55,6 +55,12 @@ public class PlataformaEstatica  extends Plataforma  {
 	@Override
 	public void visitar(RanaDeFuego b) {
 		b.setChocarConPlataforma();
+		if(b.getDireccion()==1) {
+			b.getRopero().setEstadoActual(1);
+		}
+		else {
+			b.getRopero().setEstadoActual(2);
+		}
 	}
 
 	@Override
