@@ -19,11 +19,10 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     
     @Override
     public void mover(Enemigo enemigo) {
-        
+
         contadorCambio++;
         
         if (estaMoviendoVertical) {
-           
             // Moverse hacia el destino vertical
             if (enemigo.getY() < yDestino  ) {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
@@ -38,6 +37,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                     finalizarMovimientoVertical((TrollAmarillo)enemigo);
                 }
             }
+            finalizarMovimientoVertical((TrollAmarillo)enemigo);
             
         }else {//Horizontal
             if (random.nextInt(200) < 50) { // 0.5% de chance por frame

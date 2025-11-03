@@ -7,17 +7,18 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	private Ropero ropero;
-
-	private boolean ignoraPlataformas = false;
+	private boolean ignoraPlataformas;
+	
 	public TrollAmarillo(int x, int y, int ancho, int alto, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto, ancho, roperoParaTrollAmarillo, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;	
 		this.ropero=roperoParaTrollAmarillo;
+		this.ignoraPlataformas = false;
 		estrategiaOriginal = new EstrategiaTorllAmarillo();
 	}
 	public void setIgnorarPlataforma(boolean decide){
-		ignoraPlataformas=decide;
-	}
+		this.ignoraPlataformas=decide;
+	} 
 	
 	public void setEstadoVisual(int estadoVisual){
 		ropero.setEstadoActual(estadoVisual);
