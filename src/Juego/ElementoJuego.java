@@ -11,6 +11,7 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	 protected Observer observer; 
 	 protected Nivel miNivel;
 	 protected Juego miJuego;
+	 protected int ultimaDireccion = 1; //1= derecha, -1= izquierdas
 	 
 	 public ElementoJuego(int x, int y, int alto, int ancho, Ropero ropero) {
 		 this.x = x;
@@ -73,6 +74,10 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	  public Observer getObserver() {
 		  return observer;
 	  }
-	  
-
+	  public int getDireccion() {
+		  return ultimaDireccion;
+	  }
+	  public void cambiarDireccion() {
+		  ultimaDireccion *= -1;
+	  }
 }

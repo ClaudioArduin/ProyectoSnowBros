@@ -39,8 +39,7 @@ public class Pared extends Obstaculo {
 
 	@Override
 	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
+		b.setChoqueConPared();
 	}
 
 	@Override

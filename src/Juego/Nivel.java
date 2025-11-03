@@ -181,11 +181,10 @@ public class Nivel {
 	    Iterator<Enemigo> itEnemigos = misEnemigos.iterator();
 	    while (itEnemigos.hasNext()) {
 	        Enemigo e = itEnemigos.next();
-	        Rectangle boundsEnemigo = e.getBounds();
 	        Iterator<ElementoJuego> itElementos = elementosDeJuego.iterator();
 	        while (itElementos.hasNext()) {
 	            ElementoJuego elemento = itElementos.next();
-	            if (boundsEnemigo.intersects(elemento.getBounds())) {
+	            if (e.getBounds().intersects(elemento.getBounds())) {
 	                e.aceptar(elemento);
 	            }
 	        }

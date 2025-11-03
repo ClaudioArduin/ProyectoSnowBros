@@ -9,7 +9,12 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 		super(x,y,alto, ancho, roperoParaTrollAmarillo, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;	
 	}
-
+	
+	@Override
+	protected void setEstadoVisual(int i) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+	}
 	@Override
 	public void mover() {
 		// TODO Auto-generated method stub
@@ -41,10 +46,5 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	@Override
 	public void visitar(Jefe b) {}
 
-	@Override
-	protected void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
-	}
 
 }

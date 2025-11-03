@@ -21,6 +21,8 @@ public class PlataformaEstatica  extends Plataforma  {
 	@Override
 	public void visitar(Bro b) {
 		if(b.getVelocidadY()>=0) b.setEnSuelo(true);
+		int nuevaY = this.getY()+20 - b.getAlto();
+        b.setY(nuevaY);
 	}
 
 	@Override
@@ -36,7 +38,12 @@ public class PlataformaEstatica  extends Plataforma  {
 		b.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
 		b.setY(b.getY()-5); */
 		b.setChocarConPlataforma();
-		
+		if(b.getDireccion()==1) {
+			b.getRopero().setEstadoActual(1);
+		}
+		else {
+			b.getRopero().setEstadoActual(2);
+		}
 	}
 
 	@Override
@@ -47,8 +54,13 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
+		b.setChocarConPlataforma();
+		if(b.getDireccion()==1) {
+			b.getRopero().setEstadoActual(1);
+		}
+		else {
+			b.getRopero().setEstadoActual(2);
+		}
 	}
 
 	@Override

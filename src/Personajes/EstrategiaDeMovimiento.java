@@ -10,7 +10,9 @@ public abstract class EstrategiaDeMovimiento {
         // Por defecto, no hacer nada.
     }
     public abstract void recibirColisionConBro(Enemigo enemigo, Bro bro) ;
+    
     public void chocarConPlataforma(Enemigo enemigo) {
         enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
     }
 }
