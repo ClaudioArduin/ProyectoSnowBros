@@ -10,6 +10,8 @@ public class TrollRojo extends Enemigo implements Transformable{
 		super(x, y, alto, ancho, ropero, estrategiaActual);
 		this.ropero=ropero;
 		this.estrategiaActual=estrategiaActual;
+		estrategiaOriginal= new EstrategiaBasicaDeMovimientoLateral();
+
 		//velocidadX = 5;
 	}
 	//
@@ -38,13 +40,6 @@ public class TrollRojo extends Enemigo implements Transformable{
 			miEstilo.setEstadoActual(1);
 		}
 	}
-
-	/*
-	public void setColisionConBro() {
-		estrategiaActual.recibirColisionConBro(this);
-	}
-	*/
-	
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);

@@ -26,6 +26,6 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
 
     }
     public void chocarConPlataforma(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaBasicaDeMovimientoLateral());
+        enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
     }
 }

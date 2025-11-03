@@ -7,8 +7,8 @@ import Fabricas.Ropero;
 
 
 public abstract class Enemigo extends Personaje{
-	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected EstrategiaDeMovimiento estrategiaActual;
+	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected boolean eliminado;
 	public Enemigo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
@@ -18,16 +18,22 @@ public abstract class Enemigo extends Personaje{
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
 	}
+	public void setChocarConPlataforma() {
+		estrategiaActual.chocarConPlataforma(this);
+	}
+	public EstrategiaDeMovimiento getEstrategiaOriginal() {
+		return estrategiaOriginal;
+	}
 	public void detenerTemporalmente(int milisegundos) {
-	    estrategiaOriginal = estrategiaActual;
-	    setEstrategiaDeMovimiento(new EstrategiaDetenida());
-	    Timer timer = new Timer();
-	    timer.schedule(new TimerTask() {
-	        @Override
-	        public void run() {
-	            setEstrategiaDeMovimiento(estrategiaOriginal);
-	        }
-	    }, milisegundos);
+		EstrategiaDeMovimiento estrategiaAuxiliar= estrategiaActual;
+		setEstrategiaDeMovimiento(new EstrategiaDetenida());
+		Timer timer = new Timer();
+		timer.schedule(new TimerTask() {
+			@Override
+			public void run() {
+				setEstrategiaDeMovimiento(estrategiaAuxiliar);
+			}
+		}, milisegundos);
 	}
 	public void eliminarme(){
 		eliminado = true;
@@ -36,9 +42,7 @@ public abstract class Enemigo extends Personaje{
 		//elimina el power up del juego
 		miJuego.eliminarme(this);
 	}
-	public void setChocarConPlataforma() {
-	    estrategiaActual.chocarConPlataforma(this);
-	}
+
 	
 	
 }
