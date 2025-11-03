@@ -16,7 +16,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 
     @Override
     public void mover(Enemigo  enemigo) {
-        int nuevaX = enemigo.getX() + (enemigo.getDireccion() * VELOCIDAD);
+        int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadX());
         int nuevaY = enemigo.getY() + 5;
         enemigo.setY(nuevaY);
         

@@ -50,8 +50,8 @@ public class FabricaRopero {
 		retornar.put(3, rutaCarpeta+"/TrollRojo/bola_nieve_1.png");
 		retornar.put(4, rutaCarpeta+"/TrollRojo/troll_rojo_congelado_1_der.png");
 		retornar.put(5, rutaCarpeta+"/TrollRojo/troll_rojo_congelado_1_izq.png");
-		//retornar.put(6, rutaCarpeta+"/TrollRojo/troll_rojo_aterrizando.png");
-		//retornar.put(7, rutaCarpeta+"/TrollRojo/troll_rojo_saltando.png");
+		retornar.put(6, rutaCarpeta+"/TrollRojo/troll_rojo_cayendo_der.png");
+		retornar.put(7, rutaCarpeta+"/TrollRojo/troll_rojo_cayendo_izq.png");
 		//retornar.put(8, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

@@ -23,9 +23,9 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         if(impactosRecibidos==1){
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
         }if(impactosRecibidos==2){
-            enemigo.setEstadoVisual(SEGUNDO_ESTADO_CONGELACION);
+            enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
             if(impactosRecibidos==3){
-                enemigo.setEstadoVisual(TERCER_ESTADO_CONGELACION);
+                enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
             }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
             enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado());
