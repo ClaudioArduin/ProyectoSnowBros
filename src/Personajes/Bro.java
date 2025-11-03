@@ -11,7 +11,6 @@ public class Bro extends Personaje {
     protected LinkedList<Efecto> efectos;
     protected InfoJugador miInformacion;
     protected int danio = 200;
-    protected int ultimaDireccion = 1; //1= derecha, -1= izquierda
 
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;

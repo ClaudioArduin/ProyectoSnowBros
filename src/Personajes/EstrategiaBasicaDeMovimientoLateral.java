@@ -4,10 +4,8 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
     
     private static int VELOCIDAD = 3; // Velocidad lenta para movimiento básico
     
-    
-    private static int direccion = 1; 
     public void recibirGolpePared(Enemigo enemigo) {
-        direccion *= -1;
+        enemigo.cambiarDireccion();
     }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
@@ -18,17 +16,17 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 
     @Override
     public void mover(Enemigo  enemigo) {
-        int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
+        int nuevaX = enemigo.getX() + (enemigo.getDireccion() * VELOCIDAD);
         int nuevaY = enemigo.getY() + 5;
         enemigo.setY(nuevaY);
         
         enemigo.setX(nuevaX);
         
         // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
-        if (direccion == 1) {
+        if (enemigo.getDireccion() == 1) {
             enemigo.setEstadoVisual(1);
         } else {
-            enemigo.setEstadoVisual(0);
+            enemigo.setEstadoVisual(2);
         }
     }
 
