@@ -44,11 +44,7 @@ public class HiloParaBro extends Thread {
         			e.mover();
         		}
         		nivel.verificarColisiones();
-        		
-        		LinkedList<Enemigo> enemigos = nivel.getMisEnemigos();
-        		int puntaje = nivel.getPuntaje();
-        		modo.actualizar(tiempoTranscurrido, enemigos, puntaje);
-        		
+        		nivel.actualizar(tiempoTranscurrido);
         		nivel.eliminarPendientes();
         		if(contParaGenerarPowerUpRandom % 100000 == 0) nivel.generarPowerUpRandom();
         		
