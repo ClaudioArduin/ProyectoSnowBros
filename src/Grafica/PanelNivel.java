@@ -116,7 +116,8 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		if(this.imagenFondoNivel !=null) {
 			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
 		}
-		for (ElementoLogico elemento : elementosADibujar) {
+		LinkedList<ElementoLogico> copiaElementosADibujar = new LinkedList<>(elementosADibujar);
+		for (ElementoLogico elemento : copiaElementosADibujar) {
 		    if (elemento == null) {
 		        System.err.println("⚠️ elemento nulo en elementosADibujar");
 		        continue;
@@ -156,5 +157,8 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	            return new Font("Monospaced", Font.PLAIN, (int) size);
 	        }
 	    }
+	}
+	public void limpiarElementos() {
+	    elementosADibujar.clear();
 	}
 }

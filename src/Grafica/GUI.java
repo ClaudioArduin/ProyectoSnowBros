@@ -222,4 +222,8 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
 		refrescar();
 	}	
+	
+	public void limpiarPanelNivel() {
+	    panelNivel.limpiarElementos();
+	}
 }

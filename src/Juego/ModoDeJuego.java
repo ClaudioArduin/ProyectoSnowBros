@@ -24,6 +24,10 @@ public abstract class ModoDeJuego {
 	public boolean getJuegoActivo() {
 		return juegoActivo;
 	}
+	public void activarJuego() {
+		juegoActivo = true;
+	}
+
 	
 	public void actualizar(float tiempoTranscurrido, LinkedList<Enemigo> l, int puntaje) {
         if (!juegoActivo) { return;}

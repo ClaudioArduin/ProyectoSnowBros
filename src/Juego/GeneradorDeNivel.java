@@ -22,8 +22,7 @@ public class GeneradorDeNivel {
 	public Nivel generarNivel2(FabricaElementosJuego fabricaDeElementos, Juego j){
 		Nivel nuevoNivel = new Nivel(j);
         nuevoNivel.setNumeroDeNivel(2);
-		return nuevoNivel;
-		
+        return leerArchivoTXT("/Recursos/Niveles/Nivel_Dos.txt", fabricaDeElementos, j, nuevoNivel);	
 	} 
 	
 	public Nivel leerArchivoTXT(String ruta, FabricaElementosJuego fabricaDeElementos, Juego j, Nivel nuevoNivel) {

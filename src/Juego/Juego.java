@@ -32,12 +32,18 @@ public class Juego implements ControladorJuego{
 	}
 	
 	public void generarNivelDos() {
+		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel2(miFabrica, this);
 		registrarObservers();
+		registrarBro();
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
+		modoActual.setJuego(this);
+		modoActual.activarJuego();
+
+
 	}
 	
 	public void registrarObservers() {
@@ -117,6 +123,7 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.mostrarPanelGameOver();
 	}
 	public void ganar() {
+		nivelActual.pararHilo();
 		if (nivelActual.getNumeroDeNivel() == 1){
 	  		generarNivelDos();
 		}else{ 
