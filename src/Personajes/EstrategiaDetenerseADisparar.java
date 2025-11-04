@@ -30,6 +30,12 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 // Verificar si el temporizador de movimiento terminó
             if (contadorCiclos >= CICLOS_PARA_MOVER && enemigo.estaEnSuelo()) {
                 // Cambiar a estado de disparo
+                	if(enemigo.getDireccion()==1) {
+                		enemigo.setEstadoVisual(4);
+                	}
+                	else {
+                		enemigo.setEstadoVisual(5);
+                	}
                 estaMoviendo = false;
                 System.out.println("Enemigo se detiene para disparar.");
                 //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
@@ -77,7 +83,18 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
-
+    }
+    public void chocarConPlataforma(Enemigo enemigo) {
+        enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
+        if(estaMoviendo) {
+        	if(enemigo.getDireccion()==1) {
+        		enemigo.setEstadoVisual(1);
+        	}
+        	else {
+        		enemigo.setEstadoVisual(2);
+        	}
+        }
     }
     
 }

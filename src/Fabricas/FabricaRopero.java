@@ -93,7 +93,7 @@ public class FabricaRopero {
 		retornar.put(9, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(65, 80, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
@@ -107,7 +107,7 @@ public class FabricaRopero {
 		retornar.put(2, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(80, 80, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(60, 80, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
