@@ -15,7 +15,7 @@ public abstract class EstrategiaDeMovimiento {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-    public void recibirChoqueEnemigo(Enemigo enemigo, Enemigo enemigo2){
-        //por defecto, no hace nada
+    public void recibirChoqueEnemigo(Enemigo enemigo, Enemigo enemigo2) {
+    	
     }
 }

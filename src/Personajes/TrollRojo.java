@@ -67,7 +67,7 @@ public class TrollRojo extends Enemigo implements Transformable{
 	}
 	@Override
 	public void visitar(RanaDeFuego b) {
-		b.setChoqueEntreEnemigo(this,b);
+		b.setChoqueEntreEnemigo(b,this);
 	}
 	@Override
 	public void visitar(Fantasma b) {

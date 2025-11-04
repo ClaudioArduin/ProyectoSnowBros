@@ -98,9 +98,10 @@ public class Nivel {
             misMovibles.remove(e);
             misEnemigos.remove(e);
             misPowerUps.remove(e);
+            
         }
         paraEliminar.clear();
-	}
+	} 
 	
 	 public void marcarParaEliminar(ElementoJuego e) {
 	        if (!paraEliminar.contains(e)) {

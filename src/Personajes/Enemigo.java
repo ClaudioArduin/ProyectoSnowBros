@@ -39,13 +39,18 @@ public abstract class Enemigo extends Personaje{
     }
 		
 	public void eliminarme(){
+		
 		eliminado = true;
 		//avisa al nivel que el elemento debe ser eliminado del mapa
 		miNivel.marcarParaEliminar(this);
-		//elimina el power up del juego
+		//elimina el power up del juego  
 		miJuego.eliminarme(this);
 	}
 	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
 		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
 	}
+	
+	
+	
+	
 }

@@ -20,16 +20,16 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         else {
         	PRIMER_ESTADO_CONGELACION = 5;
         }
-        if(impactosRecibidos==1){
+        if(impactosRecibidos==1){ 
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
         }if(impactosRecibidos==2){
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
             if(impactosRecibidos==3){
-                enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
+                enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION); 
             }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
+        	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
             enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado());
-            enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
         }
         tiempoCongelado-=20;
         if(tiempoCongelado==3000) {
