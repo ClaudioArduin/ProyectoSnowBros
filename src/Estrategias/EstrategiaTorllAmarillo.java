@@ -4,7 +4,6 @@ import java.util.Random;
 
 import Personajes.Bro;
 import Personajes.Enemigo;
-import Personajes.TrollAmarillo;
 
 public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
      
@@ -35,10 +34,10 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                 enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
                 
             }
-             finalizarMovimientoVertical((TrollAmarillo)enemigo);
+                finalizarMovimientoVertical(enemigo);
         }else {//Horizontal
             if (random.nextInt(200) < 1) { // 0.5% de chance por frame
-                iniciarMovimientoVertical((TrollAmarillo)enemigo);
+                iniciarMovimientoVertical(enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
             enemigo.cambiarDireccion(); // Invertir dirección
@@ -50,22 +49,20 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
             enemigo.setX(nuevaX);
         }
     }
-    private void iniciarMovimientoVertical(TrollAmarillo enemigo) {
+    private void iniciarMovimientoVertical(Enemigo enemigo) {
         estaMoviendoVertical = true;
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
         
         // Decide si sube o baja
         int direccionY = random.nextBoolean() ? 1 : -1; // 1=Abajo, -1=Arriba
         int proxYDestino = enemigo.getY() + (direccionY * DISTANCIA_SALTO);
-        if(proxYDestino<LIMITE_INFERIOR_PANTALLA&&proxYDestino>LIMITE_SUPERIOR_PANTALLA){
-            enemigo.setIgnorarPlataforma(true); 
+        if(proxYDestino<LIMITE_INFERIOR_PANTALLA&&proxYDestino>LIMITE_SUPERIOR_PANTALLA){ 
             this.yDestino=proxYDestino;
         }
     }
-    private void finalizarMovimientoVertical(TrollAmarillo enemigo) {
+    private void finalizarMovimientoVertical(Enemigo enemigo) {
         estaMoviendoVertical = false;
-        // Vuelve a colisionar con plataformas
-        enemigo.setIgnorarPlataforma(false); 
+        // Vuelve a colisionar con plataformas 
     }
     
     public void recibirGolpePared(Enemigo enemigo) {
