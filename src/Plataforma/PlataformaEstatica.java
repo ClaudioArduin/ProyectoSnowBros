@@ -27,16 +27,20 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
+		b.setChocarConPlataforma();
+		if(b.getDireccion()==1) {
+			b.getRopero().setEstadoActual(1);
+		}
+		else {
+			b.getRopero().setEstadoActual(2);
+		}
 		
 	}
 
 	@Override
 	public void visitar(TrollRojo b) {
 
-		/*EstrategiaDeMovimiento estrategiaNuevaIzquierdaDerecha = new EstrategiaBasicaDeMovimientoLateral();
-		b.setEstrategiaDeMovimiento(estrategiaNuevaIzquierdaDerecha);
-		b.setY(b.getY()-5); */
+		
 		b.setChocarConPlataforma();
 		if(b.getDireccion()==1) {
 			b.getRopero().setEstadoActual(1);

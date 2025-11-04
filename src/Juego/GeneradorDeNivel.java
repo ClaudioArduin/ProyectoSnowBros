@@ -60,6 +60,18 @@ public class GeneradorDeNivel {
                     trollAmarillo.setNivel(nuevoNivel);
                     trollAmarillo.setJuego(j);
                     break;
+                case "FANTASMA":
+                	Fantasma fantasma= fabricaDeElementos.crearFantasma(x, y);
+                    nuevoNivel.agregarEnemigo(fantasma);
+                    fantasma.setNivel(nuevoNivel);
+                    fantasma.setJuego(j);
+                    break;
+				case "CALABAZA":
+                	Calabaza calabaza= fabricaDeElementos.crearCalabaza(x, y);
+                    nuevoNivel.agregarEnemigo(calabaza);
+                    calabaza.setNivel(nuevoNivel);
+                    calabaza.setJuego(j);
+                    break;
                 
                 case "RANA_DE_FUEGO":
                     // Le dice a la fábrica que cree un enemigo y lo añade al nivel
@@ -140,32 +152,32 @@ public class GeneradorDeNivel {
                     
                 case "AZUL" : 
                 	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y);
-                	nuevoNivel.agregarElemento(azul);
+                	nuevoNivel.agregarPowerUp(azul);
                 	azul.setNivel(nuevoNivel);
                 	azul.setJuego(j);
                 	break;
                 	
                 case "ROJO" : 
                 	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y);
-                	nuevoNivel.agregarElemento(rojo);
+                	nuevoNivel.agregarPowerUp(rojo);
                 	rojo.setNivel(nuevoNivel);
                 	rojo.setJuego(j);
                 	
                 case "VERDE":
                 	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y);
-                	nuevoNivel.agregarElemento(verde);
+                	nuevoNivel.agregarPowerUp(verde);
                 	verde.setNivel(nuevoNivel);
                 	verde.setJuego(j);
                 	break;
                 case "FRUTA":
                 	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y);
-                	nuevoNivel.agregarElemento(fruta);
+                	nuevoNivel.agregarPowerUp(fruta);
                 	fruta.setNivel(nuevoNivel);
                 	fruta.setJuego(j);
                 	break;
                 case "VIDA_EXTRA":
                 	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y);
-                	nuevoNivel.agregarElemento(vidaExtra);
+                	nuevoNivel.agregarPowerUp(vidaExtra);
                 	vidaExtra.setNivel(nuevoNivel);
                 	vidaExtra.setJuego(j);
                 	break;

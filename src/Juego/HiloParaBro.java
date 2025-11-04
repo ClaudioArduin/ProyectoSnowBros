@@ -46,7 +46,7 @@ public class HiloParaBro extends Thread {
         		nivel.verificarColisiones();
         		nivel.actualizar(tiempoTranscurrido);
         		nivel.eliminarPendientes();
-        		if(contParaGenerarPowerUpRandom % 100000 == 0) nivel.generarPowerUpRandom();
+        		if(contParaGenerarPowerUpRandom % 10000 == 0) nivel.generarPowerUpRandom();
         		
         	}
         	nivel.repintarPanel();

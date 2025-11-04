@@ -54,7 +54,9 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 	@Override
 	public void visitar(TrollAmarillo b) {}
 	@Override
-	public void visitar(TrollRojo b) {}
+	public void visitar(TrollRojo b) {
+		b.setChoqueEntreEnemigo(b,this);
+	}
 	@Override
 	public void visitar(Calabaza b) {}
 	@Override

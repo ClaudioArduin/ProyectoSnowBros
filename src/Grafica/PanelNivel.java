@@ -6,6 +6,7 @@ import java.awt.Component;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Collection;
 import java.util.LinkedList;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -111,13 +112,14 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		this.repaint();
 	}
 	
-	protected void paintComponent(Graphics g) {
+	protected void paintComponent(Graphics g) { 
 		super.paintComponent(g);
+		LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
+		
 		if(this.imagenFondoNivel !=null) {
 			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
 		}
-		LinkedList<ElementoLogico> copiaElementosADibujar = new LinkedList<>(elementosADibujar);
-		for (ElementoLogico elemento : copiaElementosADibujar) {
+		for (ElementoLogico elemento : copiaDeElementos) {
 		    if (elemento == null) {
 		        System.err.println("⚠️ elemento nulo en elementosADibujar");
 		        continue;
