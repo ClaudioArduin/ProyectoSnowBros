@@ -5,7 +5,6 @@ public class EstrategiaDetenida extends EstrategiaDeMovimiento{
 	@Override
 	public void mover(Enemigo enemigo) {
 		// TODO Auto-generated method stub
-		
 	}
 
 	@Override

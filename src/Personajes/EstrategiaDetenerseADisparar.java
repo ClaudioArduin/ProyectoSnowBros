@@ -31,13 +31,12 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
             if (contadorCiclos >= CICLOS_PARA_MOVER && enemigo.estaEnSuelo()) {
                 // Cambiar a estado de disparo
                 	if(enemigo.getDireccion()==1) {
-                		enemigo.setEstadoVisual(4);
+                		enemigo.setEstadoVisual(8);
                 	}
                 	else {
-                		enemigo.setEstadoVisual(5);
+                		enemigo.setEstadoVisual(9);
                 	}
                 estaMoviendo = false;
-                System.out.println("Enemigo se detiene para disparar.");
                 //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
                 contadorCiclos = 0; // Reiniciar temporizador
             }
@@ -52,8 +51,6 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 boolean auxUnDisparo=true;
                 // Acción de disparar
                 if (auxUnDisparo) {
-                    System.out.println("Enemigo dispara fuego!");
-                    
                     //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
                 }

@@ -47,7 +47,7 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/TrollRojo/troll_rojo_parado.png");
 		retornar.put(1, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_izq.png");
 		retornar.put(2, rutaCarpeta+"/TrollRojo/troll_rojo_caminando_der.png");
-		retornar.put(3, rutaCarpeta+"/TrollRojo/bola_nieve_1.png");
+		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		retornar.put(4, rutaCarpeta+"/TrollRojo/troll_rojo_congelado_1_der.png");
 		retornar.put(5, rutaCarpeta+"/TrollRojo/troll_rojo_congelado_1_izq.png");
 		retornar.put(6, rutaCarpeta+"/TrollRojo/troll_rojo_cayendo_der.png");
@@ -82,15 +82,15 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_der.png");
-		retornar.put(3, rutaCarpeta+"/RanaDeFuego/rana_fuego_parada_izq.png");
+		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		retornar.put(2, rutaCarpeta+"/RanaDeFuego/rana_fuego_camina_izq.png");
 		retornar.put(1, rutaCarpeta+"/RanaDeFuego/rana_fuego_camina_der.png");
 		retornar.put(6, rutaCarpeta+"/RanaDeFuego/rana_fuego_cayendo_der.png");
 		retornar.put(7, rutaCarpeta+"/RanaDeFuego/rana_fuego_cayendo_izq.png");
-		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_der.png");
-		retornar.put(5, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_izq.png");
-		retornar.put(8, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_der.png");
-		retornar.put(9, rutaCarpeta+"/RanaDeFuego/rana_fuego_saltando_izq.png");
+		retornar.put(8, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_der.png");
+		retornar.put(9, rutaCarpeta+"/RanaDeFuego/rana_fuego_disparando_izq.png");
+		retornar.put(4, rutaCarpeta+"/RanaDeFuego/rana_fuego_congelado_1_der.png");
+		retornar.put(5, rutaCarpeta+"/RanaDeFuego/rana_fuego_congelado_1_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(65, 80, Image.SCALE_SMOOTH);
@@ -107,7 +107,7 @@ public class FabricaRopero {
 		retornar.put(2, rutaCarpeta+"/Calabaza/calabaza_parada_izq.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(60, 80, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(55, 80, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);

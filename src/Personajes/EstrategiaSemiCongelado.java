@@ -59,5 +59,4 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         System.out.println("Enemigo semi congelado choca con Bro, no pasa nada.");
     }
-
 }
