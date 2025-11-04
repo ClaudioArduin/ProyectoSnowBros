@@ -39,6 +39,7 @@ public class GeneradorRandomPowerUp {
         switch (tipo) {  
             case 0: return miFabrica.crearPowerUpVidaExtra(x, y);
             case 1: return miFabrica.crearPowerUpVerde(x, y); 
+             
             default : return miFabrica.crearPowerUpVidaExtra(x, y);
         } 
     }

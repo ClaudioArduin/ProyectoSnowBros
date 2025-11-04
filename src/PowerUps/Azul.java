@@ -21,29 +21,16 @@ public class Azul extends PowerUp {
 	public void visitar(Bro b) {
 		if (!eliminado) {
 	        eliminado = true;
- 
-	        // Guardar velocidad actual ANTES de modificarla
-	        final int velocidadOriginal = b.getVelocidad(); // ← usamos 'final' para que sea accesible dentro del TimerTask
-
-	        // Aplicar efecto temporal
-	        b.aumentarVelocidad(velocidadAgregado); // sube a 10
-	        b.setPuntaje(b.getPuntaje()+this.getPuntaje()); // sumamos puntaje al bro
-	        miJuego.setVelocidad(b.getVelocidad());
+	     // Aplicar el efecto del Power-up
+	        b.aplicarEfectoVelocidadTemporal(velocidadAgregado, tiempoEfecto);
+	     // Sumar puntaje y actualizar la interfaz del juego
+	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
-	        
-	        // Eliminar el power-up del mapa
+	     // Eliminar el power-up del mapa (desaparece inmediatamente)
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
-
-	        // Restaurar velocidad original después de tiempoEfecto
-	        Timer timer = new Timer();
-	        timer.schedule(new TimerTask() {
-	            @Override
-	            public void run() {
-	                b.disminuirVelocidad(velocidadAgregado); // vuelve a la velocidad que tenía antes de agarrar el power-up
-	                miJuego.setVelocidad(b.getVelocidad());
-	            }
-	        }, tiempoEfecto);
+	     // NOTA: La restauración de la velocidad ahora se maneja en el método
+            // de actualización del Bro.
 	     }
 	}
 

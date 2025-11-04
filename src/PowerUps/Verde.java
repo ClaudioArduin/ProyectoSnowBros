@@ -26,7 +26,7 @@ public class Verde extends PowerUp{
 		// TODO Auto-generated method stub
 		if(!eliminado) { //para que el power up afecte una sola vez
 			b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-			miNivel.marcarParaEliminar((ElementoJuego) this);
+			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);
 			miJuego.setPuntaje(b.getPuntaje());
 			eliminado=true;

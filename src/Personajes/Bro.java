@@ -17,13 +17,58 @@ public class Bro extends Personaje {
     protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
     protected static final float IMPULSO_SALTO = -30; // velocidad hacia arriba
     protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
-
+    
+    //AGREGOOO PRUEBAAA
+    private boolean efectoVelocidadActivo = false;
+    private float tiempoRestanteEfectoVelocidad = 0.0f; // Tiempo en segundos
+    private int velocidadTemporalAgregada = 0; // Valor a restaurar
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.velocidadY = 0;
         this.miEstilo=ropero;
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
+    }
+    //AGREGO PRUEBAA
+    public void actualizar(float tiempoTranscurrido) {
+        // **Lógica para el efecto de Velocidad Temporal (Poción Azul)**
+        if (efectoVelocidadActivo) {
+            tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
+            
+            if (tiempoRestanteEfectoVelocidad <= 0) {
+                // Desactivar el efecto
+                
+                // Restaurar la velocidad original
+                VELOCIDAD_MOV -= velocidadTemporalAgregada; 
+                
+                // Limpiar variables de control
+                efectoVelocidadActivo = false;
+                velocidadTemporalAgregada = 0;
+            }
+        }
+    }
+    public void aplicarEfectoVelocidadTemporal(int aumento, int duracionMiliSegundos) {
+        float duracionSegundos = (float) duracionMiliSegundos / 1000.0f; 
+
+        if (efectoVelocidadActivo) {
+            // Si ya está activo, extendemos el tiempo (refresco del power-up)
+            tiempoRestanteEfectoVelocidad = duracionSegundos; 
+            
+            // Si el efecto fuera acumulativo, aquí iría la lógica de apilamiento:
+            // if (this.velocidadTemporalAgregada != aumento) {
+            //     VELOCIDAD_MOV += aumento;
+            //     this.velocidadTemporalAgregada = aumento; // O manejar una lista de efectos
+            // }
+        } else {
+            // Aplicar el nuevo efecto
+            this.velocidadTemporalAgregada = aumento; // Guardar cuánto agregamos
+            VELOCIDAD_MOV += aumento; // Aplicar el aumento de velocidad
+            this.efectoVelocidadActivo = true; // Activar el estado
+            this.tiempoRestanteEfectoVelocidad = duracionSegundos; // Fijar el tiempo restante
+        }
+        
+        // Notificar cambio de velocidad si es necesario
+        miJuego.setVelocidad(VELOCIDAD_MOV); 
     }
     //setters
     public void setEnSuelo(boolean b) {
