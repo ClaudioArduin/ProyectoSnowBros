@@ -17,7 +17,6 @@ public class DisparoNieve extends Proyectil{
 	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
 		super(x, y, ancho, alto, ropero, direccion);
 		tiempoDeVida=500;
-		estaVivo=true;
 		velocidad = 10*direccion;
 		
 	}

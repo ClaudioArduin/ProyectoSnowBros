@@ -14,12 +14,26 @@ public class DisparoFuego extends Proyectil{
 	
 	public DisparoFuego(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
 		super(x, y, ancho, alto, ropero, direccion);
+		tiempoDeVida=500;
+		velocidad= 5*direccion;
+		if(direccion==1) {
+			miEstilo.setEstadoActual(0);
+		}
+		else {
+			miEstilo.setEstadoActual(1);
+		}
 	}
 
 	@Override
 	public void mover() {
-		// TODO Auto-generated method stub
-		
+		//Actualiza posicion
+		x += velocidad;
+		//resta tiempo de vida
+		tiempoDeVida-=20;
+		if(tiempoDeVida<=0) {
+			miNivel.marcarParaEliminar(this);
+			miJuego.eliminarme(this);
+		}
 	}
 
 	@Override
@@ -31,9 +45,9 @@ public class DisparoFuego extends Proyectil{
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
+		miJuego.setVida(b.getVida());
 		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);
-		miJuego.setVida(b.getVida());
 	}
 
 	@Override

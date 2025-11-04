@@ -70,6 +70,11 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
+	@Override
+	protected void disparar() {
+		// TODO Auto-generated method stub
+		//no hace nada
+	}
 
 
 }

@@ -53,6 +53,7 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
                 if (auxUnDisparo) {
                     //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
+                    enemigo.disparar();
                 }
 
                 // Volver al estado de movimiento

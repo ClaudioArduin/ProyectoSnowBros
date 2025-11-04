@@ -47,6 +47,10 @@ public class HiloParaBro extends Thread {
         		nivel.actualizar(tiempoTranscurrido);
         		nivel.eliminarPendientes();
         		if(contParaGenerarPowerUpRandom % 10000 == 0) nivel.generarPowerUpRandom();
+        		if (!nivel.getPendientes().isEmpty()) {
+        			elementosMovibles.addAll(nivel.getPendientes());
+        	        nivel.getPendientes().clear(); // Limpia la lista de espera
+        	    }
         		
         	}
         	nivel.repintarPanel();

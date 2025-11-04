@@ -16,6 +16,7 @@ public class Nivel {
 	protected LinkedList<Enemigo> misEnemigos;
 	protected LinkedList<PowerUp> misPowerUps;
 	protected LinkedList<ElementoJuego> paraEliminar;
+	protected LinkedList<Movible> moviblesPendientes;
 	protected HiloParaBro hiloBro;
 	protected Juego miJuego;
 	protected int numeroDeNivel;
@@ -26,6 +27,7 @@ public class Nivel {
 		misMovibles = new LinkedList<Movible>();
 		misEnemigos = new LinkedList<Enemigo>();
 		misPowerUps = new LinkedList<PowerUp>();
+		moviblesPendientes = new LinkedList<Movible>();
 		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
 	}
@@ -67,7 +69,7 @@ public class Nivel {
 	}
 
 	public void agregarMovible(Movible m) {
-		misMovibles.addLast(m);
+		moviblesPendientes.add(m);
 		elementosDeJuego.addLast((ElementoJuego) m);
 		miJuego.registrarElemento((ElementoJuego)m);
 	}
@@ -139,6 +141,10 @@ public class Nivel {
 	
 	public int getNumeroDeNivel() {
 		return numeroDeNivel;	
+	}
+	
+	public LinkedList<Movible> getPendientes(){
+		return moviblesPendientes;
 	}
 	
 	public int getPuntaje() {

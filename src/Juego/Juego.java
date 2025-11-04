@@ -5,6 +5,7 @@ import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import Personajes.Enemigo;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
 
@@ -132,7 +133,7 @@ public class Juego implements ControladorJuego{
 	}
 
 	@Override
-	public void disparar() {
+	public void dispararNieve() {
 		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
 		nivelActual.agregarMovible(disparo);
 		disparo.setJuego(this);
@@ -142,6 +143,13 @@ public class Juego implements ControladorJuego{
 	
 	public void generarPowerUpRandom() {
 		new GeneradorRandomPowerUp(this, nivelActual, miFabrica);
+	}
+
+	public void disparar(Enemigo e) {
+		DisparoFuego disparo = miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
+		nivelActual.agregarMovible(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
 	}
 }
 

@@ -239,14 +239,14 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");
-		retornar.put(1, rutaCarpeta+"/BolaFuego/bola_fuego_der_1.png");
+		retornar.put(3, rutaCarpeta+"/BolaFuego/bola_fuego_der_1.png");
 		retornar.put(2, rutaCarpeta+"/BolaFuego/bola_fuego_der_2.png");
-		retornar.put(3, rutaCarpeta+"/BolaFuego/bola_fuego_izq.png");
+		retornar.put(1, rutaCarpeta+"/BolaFuego/bola_fuego_izq.png");
 		retornar.put(4, rutaCarpeta+"/BolaFuego/bola_fuego_izq_1.png");
 		retornar.put(5, rutaCarpeta+"/BolaFuego/bola_fuego_izq_2.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(100, 50, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);

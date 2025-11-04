@@ -66,4 +66,10 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 	@Override
 	public void visitar(Jefe b) {}
 
+
+	@Override
+	protected void disparar() {
+		miJuego.disparar(this);
+	}
+
 }
