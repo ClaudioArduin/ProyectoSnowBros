@@ -1,5 +1,7 @@
 package Personajes;
 
+import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaDetenerseADisparar;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -18,7 +20,7 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 
 	
 	@Override
-	protected void setEstadoVisual(int estadoVisual) {
+	public void setEstadoVisual(int estadoVisual) {
 		ropero.setEstadoActual(estadoVisual);
 	}
 	
@@ -68,7 +70,7 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 
 
 	@Override
-	protected void disparar() {
+	public void disparar() {
 		miJuego.disparar(this);
 	}
 

@@ -1,4 +1,7 @@
-package Personajes;
+package Estrategias;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento {
     

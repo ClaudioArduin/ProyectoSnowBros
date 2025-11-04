@@ -44,7 +44,7 @@ public class Kamakichi extends Jefe{
 	public void visitar(Jefe b) {}
 	
 	@Override
-	protected void setEstadoVisual(int i) {
+	public void setEstadoVisual(int i) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
 	}

@@ -1,11 +1,11 @@
 package Proyectil;
 
+import Estrategias.EstrategiaBasicaDeMovimientoCaida;
+import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
-import Personajes.EstrategiaBasicaDeMovimientoCaida;
-import Personajes.EstrategiaDeMovimiento;
-import Personajes.EstrategiaSemiCongelado;
 import Personajes.Fantasma;
 import Personajes.Jefe;
 import Personajes.RanaDeFuego;

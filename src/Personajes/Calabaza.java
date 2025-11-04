@@ -1,5 +1,7 @@
 package Personajes;
 
+import Estrategias.EstrategiaCalabaza;
+import Estrategias.EstrategiaDeMovimiento;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -14,7 +16,7 @@ public class Calabaza extends Enemigo{
 		estrategiaOriginal = new EstrategiaCalabaza();
 	}
 	@Override
-	protected void setEstadoVisual(int estadoVisual) {
+	public void setEstadoVisual(int estadoVisual) {
 		ropero.setEstadoActual(estadoVisual);
 	}
 
@@ -67,7 +69,7 @@ public class Calabaza extends Enemigo{
 	@Override
 	public void visitar(Jefe b) {}
 	@Override
-	protected void disparar() {
+	public void disparar() {
 		// TODO Auto-generated method stub
 		//no hace nada
 	}

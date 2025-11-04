@@ -1,6 +1,9 @@
-package Personajes;
+package Estrategias;
 
 import java.util.Random;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class EstrategiaFantasma extends EstrategiaDeMovimiento {
     private Random random = new Random();
@@ -50,4 +53,6 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
     public void recibirGolpePared(Enemigo enemigo) {
         enemigo.cambiarDireccion();
     }
+
+
 }

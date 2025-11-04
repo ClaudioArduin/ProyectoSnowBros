@@ -3,6 +3,8 @@ package Personajes;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaDetenida;
 import Fabricas.Ropero;
 
 
@@ -49,7 +51,7 @@ public abstract class Enemigo extends Personaje{
 	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
 		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
 	}
-	protected abstract void disparar();
+	public abstract void disparar();
 	
 	
 	

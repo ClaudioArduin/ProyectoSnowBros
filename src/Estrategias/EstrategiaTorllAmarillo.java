@@ -1,6 +1,10 @@
-package Personajes;
+package Estrategias;
 
 import java.util.Random;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
+import Personajes.TrollAmarillo;
 
 public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
      

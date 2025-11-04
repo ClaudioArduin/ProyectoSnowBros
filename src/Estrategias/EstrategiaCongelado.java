@@ -1,4 +1,7 @@
-package Personajes;
+package Estrategias;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class EstrategiaCongelado extends EstrategiaDeMovimiento {
 
@@ -24,6 +27,8 @@ public class EstrategiaCongelado extends EstrategiaDeMovimiento {
         }   
         enemigo.setEstrategiaDeMovimiento(estrategiaAvalancha);
     }
+
+   
 
     
 }

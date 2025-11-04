@@ -1,18 +1,18 @@
-package Personajes;
+package Estrategias;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
     private static final int VELOCIDAD = 10;
     private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
-    @Override
     public void mover(Enemigo enemigo) {
         int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
         int nuevaY = enemigo.getY() +5;
         enemigo.setY(nuevaY);
         enemigo.setX(nuevaX);
         enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
-        
-        
     }
     public void setDireccion(int direccion) {
         this.direccion = direccion;
@@ -37,4 +37,5 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
         enemigo.setEnSuelo(true);
 		enemigo.getRopero().setEstadoActual(3);
     }
+    
 }

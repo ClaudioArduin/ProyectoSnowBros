@@ -17,7 +17,7 @@ public abstract class Personaje extends ElementoJuego implements Visitor,Visitab
 		// TODO Auto-generated constructor stub
 	}
 
-    protected abstract void setEstadoVisual(int i);
+    public abstract void setEstadoVisual(int i);
 	
     public int getVelocidadX() {
     	return velocidadX;

@@ -1,4 +1,7 @@
-package Personajes;
+package Estrategias;
+
+import Personajes.Bro;
+import Personajes.Enemigo;
 
 public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     private static final int MAX_IMPACTOS = 3;
@@ -56,7 +59,11 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         impactosRecibidos++;
         tiempoCongelado+=1000;
     }
+
+    @Override
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
-        System.out.println("Enemigo semi congelado choca con Bro, no pasa nada.");
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'recibirColisionConBro'");
     }
+    
 }

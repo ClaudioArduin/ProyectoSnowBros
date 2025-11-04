@@ -1,10 +1,10 @@
 package Plataforma;
 
+import Estrategias.EstrategiaBasicaDeMovimientoLateral;
+import Estrategias.EstrategiaDeMovimiento;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
-import Personajes.EstrategiaBasicaDeMovimientoLateral;
-import Personajes.EstrategiaDeMovimiento;
 import Personajes.Fantasma;
 import Personajes.Jefe;
 import Personajes.RanaDeFuego;

@@ -1,5 +1,7 @@
 package Personajes;
 
+import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaTorllAmarillo;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -71,7 +73,7 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	@Override
 	public void visitar(Jefe b) {}
 	@Override
-	protected void disparar() {
+	public void disparar() {
 		// TODO Auto-generated method stub
 		//no hace nada
 	}

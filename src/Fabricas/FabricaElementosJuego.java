@@ -3,6 +3,9 @@ package Fabricas;
 import Personajes.*;
 import Plataforma.*;
 import PowerUps.*;
+import Estrategias.EstrategiaBasicaDeMovimientoCaida;
+import Estrategias.EstrategiaCalabaza;
+import Estrategias.EstrategiaFantasma;
 import Obstaculos.*;
 import Proyectil.*;
 
