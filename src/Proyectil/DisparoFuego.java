@@ -14,8 +14,8 @@ public class DisparoFuego extends Proyectil{
 	
 	public DisparoFuego(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
 		super(x, y, ancho, alto, ropero, direccion);
-		tiempoDeVida=500;
-		velocidad= 5*direccion;
+		tiempoDeVida=800;
+		velocidad= 8*direccion;
 		if(direccion==1) {
 			miEstilo.setEstadoActual(0);
 		}

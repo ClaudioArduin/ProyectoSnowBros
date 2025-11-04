@@ -56,7 +56,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
-		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 70, 250, fabricaDeRoperos.crearRoperoPlataformaEstatica());
+		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 70, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
 		return nuevaEstatica;
 	}
 	
