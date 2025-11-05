@@ -7,7 +7,6 @@ import Personajes.*;
 import PowerUps.PowerUp;
 import Proyectil.*;
 
-import java.awt.Rectangle;
 public class Nivel {
 	 
 	protected Bro bro;

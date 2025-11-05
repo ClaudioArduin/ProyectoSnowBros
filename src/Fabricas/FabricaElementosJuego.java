@@ -100,28 +100,28 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return disparo;
 	}
 	
-	public Azul crearPowerUpAzul(int x, int y) {
-		Azul azul = new Azul(x, y, 20, 20, fabricaDeRoperos.crearRoperoAzul());
+	public Azul crearPowerUpAzul(int x, int y,String archivoSonido) {
+		Azul azul = new Azul(x, y, 20, 20, fabricaDeRoperos.crearRoperoAzul(), archivoSonido);
 		return azul;
 	}
 	
-	public Rojo crearPowerUpRojo(int x, int y) {
-		Rojo rojo = new Rojo(x, y, 20, 20, fabricaDeRoperos.crearRoperoRojo());
+	public Rojo crearPowerUpRojo(int x, int y,String archivoSonido) {
+		Rojo rojo = new Rojo(x, y, 20, 20, fabricaDeRoperos.crearRoperoRojo(), archivoSonido);
 		return rojo;
 	}
 	
-	public Fruta crearPowerUpFruta(int x, int y) {
-		Fruta fruta = new Fruta(x, y, 20, 20, fabricaDeRoperos.crearRoperoFruta());
+	public Fruta crearPowerUpFruta(int x, int y,String archivoSonido) {
+		Fruta fruta = new Fruta(x, y, 20, 20, fabricaDeRoperos.crearRoperoFruta(), archivoSonido);
 		return fruta;
 	}
 
-	public Verde crearPowerUpVerde(int x, int y) {
-		Verde verde = new Verde(x, y, 20, 20, fabricaDeRoperos.crearRoperoVerde());
+	public Verde crearPowerUpVerde(int x, int y,String archivoSonido) {
+		Verde verde = new Verde(x, y, 20, 20, fabricaDeRoperos.crearRoperoVerde(), archivoSonido);
 		return verde;
 	}
 
-	public VidaExtra crearPowerUpVidaExtra(int x, int y) {
-		VidaExtra vidaExtra= new VidaExtra(x,y,20,20,fabricaDeRoperos.crearRoperoVidaExtra());
+	public VidaExtra crearPowerUpVidaExtra(int x, int y,String archivoSonido) {
+		VidaExtra vidaExtra= new VidaExtra(x,y,20,20,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido);
 		return vidaExtra;
 	}
 

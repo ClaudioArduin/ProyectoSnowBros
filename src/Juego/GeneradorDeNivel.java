@@ -151,32 +151,32 @@ public class GeneradorDeNivel {
                     break;
                     
                 case "AZUL" : 
-                	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y);
+                	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y, nombre);
                 	nuevoNivel.agregarPowerUp(azul);
                 	azul.setNivel(nuevoNivel);
                 	azul.setJuego(j);
                 	break;
                 	
                 case "ROJO" : 
-                	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y);
+                	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y,nombre);
                 	nuevoNivel.agregarPowerUp(rojo);
                 	rojo.setNivel(nuevoNivel);
                 	rojo.setJuego(j);
                 	
                 case "VERDE":
-                	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y);
+                	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(verde);
                 	verde.setNivel(nuevoNivel);
                 	verde.setJuego(j);
                 	break;
                 case "FRUTA":
-                	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y);
+                	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(fruta);
                 	fruta.setNivel(nuevoNivel);
                 	fruta.setJuego(j);
                 	break;
                 case "VIDA_EXTRA":
-                	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y);
+                	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
                 	nuevoNivel.agregarPowerUp(vidaExtra);
                 	vidaExtra.setNivel(nuevoNivel);
                 	vidaExtra.setJuego(j);

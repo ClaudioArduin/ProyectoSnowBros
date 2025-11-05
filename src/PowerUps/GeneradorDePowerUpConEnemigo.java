@@ -36,11 +36,11 @@ public class GeneradorDePowerUpConEnemigo {
         int tipo = random.nextInt(3); // tres tipos distintos por ahora
  
         switch (tipo) { 
-            case 0: return miFabrica.crearPowerUpAzul(x, y); 
+            case 0: return miFabrica.crearPowerUpAzul(x, y, null); 
             		
-            case 1: return miFabrica.crearPowerUpRojo(x, y);             
-            case 2: return miFabrica.crearPowerUpFruta(x, y);
-            default : return miFabrica.crearPowerUpRojo(x, y);
+            case 1: return miFabrica.crearPowerUpRojo(x, y, null);             
+            case 2: return miFabrica.crearPowerUpFruta(x, y, null);
+            default : return miFabrica.crearPowerUpRojo(x, y, null);
         } 
     }
 }

@@ -1,7 +1,5 @@
 package PowerUps;
 
-import java.util.Timer;
-import java.util.TimerTask;
 
 import Fabricas.Ropero;
 import Personajes.Bro;
@@ -15,9 +13,8 @@ import Personajes.TrollRojo;
 
 public class Rojo extends PowerUp{
 
-	public Rojo(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
-		// TODO Auto-generated constructor stub
+	public Rojo(int x, int y,int alto, int ancho, Ropero ropero, String archivoSonido) {
+		super(x, y, alto, ancho, ropero, "powerUp.wav");
 	}
 
 	@Override

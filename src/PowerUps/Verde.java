@@ -1,7 +1,7 @@
 package PowerUps;
 
 import Fabricas.Ropero;
-import Juego.ElementoJuego;
+
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Enemigo;
@@ -16,9 +16,8 @@ import Personajes.TrollRojo;
 //temporal. Desaparece después de un tiempo en pantalla si no se recoge.
 public class Verde extends PowerUp{
 
-	public Verde(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
-		// TODO Auto-generated constructor stub
+	public Verde(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido) {
+		super(x, y, alto, ancho, ropero,"powerUp.wav");
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package Personajes;
 
-import java.util.LinkedList;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Juego.ModoDeJuego;

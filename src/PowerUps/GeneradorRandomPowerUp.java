@@ -37,10 +37,10 @@ public class GeneradorRandomPowerUp {
         int tipo = random.nextInt(2); // tres tipos distintos por ahora
 
         switch (tipo) {  
-            case 0: return miFabrica.crearPowerUpVidaExtra(x, y);
-            case 1: return miFabrica.crearPowerUpVerde(x, y); 
+            case 0: return miFabrica.crearPowerUpVidaExtra(x, y, null);
+            case 1: return miFabrica.crearPowerUpVerde(x, y, null); 
              
-            default : return miFabrica.crearPowerUpVidaExtra(x, y);
+            default : return miFabrica.crearPowerUpVidaExtra(x, y, null);
         } 
     }
 }
