@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.ObjectOutputStream;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 import Juego.ElementoJuego;
 import Juego.ElementoLogico;
@@ -222,9 +223,23 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	public void iniciarJuego() {
-		miControladorJuego.generarNivelUno();
-		refrescar();
-	}
+		String nombre = JOptionPane.showInputDialog(
+		        ventana,                     
+		        "Ingresá tu nombre:",         
+		        "Nuevo Jugador",               
+		        JOptionPane.QUESTION_MESSAGE
+		    );
+
+		    if (nombre == null || nombre.trim().isEmpty()) {
+		        nombre = "Player1"; 
+		    }
+
+		    miControladorJuego.generarNivelUno();
+		    miControladorJuego.setNombre(nombre);
+
+		    refrescar();
+		}
+	
 	
 	public void refrescar() {
 		ventana.revalidate();

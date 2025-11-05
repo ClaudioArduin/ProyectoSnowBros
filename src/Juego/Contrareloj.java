@@ -36,7 +36,7 @@ public class Contrareloj extends ModoDeJuego{
 
 	public Ranking leerArchivoRanking() {
 		try {
-			FileInputStream archivoALeer = new FileInputStream("scores.txt");
+			FileInputStream archivoALeer = new FileInputStream("ranking_contrareloj");
 			ObjectInputStream objetoALeer = new ObjectInputStream(archivoALeer);
 			rankingContrareloj = (Ranking) objetoALeer.readObject();
 		} 

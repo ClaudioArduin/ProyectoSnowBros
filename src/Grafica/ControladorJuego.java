@@ -18,4 +18,5 @@ public interface ControladorJuego {
 	public Ranking getRankingClasico();
 	public Ranking getRankingContrareloj();
 	public Ranking getRankingSupervivencia();
+	public void setNombre(String nombre);
 }

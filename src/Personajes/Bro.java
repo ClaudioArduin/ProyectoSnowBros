@@ -34,7 +34,7 @@ public class Bro extends Personaje {
         this.velocidadY = 0;
         this.miEstilo=ropero;
         this.enSuelo = false;
-        this.miInformacion = new InfoJugador();
+        miInformacion = new InfoJugador();
         efectoVelocidadActivo=false;
         tiempoRestanteEfectoVelocidad=0;
         velocidadTemporalAgregada=0;
@@ -77,24 +77,14 @@ public class Bro extends Personaje {
         float duracionSegundos =duracionMiliSegundos / 1000.0f; 
 
         if (efectoVelocidadActivo) {
-            // Si ya está activo, extendemos el tiempo (refresco del power-up)
             tiempoRestanteEfectoVelocidad = duracionSegundos; 
-            
-            // Si el efecto fuera acumulativo, aquí iría la lógica de apilamiento:
-            // if (this.velocidadTemporalAgregada != aumento) {
-            //     VELOCIDAD_MOV += aumento;
-            //     this.velocidadTemporalAgregada = aumento; // O manejar una lista de efectos
-            // }
         } else {
-        	//guardamos la velocidad original
         	velocidadOriginal=VELOCIDAD_MOV;
-            // Aplicar el nuevo efecto
-            this.velocidadTemporalAgregada = aumento; // Guardar cuánto agregamos
-            VELOCIDAD_MOV += aumento; // Aplicar el aumento de velocidad
-            this.efectoVelocidadActivo = true; // Activar el estado
-            this.tiempoRestanteEfectoVelocidad = duracionSegundos; // Fijar el tiempo restante
+            this.velocidadTemporalAgregada = aumento; 
+            VELOCIDAD_MOV += aumento; 
+            this.efectoVelocidadActivo = true; 
+            this.tiempoRestanteEfectoVelocidad = duracionSegundos; 
         }
-        // Notificar cambio de velocidad si es necesario
         miJuego.setVelocidad(VELOCIDAD_MOV); 
     }
     //metodo para power up rojo
@@ -102,7 +92,6 @@ public class Bro extends Personaje {
         float duracionSegundos = (float) duracionMiliSegundos / 1000.0f;
 
         if (efectoDanioActivo) {
-            // Refrescar duración si ya está activo
             tiempoRestanteEfectoDanio = duracionSegundos;
         } else {
             aumentarDanio(aumento);
@@ -124,6 +113,8 @@ public class Bro extends Personaje {
     public void setPuntaje(int p) {miInformacion.setPuntaje(p);}
     
     public void setVida(int v) {miInformacion.setVida(v);}
+    
+    public void setInfoJugador(InfoJugador info) { miInformacion = info; }
     
     public void aumentarDanio(int d) {danio += d;}
     
@@ -257,6 +248,9 @@ public class Bro extends Personaje {
 	public String getNombre() {
 		return miInformacion.getNombre();
 		
+	}
+	public void setNombre(String nombre) {
+		miInformacion.setNombre(nombre);
 	} 
 
 }

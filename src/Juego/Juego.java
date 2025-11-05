@@ -10,6 +10,7 @@ import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
 import Personajes.Enemigo;
+import Personajes.InfoJugador;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
 
@@ -24,6 +25,7 @@ public class Juego implements ControladorJuego{
 	protected GeneradorDeNivel generador;
 	protected ControladorGrafica controladorGrafica;
 	protected FabricaElementosJuego miFabrica;
+	protected InfoJugador miInfo;
 	
 	public Juego() {
 		rankingClasico = leerRanking("ranking_clasico.txt");
@@ -36,17 +38,20 @@ public class Juego implements ControladorJuego{
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarBro();
 		nivelActual.iniciarHilos();
+		miInfo = new InfoJugador();
+		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
 		modoActual.setRankings();
 	}
-	
+
 	public void generarNivelDos() {
 		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel2(miFabrica, this);
 		registrarObservers();
 		registrarBro();
+		setInformacionABro(miInfo);
 		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
@@ -104,6 +109,10 @@ public class Juego implements ControladorJuego{
 	
 	public void setControladorGrafica(ControladorGrafica cg) {
         this.controladorGrafica = cg;
+	}
+	
+	private void setInformacionABro(InfoJugador miInfo) {
+		nivelActual.setInformacionABro(miInfo);
 	}
 	
 	public void setDominio(int dominio){
@@ -199,6 +208,12 @@ public class Juego implements ControladorJuego{
 	        e.printStackTrace();
 	    }
 	    return rankingCargado;
+	}
+
+	@Override
+	public void setNombre(String nombre) {
+		nivelActual.setNombre(nombre);
+		
 	}
 
 }

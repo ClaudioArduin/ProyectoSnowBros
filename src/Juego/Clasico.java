@@ -33,7 +33,7 @@ public class Clasico extends ModoDeJuego {
 	}
 	public Ranking leerArchivoRanking() {
 		try {
-			FileInputStream archivoALeer = new FileInputStream("scores.txt");
+			FileInputStream archivoALeer = new FileInputStream("ranking_clasico");
 			ObjectInputStream objetoALeer = new ObjectInputStream(archivoALeer);
 			rankingClasico = (Ranking) objetoALeer.readObject();
 		} 

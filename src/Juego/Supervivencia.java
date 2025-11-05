@@ -40,7 +40,7 @@ public class Supervivencia extends ModoDeJuego {
 	
 	public Ranking leerArchivoRanking() {
 		try {
-			FileInputStream archivoALeer = new FileInputStream("scores.txt");
+			FileInputStream archivoALeer = new FileInputStream("ranking_supervivencia.txt");
 			ObjectInputStream objetoALeer = new ObjectInputStream(archivoALeer);
 			rankingSupervivencia = (Ranking) objetoALeer.readObject();
 		} 

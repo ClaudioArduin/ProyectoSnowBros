@@ -223,4 +223,13 @@ public class Nivel {
 	public String getNombre() {
 		return bro.getNombre();
 	}
+
+	public void setNombre(String nombre) {
+		bro.setNombre(nombre);
+	}
+
+	public void setInformacionABro(InfoJugador miInfo) {
+		bro.setInfoJugador(miInfo);
+		
+	}
 }
