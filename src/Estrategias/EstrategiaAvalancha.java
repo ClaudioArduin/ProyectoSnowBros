@@ -29,6 +29,7 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
     }
     public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e){
     	pared.eliminarme();
+        e.eliminarme();
    }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         // No hacer nada, la avalancha no se ve afectada por Bros
