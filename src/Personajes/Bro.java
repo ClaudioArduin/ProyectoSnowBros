@@ -18,37 +18,60 @@ public class Bro extends Personaje {
     protected static final float IMPULSO_SALTO = -30; // velocidad hacia arriba
     protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
     
-    //AGREGOOO PRUEBAAA
-    private boolean efectoVelocidadActivo = false;
-    private float tiempoRestanteEfectoVelocidad = 0.0f; // Tiempo en segundos
-    private int velocidadTemporalAgregada = 0; // Valor a restaurar
+    //atributos agregados para que ande power up azul
+    protected int velocidadOriginal;
+    protected boolean efectoVelocidadActivo;
+    protected float tiempoRestanteEfectoVelocidad; // Tiempo en segundos
+    protected int velocidadTemporalAgregada = 0; // Valor a restaurar
+    //atributos agregados para que ande power up verde
+    protected boolean efectoDanioActivo = false;
+    protected float tiempoRestanteEfectoDanio;
+    protected int danioTemporalAgregado;
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.velocidadY = 0;
         this.miEstilo=ropero;
         this.enSuelo = false;
         this.miInformacion = new InfoJugador();
+        efectoVelocidadActivo=false;
+        tiempoRestanteEfectoVelocidad=0;
+        velocidadTemporalAgregada=0;
+        velocidadOriginal=VELOCIDAD_MOV;
     }
-    //AGREGO PRUEBAA
+    //metodos que sirven en power up
     public void actualizar(float tiempoTranscurrido) {
-        // **Lógica para el efecto de Velocidad Temporal (Poción Azul)**
+        // --- Efecto de Velocidad Temporal (Poción Azul) ---
         if (efectoVelocidadActivo) {
             tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
-            
             if (tiempoRestanteEfectoVelocidad <= 0) {
-                // Desactivar el efecto
-                
                 // Restaurar la velocidad original
-                VELOCIDAD_MOV -= velocidadTemporalAgregada; 
-                
+                //VELOCIDAD_MOV = velocidadOriginal; 
+                VELOCIDAD_MOV-=velocidadTemporalAgregada;
                 // Limpiar variables de control
                 efectoVelocidadActivo = false;
                 velocidadTemporalAgregada = 0;
+                miJuego.setVelocidad(VELOCIDAD_MOV);
             }
+           
+            }
+        mover();
         }
-    }
+
+        /*// --- Efecto Temporal de Daño (Poción Roja) ---
+        if (efectoDanioActivo) {
+            tiempoRestanteEfectoDanio -= tiempoTranscurrido;
+            
+            if (tiempoRestanteEfectoDanio <= 0) {
+                disminuirDanio(danioTemporalAgregado); // restaurar daño original
+                efectoDanioActivo = false;
+                danioTemporalAgregado = 0;
+            }
+        }*/
+
+        // Después de actualizar efectos, seguís con el resto del comportamiento
+
     public void aplicarEfectoVelocidadTemporal(int aumento, int duracionMiliSegundos) {
-        float duracionSegundos = (float) duracionMiliSegundos / 1000.0f; 
+        float duracionSegundos =duracionMiliSegundos / 1000.0f; 
 
         if (efectoVelocidadActivo) {
             // Si ya está activo, extendemos el tiempo (refresco del power-up)
@@ -60,16 +83,32 @@ public class Bro extends Personaje {
             //     this.velocidadTemporalAgregada = aumento; // O manejar una lista de efectos
             // }
         } else {
+        	//guardamos la velocidad original
+        	velocidadOriginal=VELOCIDAD_MOV;
             // Aplicar el nuevo efecto
             this.velocidadTemporalAgregada = aumento; // Guardar cuánto agregamos
             VELOCIDAD_MOV += aumento; // Aplicar el aumento de velocidad
             this.efectoVelocidadActivo = true; // Activar el estado
             this.tiempoRestanteEfectoVelocidad = duracionSegundos; // Fijar el tiempo restante
         }
-        
         // Notificar cambio de velocidad si es necesario
         miJuego.setVelocidad(VELOCIDAD_MOV); 
     }
+    //metodo para power up rojo
+    public void aplicarEfectoDanioTemporal(int aumento, int duracionMiliSegundos) {
+        float duracionSegundos = (float) duracionMiliSegundos / 1000.0f;
+
+        if (efectoDanioActivo) {
+            // Refrescar duración si ya está activo
+            tiempoRestanteEfectoDanio = duracionSegundos;
+        } else {
+            aumentarDanio(aumento);
+            danioTemporalAgregado = aumento;
+            efectoDanioActivo = true;
+            tiempoRestanteEfectoDanio = duracionSegundos;
+        }
+    }
+
     //setters
     public void setEnSuelo(boolean b) {
         enSuelo = b;

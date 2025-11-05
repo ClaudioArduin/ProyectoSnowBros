@@ -1,5 +1,7 @@
 package Personajes;
 
+import Estrategias.EstrategiaBasicaDeMovimientoCaida;
+import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaDetenerseADisparar;
 import Fabricas.Ropero;
@@ -10,13 +12,23 @@ import Juego.Visitor;
 public class RanaDeFuego extends Enemigo implements Transformable{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
+	protected int tiempoCaminando = 300;
+	protected int tiempoDisparando = 30;
+	protected int contadorCiclos = 120;
+	protected enum EstadoAI {
+        CAMINANDO,
+        DISPARANDO
+    }
+	protected EstadoAI estadoActual = EstadoAI.CAMINANDO;
+	protected EstrategiaDeMovimiento estrategiaCaminar = new EstrategiaBasicaDeMovimientoLateral();
+    protected EstrategiaDetenerseADisparar estrategiaDisparar = new EstrategiaDetenerseADisparar();
 	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;
-		estrategiaOriginal= new EstrategiaDetenerseADisparar();
+		velocidadInicial=3;
+		estrategiaOriginal= new EstrategiaBasicaDeMovimientoLateral();
 	}
 
-	
 	@Override
 	public void setEstadoVisual(int estadoVisual) {
 		miEstilo.setEstadoActual(estadoVisual);
@@ -24,7 +36,23 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 	
 	
 	public void mover() {
-  		estrategiaActual.mover(this);
+		contadorCiclos--;
+		if(estadoActual == EstadoAI.DISPARANDO) {
+			estrategiaDisparar.mover(this);
+			if(contadorCiclos<=0) {
+				estrategiaDisparar.resetearDispare();
+				estadoActual = EstadoAI.CAMINANDO;
+				contadorCiclos = tiempoCaminando;
+			}
+		}
+		else {
+			estrategiaCaminar.mover(this);
+			if(contadorCiclos<=0) {
+				estadoActual = EstadoAI.DISPARANDO;
+				contadorCiclos = tiempoDisparando;
+				disparar();
+			}
+		}
 	}
 	
 	public void setChoqueConPared() {
@@ -41,6 +69,10 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 		estrategiaActual.recibirImpactoDeNieve(this);
 	}
 
+	public void setContadorCiclos() {
+		contadorCiclos=150;
+	}
+	
 	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);
@@ -67,7 +99,6 @@ public class RanaDeFuego extends Enemigo implements Transformable{
 	public void visitar(Jefe b) {}
 
 
-	@Override
 	public void disparar() {
 		miJuego.disparar(this);
 	}

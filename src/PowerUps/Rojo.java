@@ -23,24 +23,12 @@ public class Rojo extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		if (!eliminado) {
-	        eliminado = true;
-	        // Aplicar efecto temporal
-	        b.aumentarDanio(100); // sube a 300
+			eliminado = true;
+	        b.aplicarEfectoDanioTemporal(100, tiempoEfecto); // efecto temporal
 	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
-
-	        // Eliminar el power-up del mapa
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
-
-	        // Restaurar daño original después de tiempoEfecto
-	        Timer timer = new Timer();
-	        timer.schedule(new TimerTask() {
-	            @Override
-	            public void run() {
-	                b.disminuirDanio(100); // vuelve a el daño que tenía antes de agarrar el power-up
-	            }
-	        }, tiempoEfecto);
 	    }
 	}
 
