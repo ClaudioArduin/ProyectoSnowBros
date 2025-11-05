@@ -69,10 +69,4 @@ public class Fantasma extends Enemigo {
 	@Override
 	public void visitar(Jefe b) {}
 
-	@Override
-	public void disparar() {
-		// TODO Auto-generated method stub
-		//no hace nada
-	}
-
 }

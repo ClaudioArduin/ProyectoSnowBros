@@ -75,10 +75,4 @@ public class TrollRojo extends Enemigo implements Transformable{
 	}
 	@Override
 	public void visitar(Jefe b) {}
-
-	@Override
-	public void disparar() {
-		// TODO Auto-generated method stub
-		//no hace nada
-	}
 }

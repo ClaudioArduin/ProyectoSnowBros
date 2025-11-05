@@ -23,6 +23,7 @@ local.properties
 .nar
 hs_err_pid
 replay_pid
+src/Plataforma/PlataformaEstatica.class
 src/Estrategias/*.class
 src/Fabricas/*.class
 src/Grafica/*.class
