@@ -8,16 +8,14 @@ import Juego.Visitor;
 public class TrollAmarillo extends Enemigo implements Transformable{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	private Ropero ropero;
 	
-	public TrollAmarillo(int x, int y, int ancho, int alto, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
-		super(x,y,alto, ancho, roperoParaTrollAmarillo, estrategiaActual);
+	public TrollAmarillo(int x, int y, int ancho, int alto, int vI, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
+		super(x,y,alto,ancho, vI, roperoParaTrollAmarillo, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;	
-		this.ropero=roperoParaTrollAmarillo;
 		estrategiaOriginal = new EstrategiaTorllAmarillo();
 	}
 	public void setEstadoVisual(int estadoVisual){
-		ropero.setEstadoActual(estadoVisual);
+		miEstilo.setEstadoActual(estadoVisual);
 	}
 	public void setX(int x) {
 		this.x =x;

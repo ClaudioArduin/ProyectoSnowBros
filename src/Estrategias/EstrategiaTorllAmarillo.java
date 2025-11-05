@@ -26,7 +26,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         contadorCambio++;
         
         if (estaMoviendoVertical) {
-           
             // Moverse hacia el destino vertical
             if (enemigo.getY() < yDestino  ) {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
@@ -43,7 +42,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
             enemigo.cambiarDireccion(); // Invertir dirección
             contadorCambio = 0;
             }
-            int nuevaX = enemigo.getX() + (enemigo.getDireccion() * VELOCIDAD);
+            int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
             int nuevaY = enemigo.getY() + 5;
             enemigo.setY(nuevaY);
             enemigo.setX(nuevaX);
@@ -52,7 +51,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     private void iniciarMovimientoVertical(Enemigo enemigo) {
         estaMoviendoVertical = true;
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
-        
         // Decide si sube o baja
         int direccionY = random.nextBoolean() ? 1 : -1; // 1=Abajo, -1=Arriba
         int proxYDestino = enemigo.getY() + (direccionY * DISTANCIA_SALTO);
@@ -62,6 +60,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     }
     private void finalizarMovimientoVertical(Enemigo enemigo) {
         estaMoviendoVertical = false;
+        enemigo.setVelocidadX(enemigo.getVelocidadInicial());
         // Vuelve a colisionar con plataformas 
     }
     

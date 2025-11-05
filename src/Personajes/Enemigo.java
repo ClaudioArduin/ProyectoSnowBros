@@ -13,11 +13,13 @@ public abstract class Enemigo extends Personaje{
 	protected EstrategiaDeMovimiento estrategiaActual;
 	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected boolean eliminado;
-	public Enemigo(int x, int y, int alto, int ancho, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
+	protected int velocidadInicial;
+	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
 		velocidadY=5; //Velocidad lenta para movimiento basico
-		velocidadX=3;
+		velocidadX=vI;
+		velocidadInicial=vI;
 	}
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
@@ -52,6 +54,9 @@ public abstract class Enemigo extends Personaje{
 		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
 	}
 	public abstract void disparar();
+	public int getVelocidadInicial() {
+		return velocidadInicial;
+	}
 	
 	
 	

@@ -8,17 +8,15 @@ import Juego.Visitor;
 public class Fantasma extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	private Ropero ropero;
-	public Fantasma(int x, int y, int ancho, int alto, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
-		super(x,y,alto,ancho,roperoParaFantasma, estrategiaActual);
+	public Fantasma(int x, int y, int ancho, int alto, int vI, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
+		super(x,y,alto,ancho, vI, roperoParaFantasma, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;
-		this.ropero=roperoParaFantasma;
 		estrategiaOriginal = new EstrategiaCalabaza();
 	}
 
 	@Override
 	public  void setEstadoVisual(int estadoVisual) {
-		ropero.setEstadoActual(estadoVisual);
+		miEstilo.setEstadoActual(estadoVisual);
 	}
 
 	

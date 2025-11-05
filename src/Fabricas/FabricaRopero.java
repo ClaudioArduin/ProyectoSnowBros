@@ -64,11 +64,13 @@ public class FabricaRopero {
 	public Ropero crearRoperoTrollAmarillo() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
-		retornar.put(1, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
-		retornar.put(2, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
-		retornar.put(3, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
-		retornar.put(4, rutaCarpeta+"/TrollAmarillo/troll_amarillo_parado.jpg");
+		retornar.put(1, rutaCarpeta+"/TrollAmarillo/troll_amarillo_corriendo_der.png");
+		retornar.put(2, rutaCarpeta+"/TrollAmarillo/troll_amarillo_corriendo_izq.png");
+		retornar.put(6, rutaCarpeta+"/TrollAmarillo/troll_amarillo_saltando_der.png");
+		retornar.put(7, rutaCarpeta+"/TrollAmarillo/troll_amarillo_saltando_izq.png");
+		retornar.put(4, rutaCarpeta+"/TrollAmarillo/troll_amarillo_congelado_1_der.png");
+		retornar.put(5, rutaCarpeta+"/TrollAmarillo/troll_amarillo_congelado_1_izq.png");
+		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

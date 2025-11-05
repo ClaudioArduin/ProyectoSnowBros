@@ -10,18 +10,16 @@ import Juego.Visitor;
 public class RanaDeFuego extends Enemigo implements Transformable{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	private Ropero ropero;
-	public RanaDeFuego(int x, int y, int ancho, int alto, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
-		super(x, y, alto, ancho, roperoParaRanaDeFuego, estrategiaActual);
-		this.estrategiaActual=estrategiaActual;	
-		this.ropero=roperoParaRanaDeFuego;
+	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
+		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
+		this.estrategiaActual=estrategiaActual;
 		estrategiaOriginal= new EstrategiaDetenerseADisparar();
 	}
 
 	
 	@Override
 	public void setEstadoVisual(int estadoVisual) {
-		ropero.setEstadoActual(estadoVisual);
+		miEstilo.setEstadoActual(estadoVisual);
 	}
 	
 	
