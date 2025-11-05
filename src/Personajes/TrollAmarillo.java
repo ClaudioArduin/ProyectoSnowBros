@@ -6,6 +6,7 @@ import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaSaltar;
 import Estrategias.EstrategiaSaltarAbajo;
 import Estrategias.EstrategiaTorllAmarillo;
+import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -33,26 +34,28 @@ public class TrollAmarillo extends Enemigo {
 	}
 	
 	public void mover() {
-		if (tiempoRestanteEstrategia >0) {
-			tiempoRestanteEstrategia--;
-		}
-		if(tiempoRestanteEstrategia==0) {
-			Random random = new Random();
-			int decision = random.nextInt(100);
-			if(decision<90) {
-				estrategiaActual=estrategiaOriginal;
-				tiempoRestanteEstrategia = 180 + random.nextInt(120);
+		if(!congelado) {
+			if (tiempoRestanteEstrategia >0) {
+				tiempoRestanteEstrategia--;
 			}
-			else {
-				if(random.nextBoolean()) {
-					estrategiaActual = estrategiaSaltar;
+			if(tiempoRestanteEstrategia==0) {
+				Random random = new Random();
+				int decision = random.nextInt(100);
+				if(decision<90) {
+					estrategiaActual=estrategiaOriginal;
+					tiempoRestanteEstrategia = 180 + random.nextInt(120);
 				}
 				else {
-					estrategiaActual = estrategiaSaltarAbajo;
+					if(random.nextBoolean()) {
+						estrategiaActual = estrategiaSaltar;
+					}
+					else {
+						estrategiaActual = estrategiaSaltarAbajo;
+					}
 				}
 			}
+			estrategiaActual.mover(this);
 		}
-		estrategiaActual.mover(this);
 	}
 	
 	public void setChoqueConPared() {
@@ -67,6 +70,10 @@ public class TrollAmarillo extends Enemigo {
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
+		if(!congelado) {
+			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+			congelado=true;
+		}
 	}
 	
 	public void aceptar(Visitor c) {

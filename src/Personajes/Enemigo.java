@@ -15,6 +15,7 @@ public abstract class Enemigo extends Personaje{
 	//atributos agregados ya que saque el timer
 	//y el power up verde congela enemigos
 	protected boolean congelado = false;
+	protected boolean detenido = false;
 	protected float tiempoCongeladoRestante;
 	protected EstrategiaDeMovimiento estrategiaCongelada;
 	//atributo para que cuando colisiona con el bro haga sonido
@@ -46,9 +47,9 @@ public abstract class Enemigo extends Personaje{
 		return estrategiaOriginal;
 	}
 	public void detenerTemporalmente(int milisegundos) {
-		if (!congelado) {
+		if (!detenido) {
 	        setEstrategiaDeMovimiento(estrategiaCongelada); // Aplicar estrategia detenida
-	        congelado = true;
+	        detenido = true;
 	        tiempoCongeladoRestante = milisegundos / 1000.0f;
 	    } else {
 	        // Si ya está congelado, refrescar duración
@@ -57,11 +58,11 @@ public abstract class Enemigo extends Personaje{
     }
 	//metodo util para cuando usemos power up verde
 	public void actualizar(float tiempoTranscurrido) {
-	    if (congelado) {
+	    if (detenido) {
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
 	            setEstrategiaDeMovimiento(estrategiaOriginal); // Restaurar movimiento
-	            congelado = false;
+	            detenido = false;
 	            tiempoCongeladoRestante = 0;
 	        }
 	        return; // No moverse mientras está congelado

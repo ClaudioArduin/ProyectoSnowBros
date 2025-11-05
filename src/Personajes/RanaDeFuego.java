@@ -16,7 +16,6 @@ public class RanaDeFuego extends Enemigo {
 	protected int tiempoCaminando = 300;
 	protected int tiempoDisparando = 30;
 	protected int contadorCiclos = 120;
-	protected boolean congelado=false;
 	protected enum EstadoAI {
         CAMINANDO,
         DISPARANDO

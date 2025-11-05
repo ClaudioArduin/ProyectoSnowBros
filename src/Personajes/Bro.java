@@ -128,7 +128,12 @@ public class Bro extends Personaje {
     public void aumentarDanio(int d) {danio += d;}
     
     public void disminuirDanio(int d) {danio -= d;}
+    
     //geters
+    
+    public float getVelocidadBroY() {
+    	return velocidadY;
+    }
     public int getPuntaje() {return miInformacion.getPuntaje();}
     //getters
     public int getVelocidad() {return VELOCIDAD_MOV;}
