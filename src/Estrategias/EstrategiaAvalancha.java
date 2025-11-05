@@ -35,6 +35,7 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
     }
     public void recibirChoqueEnemigo(Enemigo enemigoEnBola,Enemigo enemigo){
         enemigo.eliminarme();
+        enemigoEnBola.eliminarme();
     }
     public void chocarConPlataforma(Enemigo enemigo) {
         enemigo.setY(enemigo.getY()-5);
