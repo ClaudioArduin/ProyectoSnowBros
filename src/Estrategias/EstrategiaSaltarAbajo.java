@@ -27,5 +27,14 @@ public class EstrategiaSaltarAbajo extends EstrategiaDeMovimiento{
 		bro.setX(0);
 		bro.setY(0);    
     }
+    public void recibirImpactoDeNieve(Enemigo enemigo) {
+        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+        if(enemigo.getDireccion()==1) {
+			enemigo.getRopero().setEstadoActual(4);
+		}
+		else {
+			enemigo.getRopero().setEstadoActual(5);
+		}
+    }
     
 }

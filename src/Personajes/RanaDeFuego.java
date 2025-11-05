@@ -24,6 +24,7 @@ public class RanaDeFuego extends Enemigo {
 	protected EstadoAI estadoActual = EstadoAI.CAMINANDO;
 	protected EstrategiaDeMovimiento estrategiaCaminar = new EstrategiaBasicaDeMovimientoLateral();
     protected EstrategiaDetenerseADisparar estrategiaDisparar = new EstrategiaDetenerseADisparar();
+	
 	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
 		this.estrategiaActual=estrategiaActual;
@@ -78,8 +79,7 @@ public class RanaDeFuego extends Enemigo {
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
-		if(!congelado) {
-			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+		if(!congelado) {	
 			congelado=true;
 		}
 	}

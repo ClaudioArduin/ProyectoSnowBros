@@ -35,6 +35,9 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
         	enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
+            enemigo.setCongelado(false);
+            enemigo.mover();
+            
         }
     }
 

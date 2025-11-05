@@ -49,7 +49,6 @@ public class TrollRojo extends Enemigo {
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
 		if(!congelado) {
-			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
 			congelado=true;
 		}
 	}

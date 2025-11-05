@@ -37,6 +37,9 @@ public abstract class Enemigo extends Personaje{
             sonidoChoque.reproducir();
         }
     }
+	public void setCongelado(boolean congelado){
+		this.congelado=congelado;
+	}
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
 	}

@@ -8,12 +8,12 @@ public class EstrategiaSaltar extends EstrategiaDeMovimiento {
     private int nuevaY=0; 
     @Override
     public void mover(Enemigo enemigo) {
-        System.out.println(enemigo.estaEnSuelo());
+        
         if(enemigo.estaEnSuelo()==true){
             nuevaY =enemigo.getY()-DISTANCIA_SALTO;
         }
         if (nuevaY>0) {
-            System.out.println("hola");
+            
             enemigo.setY(enemigo.getY()-DISTANCIA_SALTO);
         }
         
@@ -30,6 +30,15 @@ public class EstrategiaSaltar extends EstrategiaDeMovimiento {
          bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
+    }
+    public void recibirImpactoDeNieve(Enemigo enemigo) {
+        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+        if(enemigo.getDireccion()==1) {
+			enemigo.getRopero().setEstadoActual(4);
+		}
+		else {
+			enemigo.getRopero().setEstadoActual(5);
+		}
     }
     
 }
