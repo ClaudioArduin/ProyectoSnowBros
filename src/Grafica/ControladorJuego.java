@@ -2,6 +2,7 @@ package Grafica;
 
 import Juego.ModoDeJuego;
 import Juego.Nivel;
+import Juego.Ranking;
 
 public interface ControladorJuego {
 	
@@ -12,5 +13,9 @@ public interface ControladorJuego {
 	public void setMoviendoIzquierda(boolean b);
 	public void setSaltando(Boolean b);
 	public void setModoJuego(ModoDeJuego modo);
+	public ModoDeJuego getModoJuego();
 	public void dispararNieve();
+	public Ranking getRankingClasico();
+	public Ranking getRankingContrareloj();
+	public Ranking getRankingSupervivencia();
 }

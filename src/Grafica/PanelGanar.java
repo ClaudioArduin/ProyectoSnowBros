@@ -6,6 +6,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import Juego.ModoDeJuego;
+
 
 public class PanelGanar extends PanelVista{
 	
@@ -23,11 +25,14 @@ public class PanelGanar extends PanelVista{
 		botonVolver= new JButton();
 		botonVolver.setBounds(310, 618, 180, 40);
 		
-		botonVerPuntajes = new JButton();
+		botonVerPuntajes = new JButton("ver puntajes");
 		botonVerPuntajes.setBounds(200, 575, 420, 45); //ni idea las coordenadas todavia
 		
+		OyenteBotonVerPuntajes oyenteBotonVerPuntajes= new OyenteBotonVerPuntajes();
+		botonVolver.addActionListener(oyenteBotonVerPuntajes);
+		
 		OyenteBotonVolver oyenteBotonVolver= new OyenteBotonVolver();
-		botonVolver.addActionListener(oyenteBotonVolver);
+		botonVerPuntajes.addActionListener(oyenteBotonVolver);
 		
 		this.add(botonVolver);
 		
@@ -49,10 +54,12 @@ public class PanelGanar extends PanelVista{
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			// TODO Auto-generated method stub
-			//cuando tengamos el panel hay que poner:
-			//controladorVistas.mostrarPanelPuntajes()
+			controladorVistas.mostrarPanelPuntaje();
 		}
+		
+	}
+	public void setModoDeJuego(ModoDeJuego modoJuego) {
+		// verrrrrrrrrrrr
 		
 	}
 }

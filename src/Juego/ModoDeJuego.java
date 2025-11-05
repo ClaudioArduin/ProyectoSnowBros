@@ -7,6 +7,11 @@ import Personajes.Enemigo;
 public abstract class ModoDeJuego {
 	protected Juego miJuego;
 	protected boolean juegoActivo = true;
+	
+	protected Ranking rankingClasico;
+	protected Ranking rankingContrareloj;
+	protected Ranking rankingSupervivencia;
+	
 	 
 	public ModoDeJuego() {}
 	
@@ -21,13 +26,18 @@ public abstract class ModoDeJuego {
 	public void setJuego(Juego j) {
 		miJuego=j;
 	}
+	
+	public void setRankings() {
+		rankingClasico = miJuego.getRankingClasico();
+		rankingContrareloj= miJuego.getRankingContrareloj();
+		rankingSupervivencia = miJuego.getRankingSupervivencia();
+	}
 	public boolean getJuegoActivo() {
 		return juegoActivo;
 	}
 	public void activarJuego() {
 		juegoActivo = true;
 	}
-
 	
 	public void actualizar(float tiempoTranscurrido, LinkedList<Enemigo> l, int puntaje) {
         if (!juegoActivo) { return;}
@@ -36,9 +46,12 @@ public abstract class ModoDeJuego {
         	this.actualizarTiempo(tiempoTranscurrido);
         }
 	}
+	public abstract boolean agregarAlRanking(String nombre, int puntaje);
 	
-	protected abstract void actualizarTiempo(float tiempoTranscurrido);
+	public abstract Ranking obtenerRanking();
 	
-	protected abstract void checkearGanar(LinkedList<Enemigo> l, int puntaje);
+	public abstract void actualizarTiempo(float tiempoTranscurrido);
+	
+	public abstract void checkearGanar(LinkedList<Enemigo> l, int puntaje);
 	
 }

@@ -32,6 +32,9 @@ public class PanelPrincipal extends PanelVista{
 		oyenteBotonIniciar oyenteBotonIniciar = new oyenteBotonIniciar();
 		botonIniciar.addActionListener(oyenteBotonIniciar);
 		
+		oyenteBotonVerPuntajes oyenteBotonVerPuntajes = new oyenteBotonVerPuntajes();
+		botonVerPuntajes.addActionListener(oyenteBotonVerPuntajes);
+		
 		
 		//Añado los botones antes del fondo para que queden arriba.
 		this.add(botonIniciar); 
@@ -44,15 +47,20 @@ public class PanelPrincipal extends PanelVista{
 		botonVerPuntajes.setContentAreaFilled(false);
 		this.add(imagenFondo);
 		
-		//sonido
-		this.setSonido("botones.wav");
 	}
 	
 	private class oyenteBotonIniciar implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			PanelPrincipal.this.reproducirSonidoPanel();
 			controladorVistas.mostrarPanelDominio();;
+			
+		}
+	}
+	
+	private class oyenteBotonVerPuntajes implements ActionListener{
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			controladorVistas.mostrarPanelPuntaje();;
 			
 		}
 	}
