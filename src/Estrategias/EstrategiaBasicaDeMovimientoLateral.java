@@ -41,6 +41,12 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+        if(enemigo.getDireccion()==1) {
+			enemigo.getRopero().setEstadoActual(4);
+		}
+		else {
+			enemigo.getRopero().setEstadoActual(5);
+		}
     }
     public void chocarConPlataforma(Enemigo enemigo) {
         enemigo.setY(enemigo.getY()-5);

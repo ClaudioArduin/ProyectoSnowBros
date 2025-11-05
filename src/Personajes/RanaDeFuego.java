@@ -4,6 +4,7 @@ import Estrategias.EstrategiaBasicaDeMovimientoCaida;
 import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaDetenerseADisparar;
+import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -15,6 +16,7 @@ public class RanaDeFuego extends Enemigo {
 	protected int tiempoCaminando = 300;
 	protected int tiempoDisparando = 30;
 	protected int contadorCiclos = 120;
+	protected boolean congelado=false;
 	protected enum EstadoAI {
         CAMINANDO,
         DISPARANDO
@@ -36,22 +38,27 @@ public class RanaDeFuego extends Enemigo {
 	
 	
 	public void mover() {
-		contadorCiclos--;
-		if(estadoActual == EstadoAI.DISPARANDO) {
-			estrategiaDisparar.mover(this);
-			if(contadorCiclos<=0) {
-				estrategiaDisparar.resetearDispare();
-				estadoActual = EstadoAI.CAMINANDO;
-				contadorCiclos = tiempoCaminando;
+		if(!congelado) {
+			contadorCiclos--;
+			if(estadoActual == EstadoAI.DISPARANDO) {
+				estrategiaDisparar.mover(this);
+				if(contadorCiclos<=0) {
+					estrategiaDisparar.resetearDispare();
+					estadoActual = EstadoAI.CAMINANDO;
+					contadorCiclos = tiempoCaminando;
+				}
+			}
+			else {
+				estrategiaCaminar.mover(this);
+				if(contadorCiclos<=0) {
+					estadoActual = EstadoAI.DISPARANDO;
+					contadorCiclos = tiempoDisparando;
+					disparar();
+				}
 			}
 		}
 		else {
-			estrategiaCaminar.mover(this);
-			if(contadorCiclos<=0) {
-				estadoActual = EstadoAI.DISPARANDO;
-				contadorCiclos = tiempoDisparando;
-				disparar();
-			}
+			estrategiaActual.mover(this);
 		}
 	}
 	
@@ -67,6 +74,10 @@ public class RanaDeFuego extends Enemigo {
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
+		if(!congelado) {
+			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+			congelado=true;
+		}
 	}
 
 	public void setContadorCiclos() {

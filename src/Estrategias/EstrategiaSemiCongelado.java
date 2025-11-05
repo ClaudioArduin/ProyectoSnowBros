@@ -8,8 +8,6 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     private int impactosRecibidos=1;
     private int tiempoCongelado=1000;
     private int PRIMER_ESTADO_CONGELACION = 4;
-    private int SEGUNDO_ESTADO_CONGELACION = 4;
-    private int TERCER_ESTADO_CONGELACION = 4;
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
     @Override
     public void mover(Enemigo enemigo) {
@@ -34,17 +32,8 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
             enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado());
         }
-        tiempoCongelado-=20;
-        if(tiempoCongelado==3000) {
-        	impactosRecibidos=3;
-        }
-        else if(tiempoCongelado==2000) {
-        	impactosRecibidos=2;
-        }
-        else if(tiempoCongelado==1000) {
-        	impactosRecibidos=1;
-        }
-        else if(tiempoCongelado==0){
+        tiempoCongelado-=16;
+        if(tiempoCongelado<=0){
         	enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
         }
     }
@@ -57,7 +46,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         impactosRecibidos++;
-        tiempoCongelado+=1000;
+        tiempoCongelado=tiempoCongelado+1000;
     }
 
     @Override
