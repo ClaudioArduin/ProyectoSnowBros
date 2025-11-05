@@ -1,13 +1,20 @@
 package Personajes;
 
+import java.util.Random;
+
 import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaSaltar;
+import Estrategias.EstrategiaSaltarAbajo;
 import Estrategias.EstrategiaTorllAmarillo;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class TrollAmarillo extends Enemigo implements Transformable{
-	private static final int CAMINANDO_DERECHA = 2;
-	private static final int CAMINANDO_IZQUIERDA = 1;
+public class TrollAmarillo extends Enemigo {
+	protected EstrategiaDeMovimiento estrategiaActual;
+	protected EstrategiaDeMovimiento estrategiaOriginal;    // Movimiento Lateral
+    protected EstrategiaDeMovimiento estrategiaSaltar = new EstrategiaSaltar();
+    protected EstrategiaDeMovimiento estrategiaSaltarAbajo = new EstrategiaSaltarAbajo();
+    protected int tiempoRestanteEstrategia = 180;
 	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int vI, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaTrollAmarillo, estrategiaActual);
@@ -26,16 +33,35 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	}
 	
 	public void mover() {
-  		estrategiaActual.mover(this);
+		if (tiempoRestanteEstrategia >0) {
+			tiempoRestanteEstrategia--;
+		}
+		if(tiempoRestanteEstrategia==0) {
+			Random random = new Random();
+			int decision = random.nextInt(100);
+			if(decision<90) {
+				estrategiaActual=estrategiaOriginal;
+				tiempoRestanteEstrategia = 180 + random.nextInt(120);
+			}
+			else {
+				if(random.nextBoolean()) {
+					estrategiaActual = estrategiaSaltar;
+				}
+				else {
+					estrategiaActual = estrategiaSaltarAbajo;
+				}
+			}
+		}
+		estrategiaActual.mover(this);
 	}
 	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		if(miEstilo.getEstadoActual()==1) {
-		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
+		miEstilo.setEstadoActual(1);
 		}
 		else {
-			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+			miEstilo.setEstadoActual(2);
 		}
 	}
 
@@ -66,11 +92,6 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-	@Override
-	public void disparar() {
-		// TODO Auto-generated method stub
-		//no hace nada
-	}
 
 
 }

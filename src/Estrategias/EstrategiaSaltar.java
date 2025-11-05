@@ -4,7 +4,7 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaSaltar extends EstrategiaDeMovimiento {
-    private static final int DISTANCIA_SALTO=100;
+    private static final int DISTANCIA_SALTO=50;
     private int nuevaY=0; 
     @Override
     public void mover(Enemigo enemigo) {
@@ -14,7 +14,7 @@ public class EstrategiaSaltar extends EstrategiaDeMovimiento {
         }
         if (nuevaY>0) {
             System.out.println("hola");
-            enemigo.setY(enemigo.getY()-enemigo.getVelocidadY());
+            enemigo.setY(enemigo.getY()-DISTANCIA_SALTO);
         }
         
     }

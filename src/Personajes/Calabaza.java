@@ -66,11 +66,6 @@ public class Calabaza extends Enemigo{
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-	@Override
-	public void disparar() {
-		// TODO Auto-generated method stub
-		//no hace nada
-	}
 
 
 
