@@ -7,6 +7,7 @@ import Estrategias.EstrategiaDetenerseADisparar;
 import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.ParedDestructible;
 
 
 
@@ -69,6 +70,10 @@ public class RanaDeFuego extends Enemigo {
 		else {
 			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
 		}
+	}
+	
+	public void setChoqueConParedDestructible(ParedDestructible pared) {
+		estrategiaActual.recibirGolpeParedDestructible(pared, this);
 	}
 
 	public void setImpactosDeNieve() {

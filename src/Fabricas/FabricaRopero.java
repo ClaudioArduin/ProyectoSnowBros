@@ -133,9 +133,10 @@ public class FabricaRopero {
 	public Ropero crearRoperoParedDestructible() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
+		retornar.put(0, rutaCarpeta+"/Estructuras/pared.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(30, 200, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);

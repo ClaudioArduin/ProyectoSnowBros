@@ -1,5 +1,6 @@
 package Estrategias;
 
+import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
@@ -37,4 +38,5 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
         enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
         enemigo.setEnSuelo(true);
     }
+	
 }

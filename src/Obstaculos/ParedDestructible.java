@@ -15,6 +15,10 @@ public class ParedDestructible extends Obstaculo{
 	public ParedDestructible(int x, int y, int ancho, int alto, Ropero roperoParaParedDestructible) {
 		super(x, y, alto, ancho, roperoParaParedDestructible);
 	}
+public void eliminarme(){
+		miNivel.marcarParaEliminar(this);  
+		miJuego.eliminarme(this);
+	}
 
 	@Override
 	public void visitar(Bro b) {
@@ -24,13 +28,13 @@ public class ParedDestructible extends Obstaculo{
 
 	@Override
 	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
+		b.setChoqueConParedDestructible(this);
 		
 	}
 
 	@Override
 	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
+		b.setChoqueConParedDestructible(this);
 		
 	}
 
@@ -42,7 +46,7 @@ public class ParedDestructible extends Obstaculo{
 
 	@Override
 	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
+		b.setChoqueConParedDestructible(this);
 		
 	}
 

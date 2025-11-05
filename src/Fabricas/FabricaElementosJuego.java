@@ -86,7 +86,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
-		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 3, 3, fabricaDeRoperos.crearRoperoParedDestructible());
+		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 200, fabricaDeRoperos.crearRoperoParedDestructible());
 		return nuevaParedDestructible;
 	}
 	

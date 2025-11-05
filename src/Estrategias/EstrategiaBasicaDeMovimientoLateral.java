@@ -1,5 +1,6 @@
 package Estrategias;
 
+import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
@@ -58,6 +59,10 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 			enemigo.getRopero().setEstadoActual(2);
 		}
     }
+	public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e) {
+		e.cambiarDireccion();
+		
+	}
 
 
 }

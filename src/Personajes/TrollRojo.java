@@ -4,6 +4,7 @@ import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.ParedDestructible;
 
 public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
@@ -38,6 +39,10 @@ public class TrollRojo extends Enemigo {
 		else {
 			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
 		}
+	}
+	
+	public void setChoqueConParedDestructible(ParedDestructible pared) {
+		estrategiaActual.recibirGolpeParedDestructible(pared, this);
 	}
 
 	public void setImpactosDeNieve() {

@@ -1,5 +1,6 @@
 package Estrategias;
 
+import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
@@ -8,6 +9,9 @@ public abstract class EstrategiaDeMovimiento {
     public abstract int getClaveVisual();
     public  void recibirGolpePared(Enemigo enemigo){
         // Por defecto, no hacer nada.
+    }
+    public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e){
+    	 // Por defecto, no hacer nada
     }
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         // Por defecto, no hacer nada.

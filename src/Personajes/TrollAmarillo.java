@@ -9,6 +9,7 @@ import Estrategias.EstrategiaTorllAmarillo;
 import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.ParedDestructible;
 
 public class TrollAmarillo extends Enemigo {
 	protected EstrategiaDeMovimiento estrategiaActual;
@@ -66,6 +67,10 @@ public class TrollAmarillo extends Enemigo {
 		else {
 			miEstilo.setEstadoActual(2);
 		}
+	}
+	
+	public void setChoqueConParedDestructible(ParedDestructible pared) {
+		estrategiaActual.recibirGolpeParedDestructible(pared, this);
 	}
 
 	public void setImpactosDeNieve() {
