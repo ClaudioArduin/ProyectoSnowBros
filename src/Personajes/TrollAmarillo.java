@@ -9,7 +9,7 @@ import Estrategias.EstrategiaTorllAmarillo;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class TrollAmarillo extends Enemigo implements Transformable{
+public class TrollAmarillo extends Enemigo {
 	protected EstrategiaDeMovimiento estrategiaActual;
 	protected EstrategiaDeMovimiento estrategiaOriginal;    // Movimiento Lateral
     protected EstrategiaDeMovimiento estrategiaSaltar = new EstrategiaSaltar();

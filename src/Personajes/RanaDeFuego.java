@@ -9,7 +9,7 @@ import Juego.Visitor;
 
 
 
-public class RanaDeFuego extends Enemigo implements Transformable{
+public class RanaDeFuego extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	protected int tiempoCaminando = 300;

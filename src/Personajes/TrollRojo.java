@@ -5,7 +5,7 @@ import Estrategias.EstrategiaDeMovimiento;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class TrollRojo extends Enemigo implements Transformable{
+public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstrategiaDeMovimiento estrategiaActual) {
