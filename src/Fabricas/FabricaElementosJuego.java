@@ -18,7 +18,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 
 	public Bro crearBro(int x,int y) {
 		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
-		Bro nuevoBro = new Bro(x, y, 80, 60, roperoParaEsteBro); 
+		Bro nuevoBro = new Bro(x, y, 80, 80, roperoParaEsteBro); 
 		return nuevoBro;
 	}  
 	
@@ -96,7 +96,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) {
-		DisparoFuego disparo = new DisparoFuego(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
+		DisparoFuego disparo = new DisparoFuego(x, y, 100, 50, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
 		return disparo;
 	}
 	

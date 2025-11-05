@@ -2,6 +2,7 @@ package Personajes;
 
 import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -42,6 +43,10 @@ public class TrollRojo extends Enemigo {
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
+		if(!congelado) {
+			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+			congelado=true;
+		}
 	}
 	
 	public void aceptar(Visitor c) {
@@ -51,6 +56,7 @@ public class TrollRojo extends Enemigo {
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
 		estrategiaActual.recibirColisionConBro(this,b);
+		System.out.println(estrategiaActual);
 		miJuego.setVida(b.getVida());
 	}
 	
