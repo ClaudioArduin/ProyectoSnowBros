@@ -1,14 +1,12 @@
 package PowerUps;
 
-import java.util.Timer;
-import java.util.TimerTask;
 import Fabricas.Ropero;
 import Juego.ElementoJuego;
 
 public abstract class PowerUp extends ElementoJuego {
 	protected int puntaje=300;
 	protected float tiempoEnMapa=4f;
-	protected int tiempoEfecto=10000;
+	protected int tiempoEfecto=5000;
 	protected boolean eliminado;
 	public PowerUp(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);

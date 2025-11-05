@@ -1,8 +1,5 @@
 package PowerUps;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
@@ -29,8 +26,8 @@ public class Azul extends PowerUp {
 	     // Eliminar el power-up del mapa (desaparece inmediatamente)
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
-	     // NOTA: La restauración de la velocidad ahora se maneja en el método
-            // de actualización del Bro.
+	        miJuego.setVelocidad(b.getVelocidad());
+	     //La restauración de la velocidad ahora se maneja en el método de actualización del Bro.
 	     }
 	}
 

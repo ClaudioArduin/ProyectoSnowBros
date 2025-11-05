@@ -24,7 +24,7 @@ public class Verde extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
-		if(!eliminado) { //para que el power up afecte una sola vez
+		/*if(!eliminado) { //para que el power up afecte una sola vez
 			b.setPuntaje(b.getPuntaje()+this.getPuntaje());
 			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);
@@ -33,7 +33,23 @@ public class Verde extends PowerUp{
 			for(Enemigo e: miNivel.getMisEnemigos()) {
 				e.detenerTemporalmente(tiempoEfecto);
 			}
-		}
+		}*/
+		 if (!eliminado) {
+		        eliminado = true;
+
+		        // Aplicar el efecto: congelar enemigos temporalmente
+		        for (Enemigo e : miNivel.getMisEnemigos()) {
+		            e.detenerTemporalmente(tiempoEfecto); // ahora cada enemigo controla su tiempo
+		        }
+
+		        // Sumar puntaje y actualizar interfaz
+		        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+		        miJuego.setPuntaje(b.getPuntaje());
+
+		        // Eliminar el power-up del mapa
+		        miNivel.marcarParaEliminar(this);
+		        miJuego.eliminarme(this);
+		    }
 	}
 		
 	

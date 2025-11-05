@@ -1,8 +1,5 @@
 package Personajes;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
 import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaDetenida;
 import Fabricas.Ropero;
@@ -14,12 +11,21 @@ public abstract class Enemigo extends Personaje{
 	protected EstrategiaDeMovimiento estrategiaOriginal;
 	protected boolean eliminado;
 	protected int velocidadInicial;
+	//atributos agregados ya que saque el timer
+	//y el power up verde congela enemigos
+	protected boolean congelado = false;
+	protected float tiempoCongeladoRestante;
+	protected EstrategiaDeMovimiento estrategiaCongelada;
+	
 	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
 		velocidadY=5; //Velocidad lenta para movimiento basico
 		velocidadX=vI;
-		velocidadInicial=vI;
+		velocidadInicial=vI; 
+		estrategiaCongelada = new EstrategiaDetenida();
+		tiempoCongeladoRestante=0.0f;
+		
 	}
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
@@ -31,17 +37,28 @@ public abstract class Enemigo extends Personaje{
 		return estrategiaOriginal;
 	}
 	public void detenerTemporalmente(int milisegundos) {
-        EstrategiaDeMovimiento estrategiaAuxiliar= estrategiaActual;
-        setEstrategiaDeMovimiento(new EstrategiaDetenida());
-        Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                setEstrategiaDeMovimiento(estrategiaAuxiliar);
-            }
-        }, milisegundos);
+		if (!congelado) {
+	        setEstrategiaDeMovimiento(estrategiaCongelada); // Aplicar estrategia detenida
+	        congelado = true;
+	        tiempoCongeladoRestante = milisegundos / 1000.0f;
+	    } else {
+	        // Si ya está congelado, refrescar duración
+	        tiempoCongeladoRestante = milisegundos / 1000.0f;
+	    }
     }
-		
+	//metodo util para cuando usemos power up verde
+	public void actualizar(float tiempoTranscurrido) {
+	    if (congelado) {
+	        tiempoCongeladoRestante -= tiempoTranscurrido;
+	        if (tiempoCongeladoRestante <= 0) {
+	            setEstrategiaDeMovimiento(estrategiaOriginal); // Restaurar movimiento
+	            congelado = false;
+	            tiempoCongeladoRestante = 0;
+	        }
+	        return; // No moverse mientras está congelado
+	    }
+	}
+
 	public void eliminarme(){
 		
 		eliminado = true;
@@ -53,6 +70,7 @@ public abstract class Enemigo extends Personaje{
 	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
 		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
 	}
+	public abstract void disparar();
 	public int getVelocidadInicial() {
 		return velocidadInicial;
 	}
