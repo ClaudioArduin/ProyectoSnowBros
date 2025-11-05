@@ -79,6 +79,17 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
     }
 
+    public void chocarConPlataforma(Enemigo enemigo) {
+        enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
+        	if(enemigo.getDireccion()==1) {
+        		enemigo.setEstadoVisual(1);
+        	}
+        	else {
+        		enemigo.setEstadoVisual(2);
+        	}
+    }
+    
     @Override
     public int getClaveVisual() {
         // TODO Auto-generated method stub

@@ -63,7 +63,6 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     @Override
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'recibirColisionConBro'");
     }
     
 }

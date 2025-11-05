@@ -28,13 +28,6 @@ public class PlataformaEstatica  extends Plataforma  {
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChocarConPlataforma();
-		if(b.getDireccion()==1) {
-			b.getRopero().setEstadoActual(1);
-		}
-		else {
-			b.getRopero().setEstadoActual(2);
-		}
-		
 	}
 
 	@Override

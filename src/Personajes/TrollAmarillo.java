@@ -51,6 +51,8 @@ public class TrollAmarillo extends Enemigo implements Transformable{
 		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
+	
+	
 
 	@Override
 	public void visitar(TrollAmarillo b) {}
