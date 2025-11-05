@@ -4,6 +4,7 @@ import Juego.ModoDeJuego;
 
 public class InfoJugador {
 	
+	protected String nombre;
 	protected ModoDeJuego modo;
 	protected int vidas, puntaje;
 	
@@ -34,5 +35,9 @@ public class InfoJugador {
 
 	public void setVida(int v) {
 		vidas=v;
+	}
+	
+	public String getNombre() {
+		return nombre;
 	}
 }

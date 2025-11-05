@@ -1,21 +1,31 @@
 package Grafica;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+
 import javax.swing.JFrame;
 
 import Juego.ElementoJuego;
 import Juego.ElementoLogico;
+import Juego.Juego;
 import Juego.ModoDeJuego;
+import Juego.Ranking;
 
 public class GUI implements ControladorGrafica, ControladorVistas{
 	//atributos
 	protected JFrame ventana;
 	protected ControladorJuego miControladorJuego;
-	protected PanelVista panelPuntaje;
-	protected PanelVista panelPrincipal;
+	protected PanelPuntaje panelPuntaje;
+	protected PanelPrincipal panelPrincipal;
 	protected PanelNivel panelNivel;
-	protected PanelVista panelDominio;
-	protected PanelVista panelModoJuego;
-	protected PanelVista panelGameOver;
+	protected PanelDominio panelDominio;
+	protected PanelModoJuego panelModoJuego;
+	protected PanelGameOver panelGameOver;
 	protected PanelGanar panelGanar;
+	
 	//constructor
 	public GUI(ControladorJuego miJuego) {
 		miControladorJuego = miJuego;
@@ -31,6 +41,12 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	//metodos
 	public void configurarVentana() {
+		ventana.addWindowListener(new WindowAdapter() {
+			public void windowClosing(WindowEvent e) {
+				cierreDeJuego();
+			}
+		});
+		
 		
 		ventana.setSize(800,700);
 		ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -134,12 +150,11 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
         panelGameOver.setVisible(true);
         panelGanar.setVisible(false);
-        panelGameOver.reproducirSonidoPanel();
         refrescar();
 	}
 	
 	@Override
-	public void mostrarPanelGanar() {
+	public void mostrarPanelGanar(boolean b) {
 		panelPuntaje.setVisible(false);
 	    panelDominio.setVisible(false);
 	    panelPrincipal.setVisible(false);
@@ -160,6 +175,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	@Override
 	public void setModoJuego(ModoDeJuego modo) {
 		miControladorJuego.setModoJuego(modo);
+        panelGanar.setModoDeJuego(getModoJuego());
 		refrescar();
 		
 	}
@@ -178,6 +194,14 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	//getters
 	public ControladorJuego getControlador() {
 		return miControladorJuego;
+	}
+	
+	public ModoDeJuego getModoJuego() {
+		return miControladorJuego.getModoJuego();
+	}
+	
+	public Ranking getArchivoRanking() {
+		return getModoJuego().obtenerRanking();
 	}
 	//registrar
 	@Override
@@ -219,7 +243,6 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public void configuracionPanelNivel() {
 		panelNivel = new PanelNivel(this);
 		panelNivel.setBounds(0, 0, 800, 700);
-		ventana.add(panelNivel);
         panelNivel.setVisible(false);
 		refrescar();
 	}	
@@ -227,4 +250,38 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public void limpiarPanelNivel() {
 	    panelNivel.limpiarElementos();
 	}
+	
+	public Ranking miRanking() {
+		return getModoJuego().obtenerRanking();
+	}
+	
+	private void cierreDeJuego() {
+		escribirRanking("ranking_clasico.txt", miControladorJuego.getRankingClasico());
+        escribirRanking("ranking_contrareloj.txt", miControladorJuego.getRankingContrareloj());
+        escribirRanking("ranking_supervivencia.txt", miControladorJuego.getRankingSupervivencia());
+	}
+	
+	private void escribirRanking(String nombreArchivo, Ranking ranking) {
+        // Verificamos que el ranking no sea nulo antes de guardar
+        if (ranking == null) {
+            System.err.println("Error: Se intentó guardar un ranking nulo en " + nombreArchivo);
+            return;
+        }
+        
+        try {
+            FileOutputStream archivoAGuardar = new FileOutputStream(nombreArchivo);
+            ObjectOutputStream objetoAGuardar = new ObjectOutputStream(archivoAGuardar);
+            objetoAGuardar.writeObject(ranking);
+            objetoAGuardar.flush();
+            objetoAGuardar.close();
+            System.out.println("Se guardó: " + nombreArchivo);
+        }
+        catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+	
 }

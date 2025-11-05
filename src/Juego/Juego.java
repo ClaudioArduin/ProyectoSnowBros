@@ -1,6 +1,10 @@
 package Juego;
 
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.LinkedList;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
@@ -11,7 +15,10 @@ import Proyectil.*;
 
 public class Juego implements ControladorJuego{
 	
-	protected Ranking [] misRanking;
+
+	protected Ranking rankingClasico;
+	protected Ranking rankingContrareloj;
+	protected Ranking rankingSupervivencia;
 	protected ModoDeJuego modoActual;
 	protected Nivel nivelActual;
 	protected GeneradorDeNivel generador;
@@ -19,7 +26,9 @@ public class Juego implements ControladorJuego{
 	protected FabricaElementosJuego miFabrica;
 	
 	public Juego() {
-		misRanking = new Ranking [5];
+		rankingClasico = leerRanking("ranking_clasico.txt");
+	    rankingContrareloj = leerRanking("ranking_contrareloj.txt");
+	    rankingSupervivencia = leerRanking("ranking_supervivencia.txt");
 		generador = new GeneradorDeNivel();	
 	}
 	
@@ -30,6 +39,7 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
+		modoActual.setRankings();
 	}
 	
 	public void generarNivelDos() {
@@ -43,8 +53,7 @@ public class Juego implements ControladorJuego{
 		modoActual.setJuego(this);
 		modoActual.setJuego(this);
 		modoActual.activarJuego();
-
-
+		modoActual.setRankings();
 	}
 	
 	public void registrarObservers() {
@@ -70,9 +79,27 @@ public class Juego implements ControladorJuego{
 	public Nivel getNivel() {
 		return nivelActual;
 	}
+	public int getPuntaje() {
+		return nivelActual.getPuntaje();
+	}
+	public String getNombre() {
+		return nivelActual.getNombre();
+	}
 	
 	public ModoDeJuego getModoJuego() {
 		return modoActual;
+	}
+	
+	public Ranking getRankingClasico() {
+		return rankingClasico;
+	}
+	
+	public Ranking getRankingContrareloj() {
+		return rankingContrareloj;
+	}
+	
+	public Ranking getRankingSupervivencia() {
+		return rankingSupervivencia;
 	}
 	
 	public void setControladorGrafica(ControladorGrafica cg) {
@@ -122,13 +149,16 @@ public class Juego implements ControladorJuego{
 	public void perder() {
 		nivelActual.pararHilo();
 		controladorGrafica.mostrarPanelGameOver();
+		
 	}
 	public void ganar() {
+		;
 		nivelActual.pararHilo();
 		if (nivelActual.getNumeroDeNivel() == 1){
 	  		generarNivelDos();
 		}else{ 
-			controladorGrafica.mostrarPanelGanar(); 
+			boolean mostrar =modoActual.agregarAlRanking(getNombre(), getPuntaje());
+			controladorGrafica.mostrarPanelGanar(mostrar); 
 		}
 	}
 
@@ -151,5 +181,24 @@ public class Juego implements ControladorJuego{
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 	}
-}
+	private Ranking leerRanking(String nombreArchivo) {
+		Ranking rankingCargado = new Ranking();
+	    try {
+	        FileInputStream archivoALeer = new FileInputStream(nombreArchivo);
+	        ObjectInputStream objetoALeer = new ObjectInputStream(archivoALeer);
+	        rankingCargado = (Ranking) objetoALeer.readObject();
+	        objetoALeer.close();
+	        System.out.println("Se cargó: " + nombreArchivo);
+	        
+	    } catch (FileNotFoundException e) {
+	        System.out.println("No se encontró " + nombreArchivo + ". Creando ranking nuevo.");
+	        return rankingCargado;
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    } catch (ClassNotFoundException e) {
+	        e.printStackTrace();
+	    }
+	    return rankingCargado;
+	}
 
+}

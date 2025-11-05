@@ -253,6 +253,10 @@ public class Bro extends Personaje {
 	public void disparar() {
 		miEstilo.setEstadoActual(13);
 		
+	}
+	public String getNombre() {
+		return miInformacion.getNombre();
+		
 	} 
 
 }

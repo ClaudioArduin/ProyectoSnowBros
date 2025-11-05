@@ -219,4 +219,8 @@ public class Nivel {
 			p.actualizar(tiempoTranscurrido);
 		}
 	}
+
+	public String getNombre() {
+		return bro.getNombre();
+	}
 }

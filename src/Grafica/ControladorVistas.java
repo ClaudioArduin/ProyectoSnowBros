@@ -15,5 +15,6 @@ public interface ControladorVistas {
 	public void iniciarJuego();
 	public ControladorJuego getControlador();
 	public void configuracionPanelNivel();
+	void mostrarPanelGanar(boolean b);
 	
 }
