@@ -6,10 +6,11 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 
+import Juego.Sonido;
+
 public class PanelGameOver extends PanelVista{
 	protected JButton botonVolver;
 	protected JLabel imagenFondo;
-	
 	public  PanelGameOver(ControladorVistas controladorVistas) {
 		super(controladorVistas);
 		setLayout(null); 
@@ -29,7 +30,10 @@ public class PanelGameOver extends PanelVista{
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
 		this.add(imagenFondo);		
+		//sonido
+		this.setSonido("gameOver.wav");
 	}
+	
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {

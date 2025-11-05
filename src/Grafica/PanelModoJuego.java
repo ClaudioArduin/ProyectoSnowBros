@@ -54,11 +54,14 @@ public class PanelModoJuego extends PanelVista{
 		botonSupervivencia.setContentAreaFilled(false);
 		
 		this.add(imagenFondo);
+		
+		this.setSonido("botones.wav");
 	}
 	
 	private class oyenteClasico implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelModoJuego.this.reproducirSonidoPanel();
 			ModoDeJuego modo = new Clasico();
 			controladorVistas.setModoJuego(modo);
 			controladorVistas.iniciarJuego();
@@ -68,6 +71,7 @@ public class PanelModoJuego extends PanelVista{
 	private class oyenteContrarreloj implements ActionListener{
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				PanelModoJuego.this.reproducirSonidoPanel();
 				ModoDeJuego modo = new Contrareloj();
 				controladorVistas.setModoJuego(modo);
 				controladorVistas.iniciarJuego();
@@ -78,6 +82,7 @@ public class PanelModoJuego extends PanelVista{
 	private class oyenteSupervivencia implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelModoJuego.this.reproducirSonidoPanel();
 			ModoDeJuego modo = new Supervivencia();
 			controladorVistas.setModoJuego(modo);
 			controladorVistas.iniciarJuego();

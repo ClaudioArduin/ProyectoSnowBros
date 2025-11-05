@@ -74,6 +74,7 @@ public class TrollAmarillo extends Enemigo {
 	}
 
 	public void visitar(Bro b) {
+		reproducirSonidoChoque();
 		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}

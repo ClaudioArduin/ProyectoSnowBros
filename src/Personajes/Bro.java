@@ -3,6 +3,7 @@ package Personajes;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Juego.ModoDeJuego;
+import Juego.Sonido;
 
 public class Bro extends Personaje {
     protected int velocidadX;
@@ -26,6 +27,8 @@ public class Bro extends Personaje {
     protected boolean efectoDanioActivo = false;
     protected float tiempoRestanteEfectoDanio;
     protected int danioTemporalAgregado;
+    //sonido
+    protected Sonido sonidoSalto;
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         this.velocidadY = 0;
@@ -36,6 +39,7 @@ public class Bro extends Personaje {
         tiempoRestanteEfectoVelocidad=0;
         velocidadTemporalAgregada=0;
         velocidadOriginal=VELOCIDAD_MOV;
+        sonidoSalto = new Sonido("saltoBro.wav"); 
     }
     //metodos que sirven en power up
     public void actualizar(float tiempoTranscurrido) {
@@ -177,6 +181,7 @@ public class Bro extends Personaje {
         if (saltando && enSuelo) {
             velocidadY = IMPULSO_SALTO;
             enSuelo = false;
+            sonidoSalto.reproducir();
             if(ultimaDireccion==1) {
             	miEstilo.setEstadoActual(9);
             }

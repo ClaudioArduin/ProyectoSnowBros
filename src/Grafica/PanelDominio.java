@@ -43,12 +43,15 @@ public class PanelDominio extends PanelVista {
 		
 		this.add(botonDominioClasico);
 		this.add(imagenFondo);
+		
+		this.setSonido("botones.wav");
 
 	}
 	
 	private class oyenteBotonClasico implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelDominio.this.reproducirSonidoPanel();
 			controladorVistas.setDominio(1);
 			controladorVistas.mostrarPanelModoJuego();
 			
@@ -58,6 +61,7 @@ public class PanelDominio extends PanelVista {
 	private class oyenteBotonAlternativo implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelDominio.this.reproducirSonidoPanel();
 			controladorVistas.setDominio(2);
 		}
 	}

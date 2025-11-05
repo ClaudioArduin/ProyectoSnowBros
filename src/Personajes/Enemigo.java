@@ -3,6 +3,7 @@ package Personajes;
 import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaDetenida;
 import Fabricas.Ropero;
+import Juego.Sonido;
 
 
 
@@ -16,7 +17,8 @@ public abstract class Enemigo extends Personaje{
 	protected boolean congelado = false;
 	protected float tiempoCongeladoRestante;
 	protected EstrategiaDeMovimiento estrategiaCongelada;
-	
+	//atributo para que cuando colisiona con el bro haga sonido
+	protected Sonido sonidoChoque;
 	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
@@ -25,8 +27,15 @@ public abstract class Enemigo extends Personaje{
 		velocidadInicial=vI; 
 		estrategiaCongelada = new EstrategiaDetenida();
 		tiempoCongeladoRestante=0.0f;
+		sonidoChoque= new Sonido("colisionBroEnemigo.wav");
 		
 	}
+	//sonido 
+	public void reproducirSonidoChoque() {
+        if (sonidoChoque != null) {
+            sonidoChoque.reproducir();
+        }
+    }
 	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {
 		this.estrategiaActual = estrategia;
 	}
