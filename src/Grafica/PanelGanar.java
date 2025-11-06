@@ -28,7 +28,7 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setBounds(280, 535, 300, 30);
 		
 		botonVerPuntajes = new JButton("ver puntajes");
-		botonVerPuntajes.setBounds(200, 575, 420, 45); //ni idea las coordenadas todavia
+		botonVerPuntajes.setBounds(200, 575, 420, 45);
 		
 		OyenteBotonVerPuntajes oyenteBotonVerPuntajes= new OyenteBotonVerPuntajes();
 		botonVerPuntajes.addActionListener(oyenteBotonVerPuntajes);
