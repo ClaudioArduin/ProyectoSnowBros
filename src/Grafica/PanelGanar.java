@@ -43,14 +43,16 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setContentAreaFilled(false);
 		
 		
-		this.add(imagenFondo);		
+		this.add(imagenFondo);	
+		
+		this.setSonido("ganar.wav");
 	}
 	
 	
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.configuracionPanelNivel();
+			//controladorVistas.configuracionPanelNivel();
 			controladorVistas.mostrarPanelPrincipal();
 		}
 	}
