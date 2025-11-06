@@ -16,7 +16,6 @@ public class PanelPrincipal extends PanelVista{
 	public PanelPrincipal(ControladorVistas controladorVistas) { // 
 		super(controladorVistas);
 		
-		// sugerencia del chat para usar posicionesabsolutas
 		setLayout(null); 
 		
 		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoEmpezar.png")));
@@ -28,25 +27,23 @@ public class PanelPrincipal extends PanelVista{
 		botonVerPuntajes = new JButton();
 		botonVerPuntajes.setBounds(200, 575, 420, 45);
 		
-		//Agregar oyentes
 		oyenteBotonIniciar oyenteBotonIniciar = new oyenteBotonIniciar();
 		botonIniciar.addActionListener(oyenteBotonIniciar);
 		
 		oyenteBotonVerPuntajes oyenteBotonVerPuntajes = new oyenteBotonVerPuntajes();
 		botonVerPuntajes.addActionListener(oyenteBotonVerPuntajes);
 		
-		
-		//Añado los botones antes del fondo para que queden arriba.
 		this.add(botonIniciar); 
 		botonIniciar.setOpaque(false);
 		botonIniciar.setBorderPainted(false);
 		botonIniciar.setContentAreaFilled(false);
+		
 		this.add(botonVerPuntajes);
 		botonVerPuntajes.setOpaque(false);
 		botonVerPuntajes.setBorderPainted(false);
 		botonVerPuntajes.setContentAreaFilled(false);
-		this.add(imagenFondo);
 		
+		this.add(imagenFondo);	
 	}
 	
 	private class oyenteBotonIniciar implements ActionListener{

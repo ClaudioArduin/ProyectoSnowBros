@@ -256,6 +256,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	public void configuracionPanelNivel() {
+		limpiarPanelNivel();
 		panelNivel = new PanelNivel(this);
 		panelNivel.setBounds(0, 0, 800, 700);
         panelNivel.setVisible(false);
@@ -277,7 +278,6 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	private void escribirRanking(String nombreArchivo, Ranking ranking) {
-        // Verificamos que el ranking no sea nulo antes de guardar
         if (ranking == null) {
             System.err.println("Error: Se intentó guardar un ranking nulo en " + nombreArchivo);
             return;

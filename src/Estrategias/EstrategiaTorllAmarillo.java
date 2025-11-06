@@ -38,7 +38,11 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                 iniciarMovimientoVertical(enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
+<<<<<<< HEAD
             enemigo.cambiarDireccion(); 
+=======
+            enemigo.cambiarDireccion();
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
             contadorCambio = 0;
             }
             int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
@@ -48,7 +52,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         }
     }
     private void iniciarMovimientoVertical(Enemigo enemigo) {
-        estaMoviendoVertical = true;
+        estaMoviendoVertical = true; 
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
         // Decide si sube o baja
         int direccionY = random.nextBoolean() ? 1 : -1; // 1=Abajo, -1=Arriba

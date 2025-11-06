@@ -24,6 +24,6 @@ public class Score implements Serializable  {
 	public void setNombreJugador(String nombre) { nombreJugador = nombre;}
 	
 	public String toString() {
-		return nombreJugador + " - " + puntaje + " puntos";
+		return nombreJugador + "        " + puntaje + " puntos";
 	}
 }
