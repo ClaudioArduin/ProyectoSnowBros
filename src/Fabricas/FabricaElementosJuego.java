@@ -70,7 +70,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
-		Trampa nuevaTrampa = new Trampa(x, y, 3, 3, fabricaDeRoperos.crearRoperoTrampa());
+		Trampa nuevaTrampa = new Trampa(x, y, 30, 30, fabricaDeRoperos.crearRoperoTrampa());
 		return nuevaTrampa;
 	}
 	

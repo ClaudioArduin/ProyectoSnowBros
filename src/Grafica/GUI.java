@@ -164,6 +164,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
         panelGanar.setVisible(true);
+        panelGanar.mostrarVerPuntajes(b);
         panelGanar.reproducirSonidoPanel();
         refrescar();
 		
@@ -258,11 +259,15 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	public void configuracionPanelNivel() {
-		limpiarPanelNivel();
-		panelNivel = new PanelNivel(this);
-		panelNivel.setBounds(0, 0, 800, 700);
-        panelNivel.setVisible(false);
-		refrescar();
+		if (panelNivel != null) {
+	        ventana.remove(panelNivel); 
+	    }
+	    panelNivel = new PanelNivel(this); 
+	    panelNivel.setBounds(0, 0, 800, 700);
+	    panelNivel.setVisible(false); 
+	    ventana.add(panelNivel); 
+	    
+	    refrescar();
 	}	
 	
 	public void limpiarPanelNivel() {

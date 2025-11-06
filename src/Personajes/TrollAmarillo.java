@@ -53,8 +53,10 @@ public class TrollAmarillo extends Enemigo {
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? 1 : 2);
 	}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {
-		estrategiaActual.recibirGolpeParedDestructible(pared, this);
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	
+	public void setChoqueConTrampa() {
+		estrategiaActual.recibirGolpeConTrampa(this);
 	}
 
 	public void setImpactosDeNieve() {

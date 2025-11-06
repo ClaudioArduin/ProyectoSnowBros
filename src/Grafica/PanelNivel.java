@@ -114,12 +114,12 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	protected void paintComponent(Graphics g) { 
 		super.paintComponent(g);
-		LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
+		//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
 		
 		if(this.imagenFondoNivel !=null) {
 			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
 		}
-		for (ElementoLogico elemento : copiaDeElementos) {
+		for (ElementoLogico elemento : elementosADibujar) {
 		    if (elemento == null) {
 		        System.err.println("⚠️ elemento nulo en elementosADibujar");
 		        continue;

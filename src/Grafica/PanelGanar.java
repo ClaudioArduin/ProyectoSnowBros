@@ -23,12 +23,14 @@ public class PanelGanar extends PanelVista{
 		
 		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoGanar.png")));
 		imagenFondo.setBounds(0, 0, 800, 700);
+
+		this.add(imagenFondo);	
 		
 		botonVolver= new JButton();
 		botonVolver.setBounds(280, 535, 300, 30);
 		
 		botonVerPuntajes = new JButton("ver puntajes");
-		botonVerPuntajes.setBounds(200, 575, 420, 45); //ni idea las coordenadas todavia
+		botonVerPuntajes.setBounds(200, 575, 420, 45);
 		
 		OyenteBotonVerPuntajes oyenteBotonVerPuntajes= new OyenteBotonVerPuntajes();
 		botonVerPuntajes.addActionListener(oyenteBotonVerPuntajes);
@@ -42,8 +44,9 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
 		
+		this.add(botonVerPuntajes);
 		
-		this.add(imagenFondo);	
+		
 		
 		this.setSonido("ganar.wav");
 	}
@@ -60,8 +63,8 @@ public class PanelGanar extends PanelVista{
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.mostrarPanelPuntaje();
-			
+			controladorVistas.limpiarPanelNivel(); 
+	        controladorVistas.mostrarPanelPuntaje();
 		}
 		
 	}
@@ -71,5 +74,6 @@ public class PanelGanar extends PanelVista{
 	}
 	public void mostrarVerPuntajes(boolean b) {
 		mostrarVerPuntajes = b;
+		botonVerPuntajes.setVisible(mostrarVerPuntajes);
 	}
 }
