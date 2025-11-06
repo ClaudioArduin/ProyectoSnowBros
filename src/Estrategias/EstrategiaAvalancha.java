@@ -37,6 +37,9 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
         e.eliminarme();
    }
     
+   public void recibirGolpeConTrampa(Enemigo e) {
+	   System.out.println("aa");e.eliminarme();}
+    
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         // No hacer nada, la avalancha no se ve afectada por Bros
     }

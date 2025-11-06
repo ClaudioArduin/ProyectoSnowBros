@@ -70,6 +70,8 @@ public class RanaDeFuego extends Enemigo {
 	public void setContadorCiclos() {contadorCiclos=150;}
 	
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	
+	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
@@ -93,7 +95,7 @@ public class RanaDeFuego extends Enemigo {
 	public void visitar(TrollAmarillo b) {}
 	@Override
 	public void visitar(TrollRojo b) {
-		b.setChoqueEntreEnemigo(b,this);
+		b.setChoqueEntreEnemigo(b,this); 
 	}
 	@Override
 	public void visitar(Calabaza b) {}
