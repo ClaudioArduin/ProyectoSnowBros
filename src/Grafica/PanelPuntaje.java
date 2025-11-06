@@ -47,6 +47,8 @@ public class PanelPuntaje extends PanelVista{
 		botonClasico.setBounds(255, 455, 290, 40);
 		botonContrareloj = new JButton();
 		botonContrareloj.setBounds(190, 515, 440, 40);
+		botonVolver = new JButton("volver");
+		botonVolver.setBounds(270, 500, 400,40);
 		
 		
 		this.add(scrollPane, BorderLayout.CENTER); 
@@ -60,6 +62,10 @@ public class PanelPuntaje extends PanelVista{
 		
 		OyenteSupervivencia oyenteBotonSupervivencia = new OyenteSupervivencia();
 		botonSupervivencia.addActionListener(oyenteBotonSupervivencia);
+		
+		OyenteBotonVolver oyenteBotonVolver = new OyenteBotonVolver();
+		botonVolver.addActionListener(oyenteBotonVolver);
+		
 		this.add(botonClasico);
 		
 		botonClasico.setOpaque(false);
@@ -78,6 +84,7 @@ public class PanelPuntaje extends PanelVista{
 		botonSupervivencia.setBorderPainted(false);
 		botonSupervivencia.setContentAreaFilled(false);
 		
+		this.add(botonVolver);
 		this.add(imagenFondo);
 	}
 	

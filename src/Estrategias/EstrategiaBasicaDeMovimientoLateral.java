@@ -6,16 +6,16 @@ import Personajes.Enemigo;
 
 public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento {
     
-    private static int VELOCIDAD = 3; // Velocidad lenta para movimiento básico
+    private static int VELOCIDAD = 3; 
     
     public void recibirGolpePared(Enemigo enemigo) {
         enemigo.cambiarDireccion();
     }
+    
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
-		
     }
 
     @Override
@@ -23,10 +23,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
         int nuevaY = enemigo.getY() + 5;
         enemigo.setY(nuevaY);
-        
         enemigo.setX(nuevaX);
-        
-        // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
         if (enemigo.getDireccion() == 1) {
             enemigo.setEstadoVisual(6);
         } else {
@@ -36,7 +33,6 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 
     @Override
     public int getClaveVisual() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
@@ -49,6 +45,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 			enemigo.getRopero().setEstadoActual(5);
 		}
     }
+    
     public void chocarConPlataforma(Enemigo enemigo) {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
@@ -59,9 +56,9 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 			enemigo.getRopero().setEstadoActual(2);
 		}
     }
+    
 	public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e) {
 		e.cambiarDireccion();
-		
 	}
 
 

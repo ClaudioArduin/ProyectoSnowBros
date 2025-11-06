@@ -4,19 +4,19 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaSaltar extends EstrategiaDeMovimiento {
+	
     private static final int DISTANCIA_SALTO=50;
     private int nuevaY=0; 
+    
     @Override
     public void mover(Enemigo enemigo) {
-        
         if(enemigo.estaEnSuelo()==true){
             nuevaY =enemigo.getY()-DISTANCIA_SALTO;
         }
         if (nuevaY>0) {
             
             enemigo.setY(enemigo.getY()-DISTANCIA_SALTO);
-        }
-        
+        }   
     }
 
     @Override
@@ -31,6 +31,7 @@ public class EstrategiaSaltar extends EstrategiaDeMovimiento {
 		bro.setX(0);
 		bro.setY(0);
     }
+    
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
         if(enemigo.getDireccion()==1) {

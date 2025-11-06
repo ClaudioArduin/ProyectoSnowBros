@@ -6,17 +6,18 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaFantasma extends EstrategiaDeMovimiento {
+	
     private Random random = new Random();
     private int contadorMovimiento = 0;
     private static final int TIEMPO_PARA_NUEVO_MOVIMIENTO = 60;
-    private static final int LIMITE_SUPERIOR_PANTALLA = 0;   // Borde superior
+    private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     private int dirX = 0;
     private int dirY = 0;
+    
     @Override
     public void mover(Enemigo enemigo) {
         contadorMovimiento++;
-        //elige direccion
         if (contadorMovimiento >= TIEMPO_PARA_NUEVO_MOVIMIENTO) {
             dirX = random.nextInt(3) - 1; // -1, 0, o 1
             dirY = random.nextInt(3) - 1; // -1, 0, o 1
@@ -26,7 +27,7 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
         if(proxY<LIMITE_INFERIOR_PANTALLA&&proxY>LIMITE_SUPERIOR_PANTALLA){
             enemigo.setY(proxY);
         }
-        enemigo.setX(enemigo.getX() + dirX * 1); // Movimiento lento
+        enemigo.setX(enemigo.getX() + dirX * 1);
     }
 
     @Override
@@ -47,9 +48,9 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
 
     @Override
     public int getClaveVisual() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
+    
     public void recibirGolpePared(Enemigo enemigo) {
         enemigo.cambiarDireccion();
     }

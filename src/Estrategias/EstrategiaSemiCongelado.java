@@ -4,11 +4,13 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
+	
     private static final int MAX_IMPACTOS = 3;
     private int impactosRecibidos=1;
     private int tiempoCongelado=1000;
     private int PRIMER_ESTADO_CONGELACION = 4;
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
+    
     @Override
     public void mover(Enemigo enemigo) {
         int nuevoY = enemigo.getY() ;
@@ -43,7 +45,6 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
 
     @Override
     public int getClaveVisual() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
@@ -53,8 +54,6 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     }
 
     @Override
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
-        // TODO Auto-generated method stub
-    }
+    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {}
     
 }

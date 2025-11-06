@@ -4,7 +4,9 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaSaltarAbajo extends EstrategiaDeMovimiento{
+	
     private static final int DISTANCIA_SALTO=50;
+    
     @Override
     public void mover(Enemigo enemigo) {
         int nuevaX =enemigo.getX()+DISTANCIA_SALTO;
@@ -27,6 +29,7 @@ public class EstrategiaSaltarAbajo extends EstrategiaDeMovimiento{
 		bro.setX(0);
 		bro.setY(0);    
     }
+    
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
         if(enemigo.getDireccion()==1) {

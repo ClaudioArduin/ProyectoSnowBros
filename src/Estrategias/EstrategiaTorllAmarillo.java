@@ -11,7 +11,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     private static final int VELOCIDAD_SAlTO = 4; 
     private static final int DISTANCIA_SALTO = 150; 
     
-    private static final int LIMITE_SUPERIOR_PANTALLA = 0;   // Borde superior
+    private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     
     private boolean estaMoviendoVertical = false;
@@ -26,7 +26,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         contadorCambio++;
         
         if (estaMoviendoVertical) {
-            // Moverse hacia el destino vertical
             if (enemigo.getY() < yDestino  ) {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
             } else {
@@ -35,11 +34,11 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
             }
                 finalizarMovimientoVertical(enemigo);
         }else {//Horizontal
-            if (random.nextInt(200) < 1) { // 0.5% de chance por frame
+            if (random.nextInt(200) < 1) { 
                 iniciarMovimientoVertical(enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
-            enemigo.cambiarDireccion(); // Invertir dirección
+            enemigo.cambiarDireccion(); /
             contadorCambio = 0;
             }
             int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
@@ -92,7 +91,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     
     @Override
     public int getClaveVisual() {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 }
