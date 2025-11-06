@@ -43,7 +43,9 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setContentAreaFilled(false);
 		
 		
-		this.add(imagenFondo);		
+		this.add(imagenFondo);	
+		
+		this.setSonido("ganar.wav");
 	}
 	
 	
