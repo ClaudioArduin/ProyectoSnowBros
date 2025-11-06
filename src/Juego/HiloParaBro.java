@@ -14,9 +14,11 @@ public class HiloParaBro extends Thread {
     private boolean seguir;
     private int contParaGenerarPowerUpRandom;
     private static final float tiempoTranscurrido = 0.020f;
+    private boolean primerCiclo;
     
     public HiloParaBro() {
         elementosDeJuego = new LinkedList<ElementoJuego>();
+        primerCiclo=true;
     }
     public void agregar(Nivel nivel) {
         this.bro = nivel.getBro();
@@ -43,16 +45,15 @@ public class HiloParaBro extends Thread {
         		for (Movible e : elementosMovibles) {
         			e.mover();
         		}
-        		nivel.verificarColisiones();
-        		nivel.actualizar(tiempoTranscurrido);
-        		nivel.eliminarPendientes();
+        		if(!primerCiclo) {
+        			nivel.verificarColisiones();
+            		nivel.actualizar(tiempoTranscurrido);
+            		nivel.eliminarPendientes();
+        		}
         		if(contParaGenerarPowerUpRandom % 10000 == 0) nivel.generarPowerUpRandom();
-        		if (!nivel.getPendientes().isEmpty()) {
-        			elementosMovibles.addAll(nivel.getPendientes());
-        	        nivel.getPendientes().clear(); // Limpia la lista de espera
-        	    }
-        		
+        		nivel.actualizarListas();
         	}
+        	primerCiclo=false;
         	nivel.repintarPanel();
         	try {
     			Thread.sleep(20);

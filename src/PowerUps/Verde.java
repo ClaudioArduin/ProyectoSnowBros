@@ -20,9 +20,7 @@ public class Verde extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
-		 if (!eliminado) {
 			 reproducirSonido();
-		        eliminado = true;
 		        for (Enemigo e : miNivel.getMisEnemigos()) {
 		            e.detenerTemporalmente(tiempoEfecto); 
 		        }
@@ -30,7 +28,6 @@ public class Verde extends PowerUp{
 		        miJuego.setPuntaje(b.getPuntaje());
 		        miNivel.marcarParaEliminar(this);
 		        miJuego.eliminarme(this);
-		    }
 	}
 			
 	@Override

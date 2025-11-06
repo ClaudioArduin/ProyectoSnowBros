@@ -19,13 +19,11 @@ public class Fruta extends PowerUp{
 	public int getPuntajeFruta() {return puntajeFruta;}
 	@Override
 	public void visitar(Bro b) {
-		if(!eliminado) {
 			reproducirSonido();
 			b.setPuntaje(b.getPuntaje()+getPuntaje()+getPuntajeFruta());
 			miNivel.marcarParaEliminar((ElementoJuego) this);
 			miJuego.eliminarme(this);
 			miJuego.setPuntaje(b.getPuntaje());
-		}
 	}
 
 	@Override

@@ -16,8 +16,6 @@ public class Azul extends PowerUp {
 	}
 	@Override
 	public void visitar(Bro b) {
-		if (!eliminado) {
-	        eliminado = true;
 	        reproducirSonido();
 	        b.aplicarEfectoVelocidadTemporal(velocidadAgregado, tiempoEfecto);
 	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
@@ -25,7 +23,6 @@ public class Azul extends PowerUp {
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
 	        miJuego.setVelocidad(b.getVelocidad());
-	     }
 	}
 
 	@Override

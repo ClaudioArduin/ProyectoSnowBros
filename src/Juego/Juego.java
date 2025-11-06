@@ -165,7 +165,6 @@ public class Juego implements ControladorJuego{
 		
 	}
 	public void ganar() {
-		;
 		nivelActual.pararHilo();
 		if (nivelActual.getNumeroDeNivel() == 1){
 	  		generarNivelDos();
@@ -179,6 +178,7 @@ public class Juego implements ControladorJuego{
 	public void dispararNieve() {
 		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
 		nivelActual.agregarMovible(disparo);
+		nivelActual.agregarElemento(disparo);
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 		nivelActual.disparaBro(disparo);
@@ -191,6 +191,7 @@ public class Juego implements ControladorJuego{
 	public void disparar(Enemigo e) {
 		DisparoFuego disparo = miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
 		nivelActual.agregarMovible(disparo);
+		nivelActual.agregarElemento(disparo);
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 	}

@@ -16,6 +16,9 @@ public class Nivel {
 	protected LinkedList<PowerUp> misPowerUps;
 	protected LinkedList<ElementoJuego> paraEliminar;
 	protected LinkedList<Movible> moviblesPendientes;
+	protected LinkedList<ElementoJuego> elementosPendientes;
+	protected LinkedList<Enemigo> enemigosPendientes;
+	protected LinkedList<PowerUp> PowerUpPendiente;
 	protected HiloParaBro hiloBro;
 	protected Juego miJuego;
 	protected int numeroDeNivel;
@@ -30,6 +33,9 @@ public class Nivel {
 		misPowerUps = new LinkedList<PowerUp>();
 		moviblesPendientes = new LinkedList<Movible>();
 		paraEliminar = new LinkedList<ElementoJuego>();
+		PowerUpPendiente = new LinkedList<>();
+		enemigosPendientes = new LinkedList<>();
+		elementosPendientes = new LinkedList<>();
 		hiloBro = new HiloParaBro();
 		tiempoHastaCalabaza=5000;
 	}
@@ -53,10 +59,7 @@ public class Nivel {
 	}
 	
 	public void agregarEnemigo(Enemigo e) {
-		misEnemigos.addLast(e);
-		elementosDeJuego.addLast(e);
-		misMovibles.addLast(e);
-		miJuego.registrarElemento(e);
+		enemigosPendientes.addLast(e);
 	}
 
 	public void agregarElemento(ElementoJuego e) {
@@ -65,15 +68,11 @@ public class Nivel {
 	}
 	
 	public void agregarPowerUp(PowerUp p) {
-		misPowerUps.addLast(p);
-		elementosDeJuego.addLast(p);
-		miJuego.registrarElemento(p);
+		PowerUpPendiente.addLast(p);
 	}
 
 	public void agregarMovible(Movible m) {
 		moviblesPendientes.add(m);
-		elementosDeJuego.addLast((ElementoJuego) m);
-		miJuego.registrarElemento((ElementoJuego)m);
 	}
 	
 	public void eliminarElemento(ElementoJuego e) {
@@ -91,7 +90,7 @@ public class Nivel {
 		misMovibles.remove(m);
 		elementosDeJuego.remove(m);
 		misEnemigos.remove(m);
-		hiloBro.eliminarElemento((ElementoJuego) m);
+		hiloBro.eliminarElemento(m);
 		hiloBro.eliminarMovible(m);
 		getModoDeJuego().checkearGanar(misEnemigos, bro.getPuntaje());
 	}
@@ -202,8 +201,6 @@ public class Nivel {
 	
 	public void disparaBro(DisparoNieve d) {
 		bro.disparar();
-		//hiloBro.agregarElemento(d);
-		//hiloBro.agregarMovible(d);
 	}
 	
 	public void actualizar(float tiempoTranscurrido) {
@@ -223,6 +220,17 @@ public class Nivel {
 		}
 	}
 
+	public void actualizarListas() {
+		misEnemigos.addAll(enemigosPendientes);
+		enemigosPendientes.clear();
+		elementosDeJuego.addAll(elementosPendientes);
+		elementosPendientes.clear();
+		misMovibles.addAll(moviblesPendientes);
+		moviblesPendientes.clear();
+		misPowerUps.addAll(PowerUpPendiente);
+		PowerUpPendiente.clear();
+	}
+	
 	public String getNombre() {
 		return bro.getNombre();
 	}
