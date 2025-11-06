@@ -64,7 +64,7 @@ public class PanelGanar extends PanelVista{
 		@Override
 		public void actionPerformed(ActionEvent e) {
 			controladorVistas.limpiarPanelNivel(); 
-	        controladorVistas.mostrarPanelPrincipal();
+	        controladorVistas.mostrarPanelPuntaje();
 		}
 		
 	}
