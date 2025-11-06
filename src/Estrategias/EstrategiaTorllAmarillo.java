@@ -38,7 +38,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                 iniciarMovimientoVertical(enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
-
             enemigo.cambiarDireccion();
             contadorCambio = 0;
             }

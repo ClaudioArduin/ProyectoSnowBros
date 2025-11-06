@@ -42,10 +42,6 @@ public abstract class Enemigo extends Personaje{
 	
 	public void setChocarConPlataforma() {estrategiaActual.chocarConPlataforma(this);}
 	
-	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){estrategiaActual.recibirChoqueEnemigo(bola,enemigo);}
-	
-	public int getVelocidadInicial() {return velocidadInicial;}
-	
 	public EstrategiaDeMovimiento getEstrategiaOriginal() {
 		return estrategiaOriginal;
 	} 
@@ -75,4 +71,13 @@ public abstract class Enemigo extends Personaje{
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
 	}
+
+	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
+		//estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
+	}
+	public int getVelocidadInicial() {
+		return velocidadInicial;
+	}
+	
+
 }

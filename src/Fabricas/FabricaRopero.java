@@ -181,9 +181,10 @@ public class FabricaRopero {
 	public Ropero crearRoperoEscalera() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
+		retornar.put(0, rutaCarpeta+"/Estructuras/escalera.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(60, 300, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
