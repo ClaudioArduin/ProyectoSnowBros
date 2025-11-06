@@ -204,17 +204,13 @@ public class Nivel {
 	}
 	
 	public void actualizar(float tiempoTranscurrido) {
-		//actualizamos bro
 		bro.actualizar(tiempoTranscurrido);
-		//actualizamos enemigos
 		LinkedList<Enemigo> enemigos = misEnemigos;
 		for (Enemigo e : misEnemigos) {
 	        e.actualizar(tiempoTranscurrido);
 	    }
-		//actualizamos modo de juego y puntaje
 		int puntaje = bro.getPuntaje();
 		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
-		//actualizamos power ups
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
 		}

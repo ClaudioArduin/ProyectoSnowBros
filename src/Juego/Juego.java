@@ -35,6 +35,7 @@ public class Juego implements ControladorJuego{
 	}
 	
 	public void generarNivelUno() {
+		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarBro();
 		nivelActual.iniciarHilos();
