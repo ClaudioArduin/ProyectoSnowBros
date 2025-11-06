@@ -37,8 +37,8 @@ public class PanelGameOver extends PanelVista{
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.configuracionPanelNivel();
-			controladorVistas.mostrarPanelPrincipal();
+			controladorVistas.limpiarPanelNivel(); 
+	        controladorVistas.mostrarPanelPrincipal();
 		}
 	}
 }

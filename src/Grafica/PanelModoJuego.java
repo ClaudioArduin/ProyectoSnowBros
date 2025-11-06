@@ -63,6 +63,7 @@ public class PanelModoJuego extends PanelVista{
 		public void actionPerformed(ActionEvent e) {
 			PanelModoJuego.this.reproducirSonidoPanel();
 			ModoDeJuego modo = new Clasico();
+			controladorVistas.configuracionPanelNivel();
 			controladorVistas.setModoJuego(modo);
 			controladorVistas.iniciarJuego();
 		}
@@ -73,6 +74,7 @@ public class PanelModoJuego extends PanelVista{
 			public void actionPerformed(ActionEvent e) {
 				PanelModoJuego.this.reproducirSonidoPanel();
 				ModoDeJuego modo = new Contrareloj();
+				controladorVistas.configuracionPanelNivel();
 				controladorVistas.setModoJuego(modo);
 				controladorVistas.iniciarJuego();
 				
@@ -84,6 +86,7 @@ public class PanelModoJuego extends PanelVista{
 		public void actionPerformed(ActionEvent e) {
 			PanelModoJuego.this.reproducirSonidoPanel();
 			ModoDeJuego modo = new Supervivencia();
+			controladorVistas.configuracionPanelNivel();
 			controladorVistas.setModoJuego(modo);
 			controladorVistas.iniciarJuego();
 			

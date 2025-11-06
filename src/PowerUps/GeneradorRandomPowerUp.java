@@ -20,7 +20,7 @@ public class GeneradorRandomPowerUp {
 	}
 	
     public void intentarGenerarPowerUp() {
-        float probabilidad = 0.05f;
+        float probabilidad = 0.002f;
  
         if (random.nextDouble() < probabilidad) {
         	int x = random.nextInt(800); 

@@ -63,8 +63,8 @@ public class PanelGanar extends PanelVista{
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.mostrarPanelPuntaje();
-			
+			controladorVistas.limpiarPanelNivel(); 
+	        controladorVistas.mostrarPanelPuntaje();
 		}
 		
 	}
@@ -74,11 +74,6 @@ public class PanelGanar extends PanelVista{
 	}
 	public void mostrarVerPuntajes(boolean b) {
 		mostrarVerPuntajes = b;
-
 		botonVerPuntajes.setVisible(mostrarVerPuntajes);
-
-		System.out.println("llegue");
-
-		System.out.println(b);
 	}
 }
