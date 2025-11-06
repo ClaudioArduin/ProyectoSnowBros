@@ -13,6 +13,9 @@ public class EstrategiaCalabaza extends EstrategiaDeMovimiento {
     private static final int TIEMPO_PARA_SPAWN = 300;
     private static final int LIMITE_SUPERIOR_PANTALLA = 0;
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+    private static final int CAMINANDO_DERECHA = 2;
+
     private int dirX = 0;
     private int dirY = 0;
     @Override
@@ -24,6 +27,7 @@ public class EstrategiaCalabaza extends EstrategiaDeMovimiento {
             dirY = random.nextInt(3) - 1; // -1, 0, o 1
             contadorMovimiento = 0;
         }
+        enemigo.setEstadoVisual((dirX<1)?CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
         int proxY=enemigo.getY() + dirY * 1;
         if(proxY<LIMITE_INFERIOR_PANTALLA&&proxY>LIMITE_SUPERIOR_PANTALLA){
             enemigo.setY(proxY);

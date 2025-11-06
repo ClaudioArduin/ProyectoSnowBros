@@ -6,8 +6,7 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Calabaza extends Enemigo{
-	private static final int CAMINANDO_DERECHA = 2;
-	private static final int CAMINANDO_IZQUIERDA = 1;
+	
 	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
 		estrategiaOriginal = new EstrategiaCalabaza();
@@ -22,7 +21,6 @@ public class Calabaza extends Enemigo{
 	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
-		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
 	public void setImpactosDeNieve() {
