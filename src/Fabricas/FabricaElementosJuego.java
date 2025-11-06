@@ -4,8 +4,7 @@ import Personajes.*;
 import Plataforma.*;
 import PowerUps.*;
 import Estrategias.EstrategiaBasicaDeMovimientoCaida;
-import Estrategias.EstrategiaCalabaza;
-import Estrategias.EstrategiaFantasma;
+import Estrategias.EstrategiaFlotante;
 import Obstaculos.*;
 import Proyectil.*;
 
@@ -41,12 +40,12 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaCalabaza());
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaFlotante());
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
-		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFantasma());
+		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFlotante());
 		return nuevoFantasma;
 	}
 	
@@ -83,6 +82,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public Pared crearPared(int x, int y) {
 		Pared nuevaPared = new Pared(x, y, 20, 800, fabricaDeRoperos.crearRoperoPared());
 		return nuevaPared;
+	}
+
+	public SensorBordePlataforma crearSensorBordePlataforma(int x, int y) {
+		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		return nuevoSensor;
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {

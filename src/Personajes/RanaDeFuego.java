@@ -55,6 +55,10 @@ public class RanaDeFuego extends Enemigo {
 		}
 	}
 	
+	public void setChocarConSensor(){
+		estrategiaActual.chocarConSensor(this);
+	}
+
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		if(miEstilo.getEstadoActual()==1) {

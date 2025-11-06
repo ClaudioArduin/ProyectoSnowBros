@@ -21,6 +21,10 @@ public class TrollRojo extends Enemigo {
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}
 	
+	public void setChocarConSensor(){
+		estrategiaActual.chocarConSensor(this);
+	}
+	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);

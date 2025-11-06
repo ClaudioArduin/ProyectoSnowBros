@@ -1,7 +1,8 @@
 package Personajes;
 
-import Estrategias.EstrategiaCalabaza;
+import Estrategias.EstrategiaFlotante;
 import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaFlotante;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -9,7 +10,7 @@ public class Calabaza extends Enemigo{
 	
 	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
-		estrategiaOriginal = new EstrategiaCalabaza();
+		estrategiaOriginal = new EstrategiaFlotante();
 	}
 	
 	public void mover() {

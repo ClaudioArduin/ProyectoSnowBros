@@ -5,12 +5,10 @@ import java.util.Random;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaCalabaza extends EstrategiaDeMovimiento {
+public class EstrategiaFlotante extends EstrategiaDeMovimiento {
     private Random random = new Random();
     private int contadorMovimiento = 0;
-    private int contadorSpawn = 0;
     private static final int TIEMPO_PARA_NUEVO_MOVIMIENTO = 60;
-    private static final int TIEMPO_PARA_SPAWN = 300;
     private static final int LIMITE_SUPERIOR_PANTALLA = 0;
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
 	private static final int CAMINANDO_IZQUIERDA = 1;
@@ -33,11 +31,6 @@ public class EstrategiaCalabaza extends EstrategiaDeMovimiento {
             enemigo.setY(proxY);
         }
         enemigo.setX(enemigo.getX() + dirX * 1);
-        contadorSpawn++;
-        if (contadorSpawn >= TIEMPO_PARA_SPAWN) {
-            //enemigo.generarFantasma();
-            contadorSpawn = 0;
-        }
     }
 
     @Override

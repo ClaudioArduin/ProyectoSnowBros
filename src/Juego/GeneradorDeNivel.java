@@ -123,6 +123,13 @@ public class GeneradorDeNivel {
                 	paredDestructible.setNivel(nuevoNivel);
                 	paredDestructible.setJuego(j);
                 	break;
+
+                case "SENSOR_BORDEPLATAFORMA": 
+                	SensorBordePlataforma sensorBordePlataforma = fabricaDeElementos.crearSensorBordePlataforma(x, y);
+                	nuevoNivel.agregarElemento(sensorBordePlataforma);
+                	sensorBordePlataforma.setNivel(nuevoNivel);
+                	sensorBordePlataforma.setJuego(j);
+                	break;
             
                 	
                 case "TRAMPA": 
