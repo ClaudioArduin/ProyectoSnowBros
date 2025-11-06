@@ -167,7 +167,7 @@ public class Juego implements ControladorJuego{
 		if (nivelActual.getNumeroDeNivel() == 1){
 	  		generarNivelDos();
 		}else{ 
-			boolean mostrar =modoActual.agregarAlRanking(getNombre(), getPuntaje());
+			boolean mostrar = modoActual.agregarAlRanking(getNombre(), getPuntaje());
 			controladorGrafica.mostrarPanelGanar(mostrar); 
 		}
 	}

@@ -164,6 +164,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         panelNivel.setVisible(false);
         panelGameOver.setVisible(false);
         panelGanar.setVisible(true);
+        panelGanar.mostrarVerPuntajes(b);
         panelGanar.reproducirSonidoPanel();
         refrescar();
 		
