@@ -17,15 +17,10 @@ public class DisparoBomba extends Proyectil{
 	}
 
 	@Override
-	public void mover() {
-		// TODO Auto-generated method stub
-		
-	}
+	public void mover() {}
 
 	@Override
-	public void notificarObserver() {
-		
-	}
+	public void notificarObserver() {}
 
 	@Override
 	public void visitar(Bro b) {
@@ -37,19 +32,14 @@ public class DisparoBomba extends Proyectil{
 
 	@Override
 	public void visitar(TrollAmarillo b) {}
-
 	@Override
 	public void visitar(TrollRojo b) {}
-
 	@Override
 	public void visitar(Calabaza b) {}
-
 	@Override
 	public void visitar(RanaDeFuego b) {}
-
 	@Override
 	public void visitar(Fantasma b) {}
-
 	@Override
 	public void visitar(Jefe b) {}
 

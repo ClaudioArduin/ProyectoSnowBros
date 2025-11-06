@@ -6,24 +6,23 @@ import Juego.ModoDeJuego;
 import Juego.Sonido;
 
 public class Bro extends Personaje {
-    protected int velocidadX;
-    protected float velocidadY;
+	
     protected InfoJugador miInformacion;
     protected int danio = 200;
 
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;
     protected boolean saltando;
-    protected static final float GRAVEDAD = 2.8f;     // fuerza de gravedad
-    protected static final float IMPULSO_SALTO = -30; // velocidad hacia arriba
-    protected  int VELOCIDAD_MOV = 8;     // velocidad horizontal
+    protected static final int GRAVEDAD = 3;     
+    protected static final int IMPULSO_SALTO = -32; 
+    protected  int VELOCIDAD_MOV = 8;    
     
     //atributos agregados para que ande power up azul
     protected int velocidadOriginal;
     protected boolean efectoVelocidadActivo;
-    protected float tiempoRestanteEfectoVelocidad; // Tiempo en segundos
-    protected int velocidadTemporalAgregada = 0; // Valor a restaurar
-    //atributos agregados para que ande power up verde
+    protected float tiempoRestanteEfectoVelocidad; 
+    protected int velocidadTemporalAgregada = 0; 
+    //atributos agregados para que ande power up rojo
     protected boolean efectoDanioActivo = false;
     protected float tiempoRestanteEfectoDanio;
     protected int danioTemporalAgregado;
@@ -31,9 +30,6 @@ public class Bro extends Personaje {
     protected Sonido sonidoSalto;
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
-        this.velocidadY = 0;
-        this.miEstilo=ropero;
-        this.enSuelo = false;
         miInformacion = new InfoJugador();
         efectoVelocidadActivo=false;
         tiempoRestanteEfectoVelocidad=0;
@@ -47,8 +43,6 @@ public class Bro extends Personaje {
         if (efectoVelocidadActivo) {
             tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
             if (tiempoRestanteEfectoVelocidad <= 0) {
-                // Restaurar la velocidad original
-                //VELOCIDAD_MOV = velocidadOriginal; 
                 VELOCIDAD_MOV-=velocidadTemporalAgregada;
                 // Limpiar variables de control
                 efectoVelocidadActivo = false;
@@ -114,17 +108,16 @@ public class Bro extends Personaje {
     
     public void setVida(int v) {miInformacion.setVida(v);}
     
-    public void setInfoJugador(InfoJugador info) { miInformacion = info; }
+    public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
     public void aumentarDanio(int d) {danio += d;}
     
     public void disminuirDanio(int d) {danio -= d;}
     
-    //geters
+    public void setNombre(String nombre) {miInformacion.setNombre(nombre);}
     
-    public float getVelocidadBroY() {
-    	return velocidadY;
-    }
+    //geters
+
     public int getPuntaje() {return miInformacion.getPuntaje();}
     //getters
     public int getVelocidad() {return VELOCIDAD_MOV;}
@@ -134,7 +127,9 @@ public class Bro extends Personaje {
     public int getVida() {return miInformacion.getVidas();}
 
 	public int getDireccion() {return ultimaDireccion;}
-    //velocidades
+	
+	public String getNombre() {return miInformacion.getNombre();}
+    //velocidades 
     public void disminuirVida() {miInformacion.restarVida();}
     
     public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
@@ -162,12 +157,7 @@ public class Bro extends Personaje {
 
         } else {
             velocidadX = 0;
-            if(ultimaDireccion == 1) {
-            	miEstilo.setEstadoActual(4);
-            }
-            else {
-            	miEstilo.setEstadoActual(0);
-            }
+            miEstilo.setEstadoActual((ultimaDireccion == 1) ? 4 : 0);
 
         }
 
@@ -178,12 +168,7 @@ public class Bro extends Personaje {
             velocidadY = IMPULSO_SALTO;
             enSuelo = false;
             sonidoSalto.reproducir();
-            if(ultimaDireccion==1) {
-            	miEstilo.setEstadoActual(9);
-            }
-            else {
-            	miEstilo.setEstadoActual(8);
-            }
+             
 
         }
 
@@ -204,15 +189,12 @@ public class Bro extends Personaje {
             velocidadY += GRAVEDAD;
             if (velocidadY > 15) velocidadY = 15;
             y += velocidadY;
-            if(ultimaDireccion==1) {
-            	miEstilo.setEstadoActual(9);
-            }
-            else {
-            	miEstilo.setEstadoActual(8);
-            }
-
+            miEstilo.setEstadoActual((ultimaDireccion == 1) ? 9 : 8);
         }
     }
+    
+    
+    
     //visitor
     public void aceptar(Visitor c) {
         c.visitar(this);
@@ -230,27 +212,11 @@ public class Bro extends Personaje {
     @Override 
     public void visitar(Fantasma b) {}
     @Override
-    public void setEstadoVisual(int i) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
-    }
-
+    public void setEstadoVisual(int i) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Jefe b) {}
 
 	public void disparar() {
-		miEstilo.setEstadoActual(13);
-		
+		miEstilo.setEstadoActual(13);	
 	}
-	public String getNombre() {
-		return miInformacion.getNombre();
-		
-	}
-	public void setNombre(String nombre) {
-		miInformacion.setNombre(nombre);
-	} 
-
 }

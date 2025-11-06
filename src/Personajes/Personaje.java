@@ -14,29 +14,21 @@ public abstract class Personaje extends ElementoJuego implements Visitor,Visitab
 	public Personaje(int x, int y, int alto, int ancho, Ropero ropero) {
 		super(x, y, alto, ancho, ropero);
 		enSuelo=false;
-		// TODO Auto-generated constructor stub
 	}
 
     public abstract void setEstadoVisual(int i);
 	
-    public int getVelocidadX() {
-    	return velocidadX;
-    }
-    public int getVelocidadY() {
-    	return velocidadY;
-    }
+    public int getVelocidadX() {return velocidadX;}
+    
+    public int getVelocidadY() {return velocidadY;}
+    
     public boolean estaEnSuelo() {
     	return enSuelo;
     }
     
-    public void setEnSuelo(boolean b) {
-    	enSuelo = b;
-    }
-    public void setVelocidadX(int x) {
-    	velocidadX=x;
-    }
-    public void setVelocidadY(int y) {
-    	velocidadY=y;
-    }
+    public void setEnSuelo(boolean b) {enSuelo = b;}
     
+    public void setVelocidadX(int x) {velocidadX=x;}
+    
+    public void setVelocidadY(int y) {velocidadY=y;}
 }

@@ -23,7 +23,7 @@ public class EstrategiaCongelado extends EstrategiaDeMovimiento {
             estrategiaAvalancha.setDireccion(DERECHA);    
         } else {
             estrategiaAvalancha.setDireccion(IZQUIERDA);
-        }   
+        }  
         enemigo.setEstrategiaDeMovimiento(estrategiaAvalancha);
     }
 

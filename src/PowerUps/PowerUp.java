@@ -25,9 +25,8 @@ public abstract class PowerUp extends ElementoJuego {
 		}
 	}
 	
-	public int getPuntaje() {
-		return puntaje;
-	} 
+	public int getPuntaje() {return puntaje;} 
+	
     public void reproducirSonido() {
         if (sonido != null) {
             sonido.reproducir();

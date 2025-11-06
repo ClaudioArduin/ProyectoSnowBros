@@ -16,19 +16,12 @@ public class DisparoFuego extends Proyectil{
 		super(x, y, ancho, alto, ropero, direccion);
 		tiempoDeVida=800;
 		velocidad= 8*direccion;
-		if(direccion==1) {
-			miEstilo.setEstadoActual(0);
-		}
-		else {
-			miEstilo.setEstadoActual(1);
-		}
+		miEstilo.setEstadoActual((direccion==1) ? 0 : 1);
 	}
 
 	@Override
 	public void mover() {
-		//Actualiza posicion
 		x += velocidad;
-		//resta tiempo de vida
 		tiempoDeVida-=20;
 		if(tiempoDeVida<=0) {
 			miNivel.marcarParaEliminar(this);
@@ -37,11 +30,7 @@ public class DisparoFuego extends Proyectil{
 	}
 
 	@Override
-	public void notificarObserver() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
-	}
-
+	public void notificarObserver() {}
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
@@ -53,38 +42,17 @@ public class DisparoFuego extends Proyectil{
 	}
 
 	@Override
-	public void visitar(TrollAmarillo b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(TrollAmarillo b) {}
 	@Override
-	public void visitar(TrollRojo b) {
-		// TODO Auto-generated method stub
-	}
-
+	public void visitar(TrollRojo b) {}
 	@Override
-	public void visitar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(RanaDeFuego b) {}
 	@Override
-	public void visitar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
+	public void visitar(Jefe b) {	
 	}
-
+	
 }

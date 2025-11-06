@@ -16,44 +16,31 @@ public class Pared extends Obstaculo {
 	}
 
 	@Override
-	public void visitar(Bro b) {
-		
-	}
+	public void visitar(Bro b) {}
 
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChoqueConPared();
 		
 	}
-
 	@Override
 	public void visitar(TrollRojo b) {
 		b.setChoqueConPared();
 	}
-
 	@Override
 	public void visitar(Calabaza b) {
 		b.setChoqueConPared();
 		
 	}
-
 	@Override
 	public void visitar(RanaDeFuego b) {
 		b.setChoqueConPared();
 	}
-
 	@Override
 	public void visitar(Fantasma b) {
-		b.setChoqueConPared();
-		
+		b.setChoqueConPared();	
 	}
-
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	
+	public void visitar(Jefe b) {}
 	
 }

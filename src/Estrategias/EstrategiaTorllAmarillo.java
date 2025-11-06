@@ -38,7 +38,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                 iniciarMovimientoVertical(enemigo);
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
-            enemigo.cambiarDireccion(); /
+            enemigo.cambiarDireccion(); 
             contadorCambio = 0;
             }
             int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());

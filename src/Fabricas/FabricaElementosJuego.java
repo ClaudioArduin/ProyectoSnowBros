@@ -36,7 +36,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
 		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80,3, roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80, 3, roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoRanaDeFuego;
 	}
 	

@@ -14,7 +14,6 @@ public class Fruta extends PowerUp{
 	protected int puntajeFruta=500;
 
 	public Fruta(int x, int y, int alto, int ancho, Ropero ropero, String archivoSonido) {
-		// TODO Auto-generated constructor stub
 		super(x, y, alto, ancho,ropero, "powerUp.wav");
 	}
 	public int getPuntajeFruta() {return puntajeFruta;}

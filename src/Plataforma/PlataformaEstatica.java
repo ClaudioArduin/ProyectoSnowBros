@@ -20,42 +20,27 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(Bro b) {
-		if(b.getVelocidadBroY()>=0) b.setEnSuelo(true);
+		if(b.getVelocidadY()>=0) b.setEnSuelo(true);
 	}
-
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setY(b.getY()-5);
         b.setEnSuelo(true);
 	}
-
 	@Override
 	public void visitar(TrollRojo b) {
 		b.setChocarConPlataforma();
 	}
-
 	@Override
-	public void visitar(Calabaza b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Calabaza b) {}
 	@Override
 	public void visitar(RanaDeFuego b) {
 		b.setChocarConPlataforma();
 	}
-
 	@Override
-	public void visitar(Fantasma b) {
-		// TODO Auto-generated method stub
-		
-	}
-
+	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Jefe b) {}
 
 	
 

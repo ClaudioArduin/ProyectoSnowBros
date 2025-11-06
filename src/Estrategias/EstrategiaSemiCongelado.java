@@ -13,16 +13,16 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     
     @Override
     public void mover(Enemigo enemigo) {
-        int nuevoY = enemigo.getY() ;
-        enemigo.setY(nuevoY);
-        int nuevoX = enemigo.getX() ;
-        enemigo.setX(nuevoX);
-        if(enemigo.getDireccion()==1) {
-        	PRIMER_ESTADO_CONGELACION=4;
-        }
-        else {
-        	PRIMER_ESTADO_CONGELACION = 5;
-        }
+//        int nuevoY = enemigo.getY() ;
+//        enemigo.setY(nuevoY);
+//        int nuevoX = enemigo.getX() ;
+//        enemigo.setX(nuevoX);
+//        if(enemigo.getDireccion()==1) {
+//        	PRIMER_ESTADO_CONGELACION=4;
+//        }
+//        else {
+//        	PRIMER_ESTADO_CONGELACION = 5;
+//        }
         if(impactosRecibidos==1){ 
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
         }if(impactosRecibidos==2){

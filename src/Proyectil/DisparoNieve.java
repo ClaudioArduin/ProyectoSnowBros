@@ -25,9 +25,7 @@ public class DisparoNieve extends Proyectil{
 
 	@Override
 	public void mover() {
-		//Actualiza posicion
 		x += velocidad;
-		//resta tiempo de vida
 		tiempoDeVida-=20;
 		if(tiempoDeVida<=0) {
 			miNivel.marcarParaEliminar(this);
@@ -36,11 +34,8 @@ public class DisparoNieve extends Proyectil{
 }
 
 	@Override
-	public void notificarObserver() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'notificarObserver'");
-	}
-
+	public void notificarObserver() {}
+	
 	@Override
 	public void visitar(Bro b) {}
 	@Override
@@ -70,7 +65,6 @@ public class DisparoNieve extends Proyectil{
 		miJuego.eliminarme(this);
 		
 	}
-
 	@Override
 	public void visitar(Fantasma b) {
 		b.setImpactosDeNieve();
@@ -78,11 +72,7 @@ public class DisparoNieve extends Proyectil{
 		miJuego.eliminarme(this);
 		
 	}
-
 	@Override
-	public void visitar(Jefe b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Jefe b) {}
 
 }

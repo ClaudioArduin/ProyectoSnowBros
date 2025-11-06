@@ -23,8 +23,7 @@ public class Clasico extends ModoDeJuego {
 
 	@Override
 	public boolean agregarAlRanking(String nombre, int puntaje) {
-		return rankingClasico.agregarPuntaje(nombre, puntaje);
-		
+		return rankingClasico.agregarPuntaje(nombre, puntaje);	
 	}
 
 	@Override

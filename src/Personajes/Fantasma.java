@@ -10,23 +10,13 @@ public class Fantasma extends Enemigo {
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	public Fantasma(int x, int y, int ancho, int alto, int vI, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaFantasma, estrategiaActual);
-		this.estrategiaActual=estrategiaActual;
 		estrategiaOriginal = new EstrategiaCalabaza();
 	}
 
 	@Override
-	public  void setEstadoVisual(int estadoVisual) {
-		miEstilo.setEstadoActual(estadoVisual);
-	}
-
+	public  void setEstadoVisual(int estadoVisual) {miEstilo.setEstadoActual(estadoVisual);}
 	
-	public void setX(int x) {
-		this.x =x;
-	}
-	
-	public void setY(int y) {
-		this.y =y;
-	}
+	public void setImpactosDeNieve() {estrategiaActual.recibirImpactoDeNieve(this);}
 	
 	public void mover() {
 		estrategiaActual.mover(this);
@@ -34,17 +24,9 @@ public class Fantasma extends Enemigo {
 	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
-		if(miEstilo.getEstadoActual()==1) {
-			miEstilo.setEstadoActual(CAMINANDO_DERECHA);
-		}
-		else {
-			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
-		}
+		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
-	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
-	}
 	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);
@@ -55,7 +37,6 @@ public class Fantasma extends Enemigo {
 		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
-
 
 	@Override
 	public void visitar(TrollAmarillo b) {}

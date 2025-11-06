@@ -11,9 +11,6 @@ import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
-//Detiene temporalmente a todos los enemigos en pantalla. Se genera al azar al eliminar
-//enemigos o al completar un nivel. El jugador al colisionar con él recibe el efecto
-//temporal. Desaparece después de un tiempo en pantalla si no se recoge.
 public class Verde extends PowerUp{
 
 	public Verde(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido) {
@@ -35,23 +32,16 @@ public class Verde extends PowerUp{
 		}*/
 		 if (!eliminado) {
 		        eliminado = true;
-
-		        // Aplicar el efecto: congelar enemigos temporalmente
 		        for (Enemigo e : miNivel.getMisEnemigos()) {
-		            e.detenerTemporalmente(tiempoEfecto); // ahora cada enemigo controla su tiempo
+		            e.detenerTemporalmente(tiempoEfecto); 
 		        }
-
-		        // Sumar puntaje y actualizar interfaz
 		        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
 		        miJuego.setPuntaje(b.getPuntaje());
-
-		        // Eliminar el power-up del mapa
 		        miNivel.marcarParaEliminar(this);
 		        miJuego.eliminarme(this);
 		    }
 	}
-		
-	
+			
 	@Override
 	public void visitar(TrollAmarillo b) {}
 	@Override

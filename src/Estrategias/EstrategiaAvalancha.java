@@ -41,9 +41,9 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
         // No hacer nada, la avalancha no se ve afectada por Bros
     }
     
-    public void recibirChoqueEnemigo(Enemigo enemigoEnBola,Enemigo enemigo){
-        enemigo.eliminarme();
-        enemigoEnBola.eliminarme();
+    public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {
+    	bola.eliminarme();
+    	enemigo.eliminarme();
     }
     
     public void chocarConPlataforma(Enemigo enemigo) {

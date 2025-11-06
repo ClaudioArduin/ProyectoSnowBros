@@ -21,10 +21,9 @@ public class GeneradorDePowerUpConEnemigo {
 	}
 	
     public void intentarGenerarPowerUp(int x, int y) {
-        // Probabilidad de aparición global (por ejemplo 15%)
-        double probabilidad = 0.15;
+        float probabilidad = 0.15f;
  
-        if (random.nextDouble() < probabilidad) {
+        if (random.nextFloat() < probabilidad) {
         	PowerUp powerUp = generarPowerUpRandom(x, y);
         	powerUp.setJuego(juego);
         	powerUp.setNivel(miNivel);
@@ -33,7 +32,7 @@ public class GeneradorDePowerUpConEnemigo {
     }
 
     private PowerUp generarPowerUpRandom(int x, int y) {
-        int tipo = random.nextInt(3); // tres tipos distintos por ahora
+        int tipo = random.nextInt(3);
  
         switch (tipo) { 
             case 0: return miFabrica.crearPowerUpAzul(x, y, null); 

@@ -1,10 +1,9 @@
 package Personajes;
 
-import Estrategias.EstrategiaBasicaDeMovimientoCaida;
+
 import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
 import Estrategias.EstrategiaDetenerseADisparar;
-import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.ParedDestructible;
@@ -27,16 +26,9 @@ public class RanaDeFuego extends Enemigo {
 	
 	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
-		this.estrategiaActual=estrategiaActual;
-		velocidadInicial=3;
+		velocidadInicial=vI;
 		estrategiaOriginal= new EstrategiaBasicaDeMovimientoLateral();
 	}
-
-	@Override
-	public void setEstadoVisual(int estadoVisual) {
-		miEstilo.setEstadoActual(estadoVisual);
-	}
-	
 	
 	public void mover() {
 		if(!congelado) {
@@ -66,26 +58,24 @@ public class RanaDeFuego extends Enemigo {
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		if(miEstilo.getEstadoActual()==1) {
-		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
-		}
-		else {
-			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
+		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 		}
 	}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {
-		estrategiaActual.recibirGolpeParedDestructible(pared, this);
+	@Override
+	public void setEstadoVisual(int estadoVisual) {
+		miEstilo.setEstadoActual(estadoVisual);
 	}
+	
+	public void setContadorCiclos() {contadorCiclos=150;}
+	
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
 		if(!congelado) {	
 			congelado=true;
 		}
-	}
-
-	public void setContadorCiclos() {
-		contadorCiclos=150;
 	}
 	
 	@Override
@@ -113,7 +103,6 @@ public class RanaDeFuego extends Enemigo {
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-
 
 	public void disparar() {
 		miJuego.disparar(this);

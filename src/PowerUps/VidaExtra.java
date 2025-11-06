@@ -17,7 +17,6 @@ public class VidaExtra extends PowerUp{
 	}
 	@Override
 	public void visitar(Bro b) {
-		// TODO Auto-generated method stub
 		if(!eliminado) {
 			reproducirSonido();
 			b.setVida(b.getVida()+1);

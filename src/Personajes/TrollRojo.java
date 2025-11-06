@@ -12,39 +12,21 @@ public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoTrollRojo, estrategiaActual);
-		this.estrategiaActual=estrategiaActual;
 		estrategiaOriginal = new EstrategiaBasicaDeMovimientoLateral();
-	}
-	
-	public void setEstadoVisual(int estadoVisual){
-		miEstilo.setEstadoActual(estadoVisual);
-	}
-	
-	public void setX(int x) {
-		this.x =x;
-	}
-	
-	public void setY(int y) {
-		this.y =y;
 	}
 	
 	public void mover() {
   		estrategiaActual.mover(this);
 	}
 	
+	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}
+	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
-		if(miEstilo.getEstadoActual()==1) {
-		miEstilo.setEstadoActual(CAMINANDO_DERECHA);
-		}
-		else {
-			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
-		}
+		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {
-		estrategiaActual.recibirGolpeParedDestructible(pared, this);
-	}
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
@@ -63,14 +45,12 @@ public class TrollRojo extends Enemigo {
 		System.out.println(estrategiaActual);
 		miJuego.setVida(b.getVida());
 	}
-	
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChoqueEntreEnemigo(this,b);
 	}
 	@Override
 	public void visitar(TrollRojo b) {
-		b.setChoqueEntreEnemigo(this,b);
 	}
 	@Override
 	public void visitar(Calabaza b) {

@@ -10,35 +10,19 @@ public class Calabaza extends Enemigo{
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
-		this.estrategiaActual=estrategiaActual;
 		estrategiaOriginal = new EstrategiaCalabaza();
-	}
-	@Override
-	public void setEstadoVisual(int estadoVisual) {
-		miEstilo.setEstadoActual(estadoVisual);
-	}
-
-	
-	public void setX(int x) {
-		this.x =x;
-	}
-	
-	public void setY(int y) {
-		this.y =y;
 	}
 	
 	public void mover() {
 		estrategiaActual.mover(this);
 	}
 	
+	@Override
+	public void setEstadoVisual(int estadoVisual) {miEstilo.setEstadoActual(estadoVisual);}
+	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
-		if(miEstilo.getEstadoActual()==1) {
-			miEstilo.setEstadoActual(CAMINANDO_DERECHA);
-		}
-		else {
-			miEstilo.setEstadoActual(CAMINANDO_IZQUIERDA);
-		}
+		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
 	public void setImpactosDeNieve() {
@@ -54,7 +38,6 @@ public class Calabaza extends Enemigo{
 		estrategiaActual.recibirColisionConBro(this,b);
 		miJuego.setVida(b.getVida());
 	}
-
 	@Override
 	public void visitar(TrollAmarillo b) {}
 	@Override
