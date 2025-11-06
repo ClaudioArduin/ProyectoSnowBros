@@ -19,6 +19,8 @@ public class Nivel {
 	protected HiloParaBro hiloBro;
 	protected Juego miJuego;
 	protected int numeroDeNivel;
+	protected int cantIntangibles;
+	protected int tiempoHastaCalabaza;
 	
 	public Nivel(Juego j) {
 		miJuego = j;
@@ -29,6 +31,7 @@ public class Nivel {
 		moviblesPendientes = new LinkedList<Movible>();
 		paraEliminar = new LinkedList<ElementoJuego>();
 		hiloBro = new HiloParaBro();
+		tiempoHastaCalabaza=5000;
 	}
 	
 	public void repintarPanel() { 
@@ -205,6 +208,7 @@ public class Nivel {
 	
 	public void actualizar(float tiempoTranscurrido) {
 		bro.actualizar(tiempoTranscurrido);
+		tiempoHastaCalabaza-=tiempoTranscurrido;
 		LinkedList<Enemigo> enemigos = misEnemigos;
 		for (Enemigo e : misEnemigos) {
 	        e.actualizar(tiempoTranscurrido);
@@ -213,6 +217,9 @@ public class Nivel {
 		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
+		}
+		if(tiempoHastaCalabaza==0) {
+			miJuego.generarCalabaza();
 		}
 	}
 

@@ -6,9 +6,12 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.LinkedList;
+import java.util.Random;
+
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import Personajes.Calabaza;
 import Personajes.Enemigo;
 import Personajes.InfoJugador;
 import PowerUps.GeneradorRandomPowerUp;
@@ -214,6 +217,13 @@ public class Juego implements ControladorJuego{
 	@Override
 	public void setNombre(String nombre) {
 		nivelActual.setNombre(nombre);
+		
+	}
+
+	public void generarCalabaza() {
+		Random random = new Random();
+		Calabaza  c = miFabrica.crearCalabaza(random.nextInt(100, 700), random.nextInt(100, 600));
+		nivelActual.agregarMovible(c);
 		
 	}
 
