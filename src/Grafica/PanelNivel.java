@@ -114,29 +114,33 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	protected void paintComponent(Graphics g) { 
-		if(!primerCiclo) {
-			super.paintComponent(g);
-			//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
+		try {
+			if(!primerCiclo) {
+				super.paintComponent(g);
+				//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
+				
+				if(this.imagenFondoNivel !=null) {
+					g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+				}
+				for (ElementoLogico elemento : elementosADibujar) {
+				    if (elemento == null) {
+				        System.err.println("⚠️ elemento nulo en elementosADibujar");
+				        continue;
+				    }
+				    if (elemento.getRopero() == null) {
+				        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
+				        continue;
+				    }
+				    Image spriteActual = elemento.getRopero().getRutaImagenActual();
+				    if (spriteActual != null) {
+				        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+				    }
+				}
+			}
+			primerCiclo=false;
+		} catch ( java.util.ConcurrentModificationException w) {
 			
-			if(this.imagenFondoNivel !=null) {
-				g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
-			}
-			for (ElementoLogico elemento : elementosADibujar) {
-			    if (elemento == null) {
-			        System.err.println("⚠️ elemento nulo en elementosADibujar");
-			        continue;
-			    }
-			    if (elemento.getRopero() == null) {
-			        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
-			        continue;
-			    }
-			    Image spriteActual = elemento.getRopero().getRutaImagenActual();
-			    if (spriteActual != null) {
-			        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
-			    }
-			}
 		}
-		primerCiclo=false;
 	}
 	
 	private class FontLoader {
