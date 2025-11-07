@@ -27,6 +27,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected JLabel labelVida;
 	protected Image imagenFondoNivel;
 	protected JPanel panelInfo;
+	protected boolean primerCiclo=true;
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
 	protected LinkedList<ElementoLogico> elementosADibujar;
 	
@@ -113,26 +114,29 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	protected void paintComponent(Graphics g) { 
-		super.paintComponent(g);
-		//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
-		
-		if(this.imagenFondoNivel !=null) {
-			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+		if(!primerCiclo) {
+			super.paintComponent(g);
+			//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
+			
+			if(this.imagenFondoNivel !=null) {
+				g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+			}
+			for (ElementoLogico elemento : elementosADibujar) {
+			    if (elemento == null) {
+			        System.err.println("⚠️ elemento nulo en elementosADibujar");
+			        continue;
+			    }
+			    if (elemento.getRopero() == null) {
+			        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
+			        continue;
+			    }
+			    Image spriteActual = elemento.getRopero().getRutaImagenActual();
+			    if (spriteActual != null) {
+			        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+			    }
+			}
 		}
-		for (ElementoLogico elemento : elementosADibujar) {
-		    if (elemento == null) {
-		        System.err.println("⚠️ elemento nulo en elementosADibujar");
-		        continue;
-		    }
-		    if (elemento.getRopero() == null) {
-		        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
-		        continue;
-		    }
-		    Image spriteActual = elemento.getRopero().getRutaImagenActual();
-		    if (spriteActual != null) {
-		        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
-		    }
-		}
+		primerCiclo=false;
 	}
 	
 	private class FontLoader {
@@ -162,5 +166,6 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	public void limpiarElementos() {
 	    elementosADibujar.clear();
+	    primerCiclo=true;
 	}
 }

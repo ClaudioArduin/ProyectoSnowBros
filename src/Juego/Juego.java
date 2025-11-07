@@ -51,18 +51,20 @@ public class Juego implements ControladorJuego{
 	}
 
 	public void generarNivelDos() {
+		nivelActual.pararHilo();
+		nivelActual=null;
 		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel2(miFabrica, this);
 		registrarObservers();
 		registrarBro();
 		setInformacionABro(miInfo);
-		nivelActual.iniciarHilos();
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
 		modoActual.setJuego(this);
 		modoActual.activarJuego();
 		modoActual.setRankings();
+		nivelActual.iniciarHilos();
 	}
 	
 	public void registrarObservers() {
