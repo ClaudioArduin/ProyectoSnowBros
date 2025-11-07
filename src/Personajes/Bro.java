@@ -2,6 +2,8 @@ package Personajes;
 
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.Pared;
+import Obstaculos.ParedDestructible;
 import Juego.ModoDeJuego;
 import Juego.Sonido;
 
@@ -104,9 +106,15 @@ public class Bro extends Personaje {
     }
     public void setModoJuego(ModoDeJuego modo) {miInformacion.setModoJuego(modo);}
     
-    public void setPuntaje(int p) {miInformacion.setPuntaje(p);}
+    public void aumentarPuntaje(int p) {
+    	miInformacion.aumentarPuntaje(p);
+    	miJuego.setPuntaje(getPuntaje());
+    }
     
-    public void setVida(int v) {miInformacion.setVida(v);}
+    public void setVida(int v) {
+    	miInformacion.setVida(v);
+    	miJuego.setVida(getVida());
+    }
     
     public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
@@ -173,7 +181,7 @@ public class Bro extends Personaje {
         }
 
         x += velocidadX;
-
+ 
         //Salto
         if (saltando && enSuelo) {
             velocidadY = IMPULSO_SALTO;
@@ -204,18 +212,18 @@ public class Bro extends Personaje {
         }
     }
     
-    public void setChoqueConPared() {
-        velocidadX = 0;
+    public void setChoqueConPared(Pared pared) {
+    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
+        velocidadX = 0; 
         movimientoDerecha = false;
-        movimientoIzquierda = false;
-        miEstilo.setEstadoActual((ultimaDireccion == 1) ? 4 : 0);
-
-        // Corrección mínima de posición para evitar que quede dentro de la pared
-        if (ultimaDireccion == 1) {
-            x -= 10; // se empuja un poco hacia atrás si venía de la derecha
-        } else if (ultimaDireccion == -1) {
-            x += 10; // se empuja hacia adelante si venía de la izquierda
-        }
+        movimientoIzquierda = false;      
+    }
+    
+    public void setChoqueConParedDestructible(ParedDestructible pared) {
+    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
+        velocidadX = 0; 
+        movimientoDerecha = false;
+        movimientoIzquierda = false;       
     }
     
     //visitor

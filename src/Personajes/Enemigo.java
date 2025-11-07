@@ -64,7 +64,8 @@ public abstract class Enemigo extends Personaje{
 	    }
 	}
 
-	public void eliminarme(){	
+	public void eliminarme(){
+		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
@@ -78,6 +79,8 @@ public abstract class Enemigo extends Personaje{
 	public int getVelocidadInicial() {
 		return velocidadInicial;
 	}
+	
+	public void darPuntaje() {}
 	
 
 }

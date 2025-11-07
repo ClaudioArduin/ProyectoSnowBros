@@ -13,15 +13,15 @@ import Personajes.TrollRojo;
 
 public class Rojo extends PowerUp{
 
-	public Rojo(int x, int y,int alto, int ancho, Ropero ropero, String archivoSonido) {
-		super(x, y, alto, ancho, ropero, "powerUp.wav");
+	public Rojo(int x, int y,int alto, int ancho, Ropero ropero, String archivoSonido, int p) {
+		super(x, y, alto, ancho, ropero, "powerUp.wav", p);
 	}
 
 	@Override
 	public void visitar(Bro b) {
 			reproducirSonido();
-	        b.aplicarEfectoDanioTemporal(100, tiempoEfecto); // efecto temporal
-	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+	        b.aplicarEfectoDanioTemporal(100, tiempoEfecto);
+	        b.aumentarPuntaje(puntaje);
 	        miJuego.setPuntaje(b.getPuntaje());
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);

@@ -72,6 +72,10 @@ public class TrollAmarillo extends Enemigo {
 		}
 	}
 	
+	public void darPuntaje() {
+		miNivel.darPuntaje(300);
+	}
+	
 	public void aceptar(Visitor c) {
 		c.visitar(this);
 	}

@@ -223,6 +223,7 @@ public class Nivel {
 		moviblesPendientes.clear();
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
+
 	}
 	
 	public void aumentarCantIntangibles() {
@@ -240,5 +241,9 @@ public class Nivel {
 	public void setInformacionABro(InfoJugador miInfo) {
 		bro.setInfoJugador(miInfo);
 		
+	}
+	
+	public void darPuntaje(int puntaje) {
+		bro.aumentarPuntaje(puntaje);
 	}
 }

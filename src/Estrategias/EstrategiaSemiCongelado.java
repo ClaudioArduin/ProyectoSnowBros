@@ -32,7 +32,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
             }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
         	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
-            enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado());
+            enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado(enemigo));
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){

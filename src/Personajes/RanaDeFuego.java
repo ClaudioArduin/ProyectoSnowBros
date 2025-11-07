@@ -88,6 +88,10 @@ public class RanaDeFuego extends Enemigo {
 		}
 	}
 	
+	public void darPuntaje() {
+		miNivel.darPuntaje(150);
+	}
+	
 	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);

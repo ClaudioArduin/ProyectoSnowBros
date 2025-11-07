@@ -4,6 +4,10 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public class EstrategiaCongelado extends EstrategiaDeMovimiento {
+	
+	public EstrategiaCongelado(Enemigo e){
+		e.darPuntaje();
+	}
 
     @Override
     public void mover(Enemigo enemigo) {

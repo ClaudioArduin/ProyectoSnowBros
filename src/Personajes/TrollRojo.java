@@ -43,6 +43,10 @@ public class TrollRojo extends Enemigo {
 		}
 	}
 	
+	public void darPuntaje() {
+		miNivel.darPuntaje(150);
+	}
+	
 	public void aceptar(Visitor c) {
 		c.visitar(this);
 	}

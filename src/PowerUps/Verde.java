@@ -13,8 +13,8 @@ import Personajes.TrollRojo;
 
 public class Verde extends PowerUp{
 
-	public Verde(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido) {
-		super(x, y, alto, ancho, ropero,"powerUp.wav");
+	public Verde(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido, int p) {
+		super(x, y, alto, ancho, ropero,"powerUp.wav", p);
 	}
 
 	@Override
@@ -24,7 +24,7 @@ public class Verde extends PowerUp{
 		        for (Enemigo e : miNivel.getMisEnemigos()) {
 		            e.detenerTemporalmente(tiempoEfecto); 
 		        }
-		        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+		        b.setPuntaje(puntaje);
 		        miJuego.setPuntaje(b.getPuntaje());
 		        miNivel.marcarParaEliminar(this);
 		        miJuego.eliminarme(this);

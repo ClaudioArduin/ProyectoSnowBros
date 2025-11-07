@@ -21,7 +21,7 @@ public void eliminarme(){
 	}
 
 	@Override
-	public void visitar(Bro b) {}
+	public void visitar(Bro b) {b.setChoqueConParedDestructible(this);}
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChoqueConParedDestructible(this);
