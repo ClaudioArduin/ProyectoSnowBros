@@ -127,6 +127,13 @@ public class GeneradorDeNivel {
                 	pared.setNivel(nuevoNivel);
                 	pared.setJuego(j);
                 	break;
+
+                case "PARED_PLATAFORMA": 
+                	Pared paredPlataforna= fabricaDeElementos.crearParedDePlataforma(x, y);
+                	nuevoNivel.agregarElemento(paredPlataforna);
+                	paredPlataforna.setNivel(nuevoNivel);
+                	paredPlataforna.setJuego(j);
+                	break;
                 	
                 case "PARED_DESTRUCTIBLE": 
                 	ParedDestructible paredDestructible = fabricaDeElementos.crearParedDestructible(x, y);

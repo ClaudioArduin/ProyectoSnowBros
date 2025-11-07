@@ -155,12 +155,25 @@ public class FabricaRopero {
 		}
 		return new Ropero(cache, 0);
 	}
+	public Ropero crearRoperoParedPlataforma() {
+		Map<Integer, Image> cache = new HashMap<Integer, Image>();
+		Map<Integer, String> retornar = new HashMap<Integer, String>();
+
+		retornar.put(0, rutaCarpeta+"/Estructuras/pared.png");
+		
+		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
+			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
+			Image im = imagen.getScaledInstance(1, 1, Image.SCALE_SMOOTH);
+			cache.put(entry.getKey(), im);
+		}
+		return new Ropero(cache, 0);
+	}
 
 	public Ropero crearRoperoSensor() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 
-		retornar.put(0, rutaCarpeta+"/Estructuras/sensor.png");
+		retornar.put(0, rutaCarpeta+"/Estructuras/pared.png");
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

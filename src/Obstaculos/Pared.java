@@ -14,6 +14,7 @@ public class Pared extends Obstaculo {
 	public Pared(int x, int y, int ancho, int alto, Ropero roperoParaPared) {
 		super(x, y, alto, ancho, roperoParaPared);
 	}
+	
 
 	@Override
 	public void visitar(Bro b) {}

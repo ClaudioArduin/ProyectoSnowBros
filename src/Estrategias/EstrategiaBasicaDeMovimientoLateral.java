@@ -60,15 +60,18 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 		}
     }
     public void chocarConSensor(Enemigo enemigo) {
-		Random randomSalirDePlataforma = new Random();
-        int decision = randomSalirDePlataforma.nextInt(100);
-        if(decision<=75){
-            enemigo.cambiarDireccion();
-        }
-        if(enemigo.getDireccion()==1) {
-            enemigo.setX(enemigo.getX()+15);
-        }else{
-             enemigo.setX(enemigo.getX()-15);
+        if(enemigo.estaEnSuelo()){
+            Random randomSalirDePlataforma = new Random();
+            int decision = randomSalirDePlataforma.nextInt(100);
+            if(decision<=75){
+                enemigo.cambiarDireccion();
+            }
+            if(enemigo.getDireccion()==1) {
+                enemigo.setX(enemigo.getX()+1);
+            }else{
+                 enemigo.setX(enemigo.getX()-1);
+            }
+            enemigo.setEnSuelo(false);
         }
 	}
     

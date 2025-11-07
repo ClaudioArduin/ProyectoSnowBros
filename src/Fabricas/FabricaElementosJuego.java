@@ -83,6 +83,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Pared nuevaPared = new Pared(x, y, 20, 800, fabricaDeRoperos.crearRoperoPared());
 		return nuevaPared;
 	}
+	public Pared crearParedDePlataforma(int x, int y) {
+		Pared nuevaPared = new Pared(x, y, 1, 1, fabricaDeRoperos.crearRoperoParedPlataforma());
+		return nuevaPared;
+	}
 
 	public SensorBordePlataforma crearSensorBordePlataforma(int x, int y) {
 		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
