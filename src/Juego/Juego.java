@@ -13,6 +13,7 @@ import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
 import Personajes.Calabaza;
 import Personajes.Enemigo;
+import Personajes.Fantasma;
 import Personajes.InfoJugador;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
@@ -227,7 +228,20 @@ public class Juego implements ControladorJuego{
 		Random random = new Random();
 		Calabaza  c = miFabrica.crearCalabaza(random.nextInt(100, 700), random.nextInt(100, 600));
 		nivelActual.agregarMovible(c);
-		
+		nivelActual.agregarElemento(c);
+		nivelActual.agregarEnemigo(c);
+		c.setJuego(this);
+		c.setNivel(nivelActual);
+	}
+	
+	public void generarFantasma(int x, int y) {
+		Fantasma f = miFabrica.crearFantasma(x, y);
+		nivelActual.agregarMovible(f);
+		nivelActual.agregarElemento(f);
+		nivelActual.agregarEnemigo(f);
+		f.setJuego(this);
+		f.setNivel(nivelActual);
+		nivelActual.aumentarCantIntangibles();
 	}
 
 }

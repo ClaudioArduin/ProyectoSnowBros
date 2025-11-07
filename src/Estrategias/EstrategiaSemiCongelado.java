@@ -36,7 +36,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
-        	enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
+        		enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
             
@@ -50,7 +50,7 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
 
     public void recibirImpactoDeNieve(Enemigo enemigo) {
         impactosRecibidos++;
-        tiempoCongelado=tiempoCongelado+1000;
+        tiempoCongelado=+2000;
     }
 
     @Override

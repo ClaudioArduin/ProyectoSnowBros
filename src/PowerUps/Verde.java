@@ -43,5 +43,4 @@ public class Verde extends PowerUp{
 	@Override
 	public void visitar(Jefe b) {}
 
-
 }
