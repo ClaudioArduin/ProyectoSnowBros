@@ -116,10 +116,21 @@ public class Bro extends Personaje {
     
     public void setNombre(String nombre) {miInformacion.setNombre(nombre);}
     
-    //geters
-
+    public void setMoviendoDerecha(boolean b) {movimientoDerecha=b;}
+    
+    public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
+    
+  //getters
+    public boolean moviendoDerecha() {
+    	return movimientoDerecha;
+    }
+     
+    public boolean moviendoIzquierda() {
+    	return movimientoIzquierda;
+    }
+    
     public int getPuntaje() {return miInformacion.getPuntaje();}
-    //getters
+    
     public int getVelocidad() {return VELOCIDAD_MOV;}
     
     public int getDanio() {return danio;}
@@ -193,7 +204,19 @@ public class Bro extends Personaje {
         }
     }
     
-    
+    public void setChoqueConPared() {
+        velocidadX = 0;
+        movimientoDerecha = false;
+        movimientoIzquierda = false;
+        miEstilo.setEstadoActual((ultimaDireccion == 1) ? 4 : 0);
+
+        // Corrección mínima de posición para evitar que quede dentro de la pared
+        if (ultimaDireccion == 1) {
+            x -= 10; // se empuja un poco hacia atrás si venía de la derecha
+        } else if (ultimaDireccion == -1) {
+            x += 10; // se empuja hacia adelante si venía de la izquierda
+        }
+    }
     
     //visitor
     public void aceptar(Visitor c) {

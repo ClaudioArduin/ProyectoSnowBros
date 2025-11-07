@@ -184,7 +184,7 @@ public class Nivel {
 	        Iterator<ElementoJuego> itElementos = elementosDeJuego.iterator();
 	        while (itElementos.hasNext()) {
 	            ElementoJuego elemento = itElementos.next();
-	            if (e.getBounds().intersects(elemento.getBounds())) {
+	            if (e.getBounds().intersects(elemento.getBounds()) && e != elemento) {
 	                e.aceptar(elemento);
 	            }
 	        }
