@@ -114,11 +114,17 @@ public class GeneradorDeNivel {
                     estatica.setJuego(j);
 					break;
 					
-                case "ESCALERA": 
-                	Escalera escalera = fabricaDeElementos.crearEscalera(x, y);
-                	nuevoNivel.agregarElemento(escalera);
-                	escalera.setNivel(nuevoNivel);
-                	escalera.setJuego(j);
+                case "ESCALERA_LARGA": 
+                	Escalera escaleraL = fabricaDeElementos.crearEscaleraLarga(x, y);
+                	nuevoNivel.agregarElemento(escaleraL);
+                	escaleraL.setNivel(nuevoNivel);
+                	escaleraL.setJuego(j);
+                	break;
+                case "ESCALERA_CORTA": 
+                	Escalera escaleraC = fabricaDeElementos.crearEscaleraCorta(x, y);
+                	nuevoNivel.agregarElemento(escaleraC);
+                	escaleraC.setNivel(nuevoNivel);
+                	escaleraC.setJuego(j);
                 	break;
                  
                 case "PARED": 

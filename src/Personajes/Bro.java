@@ -14,7 +14,7 @@ public class Bro extends Personaje {
     protected boolean movimientoIzquierda;
     protected boolean saltando;
     protected static final int GRAVEDAD = 3;     
-    protected static final int IMPULSO_SALTO = -32; 
+    protected static final int IMPULSO_SALTO = -25; 
     protected  int VELOCIDAD_MOV = 8;    
     
     //atributos agregados para que ande power up azul
