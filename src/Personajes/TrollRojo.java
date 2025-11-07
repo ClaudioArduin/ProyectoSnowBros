@@ -2,7 +2,6 @@ package Personajes;
 
 import Estrategias.EstrategiaBasicaDeMovimientoLateral;
 import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.ParedDestructible;
@@ -23,6 +22,10 @@ public class TrollRojo extends Enemigo {
 	
 	public void setChocarConSensor(){
 		estrategiaActual.chocarConSensor(this);
+	}
+	
+	public void setChocarConSensorFinDeMapa(){
+		estrategiaActual.chocarConSensorFinDeMapa(this);
 	}
 	
 	public void setChoqueConPared() {
@@ -55,6 +58,7 @@ public class TrollRojo extends Enemigo {
 	}
 	@Override
 	public void visitar(TrollRojo b) {
+		b.setChoqueEntreEnemigo(this,b);
 	}
 	@Override
 	public void visitar(Calabaza b) {
@@ -62,11 +66,11 @@ public class TrollRojo extends Enemigo {
 	}
 	@Override
 	public void visitar(RanaDeFuego b) {
-		b.setChoqueEntreEnemigo(b,this);
+		b.setChoqueEntreEnemigo(this,b);
 	}
 	@Override
 	public void visitar(Fantasma b) {
-		b.setChoqueEntreEnemigo(this,b);
+		
 	}
 	@Override
 	public void visitar(Jefe b) {}
