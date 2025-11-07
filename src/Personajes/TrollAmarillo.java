@@ -48,6 +48,11 @@ public class TrollAmarillo extends Enemigo {
 	public void setChocarConSensor(){
 		estrategiaActual.chocarConSensor(this);
 	}
+	
+	public void setChocarConSensorFinDeMapa(){
+		estrategiaActual.chocarConSensor(this);
+	}
+
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? 1 : 2);

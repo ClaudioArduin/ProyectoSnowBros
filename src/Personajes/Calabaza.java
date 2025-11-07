@@ -8,12 +8,19 @@ import Juego.Visitor;
 
 public class Calabaza extends Enemigo{
 	
+	protected int tiempoHastaFantasma;
+	
 	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
 		estrategiaOriginal = new EstrategiaFlotante();
+		tiempoHastaFantasma=1000;
 	}
 	
 	public void mover() {
+		tiempoHastaFantasma--;
+		if(tiempoHastaFantasma==0) {
+			miJuego.generarFantasma(x, y);
+		}
 		estrategiaActual.mover(this);
 	}
 	
@@ -49,8 +56,4 @@ public class Calabaza extends Enemigo{
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-
-
-
-
 }

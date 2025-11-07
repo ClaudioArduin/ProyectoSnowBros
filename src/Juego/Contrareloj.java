@@ -12,8 +12,8 @@ public class Contrareloj extends ModoDeJuego{
 	private float tiempoRestante = 15f;
 	
 	@Override
-	public void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
-		if (l.isEmpty()) {
+	public void checkearGanar(int cantEnemigos, int puntaje) {
+		if (cantEnemigos==0) {
 			ganar();
 		}
 	}

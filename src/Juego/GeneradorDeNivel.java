@@ -148,6 +148,13 @@ public class GeneradorDeNivel {
                 	sensorBordePlataforma.setNivel(nuevoNivel);
                 	sensorBordePlataforma.setJuego(j);
                 	break;
+
+                case "SENSOR_FIN_MAPA": 
+                	SensorFinDeMapa sensorFinDeMapa = fabricaDeElementos.crearSensorFinDeMapa(x, y);
+                	nuevoNivel.agregarElemento(sensorFinDeMapa);
+                	sensorFinDeMapa.setNivel(nuevoNivel);
+                	sensorFinDeMapa.setJuego(j);
+                	break;
             
                 	
                 case "TRAMPA": 

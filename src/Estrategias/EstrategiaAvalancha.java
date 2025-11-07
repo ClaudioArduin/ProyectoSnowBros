@@ -6,7 +6,7 @@ import Personajes.Enemigo;
 
 public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
 	
-    private static final int VELOCIDAD = 10;
+    private static final int VELOCIDAD = 5;
     private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
     
@@ -29,8 +29,12 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
     }
     
     public void recibirGolpePared(Enemigo enemigo) {
-        enemigo.eliminarme();
+        direccion=direccion*-1;
     }
+
+    public void chocarConSensorFinDeMapa(Enemigo enemigo){
+		enemigo.eliminarme();
+	}
     
     public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e){
     	pared.eliminarme();

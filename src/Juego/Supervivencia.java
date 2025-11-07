@@ -10,19 +10,19 @@ import Personajes.Enemigo;
 public class Supervivencia extends ModoDeJuego {
 
 	@Override
-	public void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
+	public void checkearGanar(int cantEnemigos, int puntaje) {
 		
-		if (l.isEmpty() && puntaje >= 3000) {
+		if (cantEnemigos==0 && puntaje >= 3000) {
 			ganar();
 		}
 		
-		if(l.isEmpty() && puntaje< 3000) {
+		if(cantEnemigos==0 && puntaje< 3000) {
 			perder();
 		}
 	}
 
 	@Override
-	public void actualizar(float tiempoTranscurrido, LinkedList<Enemigo> l, int puntaje) {}
+	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
 
 	@Override
 	public void actualizarTiempo(float tiempoTranscurrido) {}

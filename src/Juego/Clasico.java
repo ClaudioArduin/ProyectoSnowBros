@@ -12,8 +12,8 @@ public class Clasico extends ModoDeJuego {
 	public Clasico() {}
 
 	@Override
-	public void checkearGanar(LinkedList<Enemigo> l, int puntaje) {
-		if (l.isEmpty()) {
+	public void checkearGanar(int cantEnemigos, int puntaje) {
+		if (cantEnemigos==0) {
 			ganar();
 		}
 	}

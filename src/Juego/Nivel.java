@@ -37,7 +37,8 @@ public class Nivel {
 		enemigosPendientes = new LinkedList<>();
 		elementosPendientes = new LinkedList<>();
 		hiloBro = new HiloParaBro();
-		tiempoHastaCalabaza=5000;
+		tiempoHastaCalabaza=1000;
+		cantIntangibles=0;
 	}
 	
 	public void repintarPanel() { 
@@ -86,15 +87,6 @@ public class Nivel {
 		hiloBro.eliminarElemento((ElementoJuego) m);
 		hiloBro.eliminarMovible(m);
 	}
-	public void eliminarEnemigo(Enemigo m) {
-		misMovibles.remove(m);
-		elementosDeJuego.remove(m);
-		misEnemigos.remove(m);
-		hiloBro.eliminarElemento(m);
-		hiloBro.eliminarMovible(m);
-		getModoDeJuego().checkearGanar(misEnemigos, bro.getPuntaje());
-	}
-	
 	public void eliminarPendientes() {
 		for (ElementoJuego e : paraEliminar) {
             elementosDeJuego.remove(e);
@@ -211,12 +203,14 @@ public class Nivel {
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		getModoDeJuego().actualizar(tiempoTranscurrido, enemigos, puntaje);
+		getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
 		}
 		if(tiempoHastaCalabaza==0) {
 			miJuego.generarCalabaza();
+			tiempoHastaCalabaza=-1;
+			cantIntangibles++;
 		}
 	}
 
@@ -229,6 +223,10 @@ public class Nivel {
 		moviblesPendientes.clear();
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
+	}
+	
+	public void aumentarCantIntangibles() {
+		cantIntangibles++;
 	}
 	
 	public String getNombre() {
