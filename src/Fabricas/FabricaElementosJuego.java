@@ -64,9 +64,14 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaQuebradiza;
 	}
 	
-	public Escalera crearEscalera(int x, int y) {
-		Escalera nuevaEscalera = new Escalera(x, y, 3, 3, fabricaDeRoperos.crearRoperoEscalera());
-		return nuevaEscalera;
+	public Escalera crearEscaleraLarga(int x, int y) {
+	    Escalera escaleraLarga = new Escalera(x, y, 50, 350, fabricaDeRoperos.crearRoperoEscaleraLarga());
+	    return escaleraLarga;
+	}
+
+	public Escalera crearEscaleraCorta(int x, int y) {
+	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscaleraCorta());
+	    return escaleraCorta;
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
