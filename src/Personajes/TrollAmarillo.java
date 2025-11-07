@@ -50,7 +50,7 @@ public class TrollAmarillo extends Enemigo {
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estrategiaActual.chocarConSensor(this);
+		estrategiaActual.chocarConSensorFinDeMapa(this);
 	}
 
 	public void setChoqueConPared() {
@@ -82,13 +82,19 @@ public class TrollAmarillo extends Enemigo {
 		miJuego.setVida(b.getVida());
 	}
 	@Override
-	public void visitar(TrollAmarillo b) {}
+	public void visitar(TrollAmarillo b) {
+		b.setChoqueEntreEnemigo(this,b);
+	}
 	@Override
-	public void visitar(TrollRojo b) {}
+	public void visitar(TrollRojo b) {
+		b.setChoqueEntreEnemigo(this,b);
+	}
 	@Override
 	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {}
+	public void visitar(RanaDeFuego b) {
+		b.setChoqueEntreEnemigo(this,b);
+	}
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override

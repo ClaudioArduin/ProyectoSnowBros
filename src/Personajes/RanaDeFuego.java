@@ -100,15 +100,20 @@ public class RanaDeFuego extends Enemigo {
 	}
 
 	@Override
-	public void visitar(TrollAmarillo b) {}
-	@Override
-	public void visitar(TrollRojo b) {
-		b.setChoqueEntreEnemigo(b,this); 
+	public void visitar(TrollAmarillo b) {
+		b.setChoqueEntreEnemigo(this,b);
 	}
 	@Override
-	public void visitar(Calabaza b) {}
+	public void visitar(TrollRojo b) {
+		b.setChoqueEntreEnemigo(this,b);
+	}
 	@Override
-	public void visitar(RanaDeFuego b) {}
+	public void visitar(Calabaza b) {
+	}
+	@Override
+	public void visitar(RanaDeFuego b) {
+		b.setChoqueEntreEnemigo(this,b);
+	}
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override
