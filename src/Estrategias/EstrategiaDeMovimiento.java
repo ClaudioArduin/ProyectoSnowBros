@@ -18,5 +18,5 @@ public abstract class EstrategiaDeMovimiento {
         enemigo.setEnSuelo(true);
     }
     public void chocarConSensor(Enemigo enemigo){}
-    
+    public void chocarConSensorFinDeMapa(Enemigo enemigo){}
 }

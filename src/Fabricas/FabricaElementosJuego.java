@@ -92,6 +92,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
 		return nuevoSensor;
 	}
+
+	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
+		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		return nuevoSensor;
+	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
 		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 200, fabricaDeRoperos.crearRoperoParedDestructible());

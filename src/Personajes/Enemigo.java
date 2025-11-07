@@ -73,7 +73,7 @@ public abstract class Enemigo extends Personaje{
 	}
 
 	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
-		//estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
+		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
 	}
 	public int getVelocidadInicial() {
 		return velocidadInicial;
