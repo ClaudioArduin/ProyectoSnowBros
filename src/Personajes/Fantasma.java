@@ -1,7 +1,8 @@
 package Personajes;
 
-import Estrategias.EstrategiaCalabaza;
+
 import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstrategiaFlotante;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -10,7 +11,7 @@ public class Fantasma extends Enemigo {
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	public Fantasma(int x, int y, int ancho, int alto, int vI, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaFantasma, estrategiaActual);
-		estrategiaOriginal = new EstrategiaCalabaza();
+		estrategiaOriginal = new EstrategiaFlotante();
 	}
 
 	@Override

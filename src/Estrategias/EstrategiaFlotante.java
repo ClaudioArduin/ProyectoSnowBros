@@ -5,17 +5,19 @@ import java.util.Random;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaFantasma extends EstrategiaDeMovimiento {
-	
+public class EstrategiaFlotante extends EstrategiaDeMovimiento {
     private Random random = new Random();
     private int contadorMovimiento = 0;
     private static final int TIEMPO_PARA_NUEVO_MOVIMIENTO = 60;
-    private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
+    private static final int LIMITE_SUPERIOR_PANTALLA = 0;
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
+	private static final int CAMINANDO_IZQUIERDA = 1;
+    private static final int CAMINANDO_DERECHA = 2;
+
     private int dirX = 0;
     private int dirY = 0;
-    
     @Override
+    
     public void mover(Enemigo enemigo) {
         contadorMovimiento++;
         if (contadorMovimiento >= TIEMPO_PARA_NUEVO_MOVIMIENTO) {
@@ -23,6 +25,7 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
             dirY = random.nextInt(3) - 1; // -1, 0, o 1
             contadorMovimiento = 0;
         }
+        enemigo.setEstadoVisual((dirX<1)?CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
         int proxY=enemigo.getY() + dirY * 1;
         if(proxY<LIMITE_INFERIOR_PANTALLA&&proxY>LIMITE_SUPERIOR_PANTALLA){
             enemigo.setY(proxY);
@@ -43,7 +46,6 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
         bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
-		
     }
 
     @Override
@@ -55,5 +57,5 @@ public class EstrategiaFantasma extends EstrategiaDeMovimiento {
         enemigo.cambiarDireccion();
     }
 
-
+   
 }

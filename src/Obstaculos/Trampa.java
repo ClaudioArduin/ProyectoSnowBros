@@ -16,18 +16,22 @@ public class Trampa extends Obstaculo{
 	}
 
 	@Override
-	public void visitar(Bro b) {}
+	public void visitar(Bro b) {
+        b.disminuirVida();
+		b.setX(0);
+		b.setY(0); 
+	}
 	@Override
-	public void visitar(TrollAmarillo b) {}
+	public void visitar(TrollAmarillo b) {b.setChoqueConTrampa();}
 	@Override
-	public void visitar(TrollRojo b) {}
+	public void visitar(TrollRojo b) {b.setChoqueConTrampa();}
 	@Override
 	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {}
+	public void visitar(RanaDeFuego b) {b.setChoqueConTrampa();}
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-
+ 
 }

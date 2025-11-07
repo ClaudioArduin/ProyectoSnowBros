@@ -14,6 +14,8 @@ public class PanelGanar extends PanelVista{
 	protected JButton botonVolver;
 	protected JLabel imagenFondo;
 	protected JButton botonVerPuntajes;
+	protected ModoDeJuego modoDeJuego;
+	protected boolean mostrarVerPuntajes;
 	
 	public PanelGanar(ControladorVistas controladorVistas) {
 		super(controladorVistas);
@@ -21,32 +23,39 @@ public class PanelGanar extends PanelVista{
 		
 		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoGanar.png")));
 		imagenFondo.setBounds(0, 0, 800, 700);
+
+		this.add(imagenFondo);	
 		
 		botonVolver= new JButton();
-		botonVolver.setBounds(310, 618, 180, 40);
+		botonVolver.setBounds(280, 535, 300, 30);
 		
 		botonVerPuntajes = new JButton("ver puntajes");
-		botonVerPuntajes.setBounds(200, 575, 420, 45); //ni idea las coordenadas todavia
+		botonVerPuntajes.setBounds(200, 575, 420, 45);
 		
 		OyenteBotonVerPuntajes oyenteBotonVerPuntajes= new OyenteBotonVerPuntajes();
-		botonVolver.addActionListener(oyenteBotonVerPuntajes);
+		botonVerPuntajes.addActionListener(oyenteBotonVerPuntajes);
 		
 		OyenteBotonVolver oyenteBotonVolver= new OyenteBotonVolver();
-		botonVerPuntajes.addActionListener(oyenteBotonVolver);
+		botonVolver.addActionListener(oyenteBotonVolver);
 		
 		this.add(botonVolver);
 		
 		botonVolver.setOpaque(false);
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
-		this.add(imagenFondo);		
+		
+		this.add(botonVerPuntajes);
+		
+		
+		
+		this.setSonido("ganar.wav");
 	}
 	
 	
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.configuracionPanelNivel();
+			//controladorVistas.configuracionPanelNivel();
 			controladorVistas.mostrarPanelPrincipal();
 		}
 	}
@@ -54,12 +63,17 @@ public class PanelGanar extends PanelVista{
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.mostrarPanelPuntaje();
+			controladorVistas.limpiarPanelNivel(); 
+	        controladorVistas.mostrarPanelPuntaje();
 		}
 		
 	}
 	public void setModoDeJuego(ModoDeJuego modoJuego) {
-		// verrrrrrrrrrrr
+		modoDeJuego = modoJuego;
 		
+	}
+	public void mostrarVerPuntajes(boolean b) {
+		mostrarVerPuntajes = b;
+		botonVerPuntajes.setVisible(mostrarVerPuntajes);
 	}
 }

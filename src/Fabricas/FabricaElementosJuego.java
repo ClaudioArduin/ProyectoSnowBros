@@ -4,8 +4,7 @@ import Personajes.*;
 import Plataforma.*;
 import PowerUps.*;
 import Estrategias.EstrategiaBasicaDeMovimientoCaida;
-import Estrategias.EstrategiaCalabaza;
-import Estrategias.EstrategiaFantasma;
+import Estrategias.EstrategiaFlotante;
 import Obstaculos.*;
 import Proyectil.*;
 
@@ -18,35 +17,35 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 
 	public Bro crearBro(int x,int y) {
 		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
-		Bro nuevoBro = new Bro(x, y, 80, 80, roperoParaEsteBro); 
+		Bro nuevoBro = new Bro(x, y, 64, 64, roperoParaEsteBro); 
 		return nuevoBro;
 	}  
 	
 	public TrollRojo crearTrollRojo(int x, int y) {
 		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
-		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 80, 60, 3, roperoParaTrollRojo,new EstrategiaBasicaDeMovimientoCaida());
+		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 64, 64, 3, roperoParaTrollRojo,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoTrollRojo;
 	}
 	
 	public TrollAmarillo crearTrollAmarillo(int x, int y) {
 		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
-		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 80, 80, 4, roperoParaTrollAmarillo,new EstrategiaBasicaDeMovimientoCaida());
+		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 64, 64, 4, roperoParaTrollAmarillo,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoTrollAmarillo;
 	}
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
 		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 80, 80, 3, roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 64, 64, 3, roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
 		return nuevoRanaDeFuego;
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaCalabaza());
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaFlotante());
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
-		Fantasma nuevoFantasma = new Fantasma(x, y, 80, 80, 3, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFantasma());
+		Fantasma nuevoFantasma = new Fantasma(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFlotante());
 		return nuevoFantasma;
 	}
 	
@@ -56,7 +55,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
-		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 70, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
+		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 40, 240, fabricaDeRoperos.crearRoperoPlataformaEstatica());
 		return nuevaEstatica;
 	}
 	
@@ -71,7 +70,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
-		Trampa nuevaTrampa = new Trampa(x, y, 3, 3, fabricaDeRoperos.crearRoperoTrampa());
+		Trampa nuevaTrampa = new Trampa(x, y, 30, 30, fabricaDeRoperos.crearRoperoTrampa());
 		return nuevaTrampa;
 	}
 	
@@ -81,8 +80,23 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	} 
 	
 	public Pared crearPared(int x, int y) {
-		Pared nuevaPared = new Pared(x, y, 20, 800, fabricaDeRoperos.crearRoperoPared());
+		Pared nuevaPared = new Pared(x, y, 20, 700, fabricaDeRoperos.crearRoperoPared());
 		return nuevaPared;
+	}
+	
+	public Pared crearParedDePlataforma(int x, int y) {
+		Pared nuevaPared = new Pared(x, y, 1, 1, fabricaDeRoperos.crearRoperoParedPlataforma());
+		return nuevaPared;
+	}
+
+	public SensorBordePlataforma crearSensorBordePlataforma(int x, int y) {
+		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		return nuevoSensor;
+	}
+
+	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
+		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		return nuevoSensor;
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
@@ -91,42 +105,41 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public DisparoBomba crearDisparoBomba(int x, int y, int direccion) {
-		DisparoBomba disparo = new DisparoBomba(x, y, 3, 3, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion);
+		DisparoBomba disparo = new DisparoBomba(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion);
 		return disparo;
 	}
-	
 	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) {
-		DisparoFuego disparo = new DisparoFuego(x, y, 100, 50, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
+		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
 		return disparo;
 	}
 	
 	public Azul crearPowerUpAzul(int x, int y,String archivoSonido) {
-		Azul azul = new Azul(x, y, 20, 20, fabricaDeRoperos.crearRoperoAzul(), archivoSonido);
+		Azul azul = new Azul(x, y, 16, 16, fabricaDeRoperos.crearRoperoAzul(), archivoSonido);
 		return azul;
 	}
 	
 	public Rojo crearPowerUpRojo(int x, int y,String archivoSonido) {
-		Rojo rojo = new Rojo(x, y, 20, 20, fabricaDeRoperos.crearRoperoRojo(), archivoSonido);
+		Rojo rojo = new Rojo(x, y, 16, 16, fabricaDeRoperos.crearRoperoRojo(), archivoSonido);
 		return rojo;
 	}
 	
 	public Fruta crearPowerUpFruta(int x, int y,String archivoSonido) {
-		Fruta fruta = new Fruta(x, y, 20, 20, fabricaDeRoperos.crearRoperoFruta(), archivoSonido);
+		Fruta fruta = new Fruta(x, y, 16, 16, fabricaDeRoperos.crearRoperoFruta(), archivoSonido);
 		return fruta;
 	}
 
 	public Verde crearPowerUpVerde(int x, int y,String archivoSonido) {
-		Verde verde = new Verde(x, y, 20, 20, fabricaDeRoperos.crearRoperoVerde(), archivoSonido);
+		Verde verde = new Verde(x, y, 16, 16, fabricaDeRoperos.crearRoperoVerde(), archivoSonido);
 		return verde;
 	}
 
 	public VidaExtra crearPowerUpVidaExtra(int x, int y,String archivoSonido) {
-		VidaExtra vidaExtra= new VidaExtra(x,y,20,20,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido);
+		VidaExtra vidaExtra= new VidaExtra(x, y,16, 16,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido);
 		return vidaExtra;
 	}
 
 	public DisparoNieve crearDisparoNieve(int x, int y, int direccion) {
-		DisparoNieve disparo = new DisparoNieve(x, y, 40, 40, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
+		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
 		return disparo;
 	}
 }

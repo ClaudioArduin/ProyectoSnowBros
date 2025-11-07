@@ -20,18 +20,7 @@ public class Verde extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 		// TODO Auto-generated method stub
-		/*if(!eliminado) { //para que el power up afecte una sola vez
-			b.setPuntaje(b.getPuntaje()+this.getPuntaje());
-			miNivel.marcarParaEliminar(this);
-			miJuego.eliminarme(this);
-			miJuego.setPuntaje(b.getPuntaje());
-			eliminado=true;
-			for(Enemigo e: miNivel.getMisEnemigos()) {
-				e.detenerTemporalmente(tiempoEfecto);
-			}
-		}*/
-		 if (!eliminado) {
-		        eliminado = true;
+			 reproducirSonido();
 		        for (Enemigo e : miNivel.getMisEnemigos()) {
 		            e.detenerTemporalmente(tiempoEfecto); 
 		        }
@@ -39,7 +28,6 @@ public class Verde extends PowerUp{
 		        miJuego.setPuntaje(b.getPuntaje());
 		        miNivel.marcarParaEliminar(this);
 		        miJuego.eliminarme(this);
-		    }
 	}
 			
 	@Override
@@ -54,6 +42,5 @@ public class Verde extends PowerUp{
 	public void visitar(Fantasma b) {}
 	@Override
 	public void visitar(Jefe b) {}
-
 
 }

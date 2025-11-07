@@ -18,7 +18,7 @@ public class PanelGameOver extends PanelVista{
 		imagenFondo.setBounds(0, 0, 800, 700);
 
 		botonVolver= new JButton();
-		botonVolver.setBounds(310, 618, 180, 40);
+		botonVolver.setBounds(280, 550, 220, 40);
 
 		OyenteBotonVolver oyenteBotonVolver= new OyenteBotonVolver();
 		botonVolver.addActionListener(oyenteBotonVolver);
@@ -28,16 +28,17 @@ public class PanelGameOver extends PanelVista{
 		botonVolver.setOpaque(false);
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
+		
 		this.add(imagenFondo);		
-		//sonido
+
 		this.setSonido("gameOver.wav");
 	}
 	
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			controladorVistas.configuracionPanelNivel();
-			controladorVistas.mostrarPanelPrincipal();
+			controladorVistas.limpiarPanelNivel(); 
+	        controladorVistas.mostrarPanelPrincipal();
 		}
 	}
 }

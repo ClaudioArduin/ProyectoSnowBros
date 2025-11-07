@@ -49,6 +49,8 @@ public class GeneradorDeNivel {
                     // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
                 	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
                     nuevoNivel.agregarEnemigo(trollRojo);
+                    nuevoNivel.agregarElemento(trollRojo);
+                    nuevoNivel.agregarMovible(trollRojo);
                     trollRojo.setNivel(nuevoNivel);
                     trollRojo.setJuego(j);
                     //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
@@ -57,18 +59,24 @@ public class GeneradorDeNivel {
                 case "TROLL_AMARILLO":
                 	TrollAmarillo trollAmarillo= fabricaDeElementos.crearTrollAmarillo(x, y);
                     nuevoNivel.agregarEnemigo(trollAmarillo);
+                    nuevoNivel.agregarElemento(trollAmarillo);
+                    nuevoNivel.agregarMovible(trollAmarillo);
                     trollAmarillo.setNivel(nuevoNivel);
                     trollAmarillo.setJuego(j);
                     break;
                 case "FANTASMA":
                 	Fantasma fantasma= fabricaDeElementos.crearFantasma(x, y);
                     nuevoNivel.agregarEnemigo(fantasma);
+                    nuevoNivel.agregarElemento(fantasma);
+                    nuevoNivel.agregarMovible(fantasma);
                     fantasma.setNivel(nuevoNivel);
                     fantasma.setJuego(j);
                     break;
 				case "CALABAZA":
                 	Calabaza calabaza= fabricaDeElementos.crearCalabaza(x, y);
                     nuevoNivel.agregarEnemigo(calabaza);
+                    nuevoNivel.agregarElemento(calabaza);
+                    nuevoNivel.agregarMovible(calabaza);
                     calabaza.setNivel(nuevoNivel);
                     calabaza.setJuego(j);
                     break;
@@ -77,6 +85,8 @@ public class GeneradorDeNivel {
                     // Le dice a la fábrica que cree un enemigo y lo añade al nivel
                 	RanaDeFuego ranaDeFuego= fabricaDeElementos.crearRanaDeFuego(x, y);
                     nuevoNivel.agregarEnemigo(ranaDeFuego);
+                    nuevoNivel.agregarElemento(ranaDeFuego);
+                    nuevoNivel.agregarMovible(ranaDeFuego);
                     ranaDeFuego.setNivel(nuevoNivel);
                     ranaDeFuego.setJuego(j);
                     break;
@@ -84,6 +94,7 @@ public class GeneradorDeNivel {
                 case "MOVIL":
                 	PlataformaMovil movil= fabricaDeElementos.crearPlataformaMovil(x, y);
                     nuevoNivel.agregarElemento(movil);
+                    nuevoNivel.agregarMovible(movil);
                     movil.setNivel(nuevoNivel);
                     movil.setJuego(j);
                     //nuevoNivel.agregarPlataformaMovilHilo(movil); Para tener un Hilo
@@ -116,12 +127,33 @@ public class GeneradorDeNivel {
                 	pared.setNivel(nuevoNivel);
                 	pared.setJuego(j);
                 	break;
+
+                case "PARED_PLATAFORMA": 
+                	Pared paredPlataforna= fabricaDeElementos.crearParedDePlataforma(x, y);
+                	nuevoNivel.agregarElemento(paredPlataforna);
+                	paredPlataforna.setNivel(nuevoNivel);
+                	paredPlataforna.setJuego(j);
+                	break;
                 	
                 case "PARED_DESTRUCTIBLE": 
                 	ParedDestructible paredDestructible = fabricaDeElementos.crearParedDestructible(x, y);
                 	nuevoNivel.agregarElemento(paredDestructible);
                 	paredDestructible.setNivel(nuevoNivel);
                 	paredDestructible.setJuego(j);
+                	break;
+
+                case "SENSOR_BORDEPLATAFORMA": 
+                	SensorBordePlataforma sensorBordePlataforma = fabricaDeElementos.crearSensorBordePlataforma(x, y);
+                	nuevoNivel.agregarElemento(sensorBordePlataforma);
+                	sensorBordePlataforma.setNivel(nuevoNivel);
+                	sensorBordePlataforma.setJuego(j);
+                	break;
+
+                case "SENSOR_FIN_MAPA": 
+                	SensorFinDeMapa sensorFinDeMapa = fabricaDeElementos.crearSensorFinDeMapa(x, y);
+                	nuevoNivel.agregarElemento(sensorFinDeMapa);
+                	sensorFinDeMapa.setNivel(nuevoNivel);
+                	sensorFinDeMapa.setJuego(j);
                 	break;
             
                 	
@@ -153,6 +185,7 @@ public class GeneradorDeNivel {
                 case "AZUL" : 
                 	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y, nombre);
                 	nuevoNivel.agregarPowerUp(azul);
+                	nuevoNivel.agregarElemento(azul);
                 	azul.setNivel(nuevoNivel);
                 	azul.setJuego(j);
                 	break;
@@ -160,24 +193,28 @@ public class GeneradorDeNivel {
                 case "ROJO" : 
                 	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y,nombre);
                 	nuevoNivel.agregarPowerUp(rojo);
+                	nuevoNivel.agregarElemento(rojo);
                 	rojo.setNivel(nuevoNivel);
                 	rojo.setJuego(j);
                 	
                 case "VERDE":
                 	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(verde);
+                	nuevoNivel.agregarElemento(verde);
                 	verde.setNivel(nuevoNivel);
                 	verde.setJuego(j);
                 	break;
                 case "FRUTA":
                 	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(fruta);
+                	nuevoNivel.agregarElemento(fruta);
                 	fruta.setNivel(nuevoNivel);
                 	fruta.setJuego(j);
                 	break;
                 case "VIDA_EXTRA":
                 	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
                 	nuevoNivel.agregarPowerUp(vidaExtra);
+                	nuevoNivel.agregarElemento(vidaExtra);
                 	vidaExtra.setNivel(nuevoNivel);
                 	vidaExtra.setJuego(j);
                 	break;

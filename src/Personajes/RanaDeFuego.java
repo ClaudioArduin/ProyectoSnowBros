@@ -31,7 +31,7 @@ public class RanaDeFuego extends Enemigo {
 	}
 	
 	public void mover() {
-		if(!congelado) {
+		if(!congelado && !detenido) {
 			contadorCiclos--;
 			if(estadoActual == EstadoAI.DISPARANDO) {
 				estrategiaDisparar.mover(this);
@@ -55,6 +55,14 @@ public class RanaDeFuego extends Enemigo {
 		}
 	}
 	
+	public void setChocarConSensor(){
+		estrategiaActual.chocarConSensor(this);
+	}
+
+	public void setChocarConSensorFinDeMapa(){
+		estrategiaActual.chocarConSensorFinDeMapa(this);
+	}
+
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		if(miEstilo.getEstadoActual()==1) {
@@ -70,6 +78,8 @@ public class RanaDeFuego extends Enemigo {
 	public void setContadorCiclos() {contadorCiclos=150;}
 	
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	
+	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
@@ -93,7 +103,7 @@ public class RanaDeFuego extends Enemigo {
 	public void visitar(TrollAmarillo b) {}
 	@Override
 	public void visitar(TrollRojo b) {
-		b.setChoqueEntreEnemigo(b,this);
+		b.setChoqueEntreEnemigo(b,this); 
 	}
 	@Override
 	public void visitar(Calabaza b) {}

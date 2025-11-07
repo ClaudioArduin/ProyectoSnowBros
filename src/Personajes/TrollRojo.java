@@ -21,12 +21,21 @@ public class TrollRojo extends Enemigo {
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}
 	
+	public void setChocarConSensor(){
+		estrategiaActual.chocarConSensor(this);
+	}
+	
+	public void setChocarConSensorFinDeMapa(){
+		estrategiaActual.chocarConSensor(this);
+	}
+	
 	public void setChoqueConPared() {
 		estrategiaActual.recibirGolpePared(this);
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
 
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
@@ -42,7 +51,6 @@ public class TrollRojo extends Enemigo {
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
 		estrategiaActual.recibirColisionConBro(this,b);
-		System.out.println(estrategiaActual);
 		miJuego.setVida(b.getVida());
 	}
 	@Override
