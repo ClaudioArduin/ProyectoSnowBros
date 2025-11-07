@@ -74,19 +74,6 @@ public abstract class Enemigo extends Personaje{
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
-<<<<<<< HEAD
-	}	
-=======
 	}
-	public void setChoqueEntreEnemigo(Enemigo bola, Enemigo enemigo){
-		//estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
-	}
-	public int getVelocidadInicial() {
-		return velocidadInicial;
-	}
-	
-	
-	
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 	
 }
