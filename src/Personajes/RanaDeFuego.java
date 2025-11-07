@@ -31,7 +31,7 @@ public class RanaDeFuego extends Enemigo {
 	}
 	
 	public void mover() {
-		if(!congelado) {
+		if(!congelado && !detenido) {
 			contadorCiclos--;
 			if(estadoActual == EstadoAI.DISPARANDO) {
 				estrategiaDisparar.mover(this);

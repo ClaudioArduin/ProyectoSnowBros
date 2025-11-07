@@ -16,7 +16,6 @@ public abstract class Enemigo extends Personaje{
 	protected boolean congelado = false;
 	protected boolean detenido = false;
 	protected float tiempoCongeladoRestante;
-	protected EstrategiaDeMovimiento estrategiaCongelada;
 
 	protected Sonido sonidoChoque;
 	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
@@ -24,8 +23,7 @@ public abstract class Enemigo extends Personaje{
 		this.estrategiaActual=estrategiaActual;
 		velocidadY=5;
 		velocidadX=vI;
-		velocidadInicial=vI; 
-		estrategiaCongelada = new EstrategiaDetenida();
+		velocidadInicial=vI;
 		tiempoCongeladoRestante=0.0f;
 		sonidoChoque= new Sonido("colisionBroEnemigo.wav");
 		
@@ -48,7 +46,7 @@ public abstract class Enemigo extends Personaje{
 	
 	public void detenerTemporalmente(int milisegundos) {
 		if (!detenido) {
-	        setEstrategiaDeMovimiento(estrategiaCongelada); 
+	        setEstrategiaDeMovimiento(new EstrategiaDetenida()); 
 	        detenido = true;  
 	    }
 		tiempoCongeladoRestante = milisegundos / 1000.0f;

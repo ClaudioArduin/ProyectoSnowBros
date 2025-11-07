@@ -51,7 +51,6 @@ public class TrollRojo extends Enemigo {
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
 		estrategiaActual.recibirColisionConBro(this,b);
-		System.out.println(estrategiaActual);
 		miJuego.setVida(b.getVida());
 	}
 	@Override

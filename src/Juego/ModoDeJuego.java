@@ -39,9 +39,9 @@ public abstract class ModoDeJuego {
 		juegoActivo = true;
 	}
 	
-	public void actualizar(float tiempoTranscurrido, LinkedList<Enemigo> l, int puntaje) {
+	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {
         if (!juegoActivo) { return;}
-        checkearGanar(l, puntaje);
+        checkearGanar(cantEnemigos, puntaje);
         if (juegoActivo) {
         	this.actualizarTiempo(tiempoTranscurrido);
         }
@@ -52,6 +52,6 @@ public abstract class ModoDeJuego {
 	
 	public abstract void actualizarTiempo(float tiempoTranscurrido);
 	
-	public abstract void checkearGanar(LinkedList<Enemigo> l, int puntaje);
+	public abstract void checkearGanar(int cantEnemigos, int puntaje);
 	
 }
