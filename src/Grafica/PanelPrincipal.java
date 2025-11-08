@@ -44,11 +44,14 @@ public class PanelPrincipal extends PanelVista{
 		botonVerPuntajes.setContentAreaFilled(false);
 		
 		this.add(imagenFondo);	
+		
+		this.setSonido("botones.wav");
 	}
 	
 	private class oyenteBotonIniciar implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelPrincipal.this.reproducirSonidoPanel();
 			controladorVistas.mostrarPanelDominio();;
 			
 		}
@@ -57,6 +60,7 @@ public class PanelPrincipal extends PanelVista{
 	private class oyenteBotonVerPuntajes implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelPrincipal.this.reproducirSonidoPanel();
 			controladorVistas.mostrarPanelPuntaje();;
 			
 		}

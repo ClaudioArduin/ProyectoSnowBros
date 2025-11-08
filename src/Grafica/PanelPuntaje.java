@@ -104,6 +104,8 @@ public class PanelPuntaje extends PanelVista{
 		botonVolver.setBorderPainted(false);
 		botonVolver.setContentAreaFilled(false);
 		
+		this.setSonido("botones.wav");
+		
 	}
 	
 	private void actualizarVista(Ranking r, String modo) {
@@ -124,6 +126,7 @@ public class PanelPuntaje extends PanelVista{
 	
 	private class OyenteClasico implements ActionListener{
 		public void actionPerformed(ActionEvent e) {
+			PanelPuntaje.this.reproducirSonidoPanel();
 			ControladorJuego juego = controladorVistas.getControlador();
 			Ranking r = juego.getRankingClasico();
 			actualizarVista(r, " Clasico");
@@ -132,6 +135,7 @@ public class PanelPuntaje extends PanelVista{
 	
 	private class OyenteContrareloj implements ActionListener{
 		public void actionPerformed(ActionEvent e) {
+			PanelPuntaje.this.reproducirSonidoPanel();
 			ControladorJuego juego = controladorVistas.getControlador();
 			Ranking r = juego.getRankingContrareloj();
 			actualizarVista(r, " Contrareloj");
@@ -140,6 +144,7 @@ public class PanelPuntaje extends PanelVista{
 	
 	private class OyenteSupervivencia implements ActionListener{
 		public void actionPerformed(ActionEvent e) {
+			PanelPuntaje.this.reproducirSonidoPanel();
 			ControladorJuego juego = controladorVistas.getControlador();
 			Ranking r = juego.getRankingSupervivencia();
 			actualizarVista(r, " Supervivencia");
@@ -149,6 +154,7 @@ public class PanelPuntaje extends PanelVista{
 	private class OyenteBotonVolver implements ActionListener{
 		@Override
 		public void actionPerformed(ActionEvent e) {
+			PanelPuntaje.this.reproducirSonidoPanel();
 			controladorVistas.mostrarPanelPrincipal();
 		}
 	}
