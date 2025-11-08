@@ -29,7 +29,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected JPanel panelInfo;
 	protected boolean primerCiclo=true;
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
-	protected LinkedList<ElementoLogico> elementosADibujar;
+	protected LinkedList<ElementoJuego> elementosADibujar;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
@@ -57,7 +57,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		this.add(panelInfo, BorderLayout.NORTH);
 	}
 	
-	public void incorporarElemento(ElementoLogico elementoLogico) {
+	public void incorporarElemento(ElementoJuego elementoLogico) {
 		this.elementosADibujar.add(elementoLogico);
 	
 	}
@@ -114,10 +114,9 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	protected void paintComponent(Graphics g) { 
-		if(!primerCiclo) {
 			super.paintComponent(g);
-			//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
-			
+			LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>() ;
+			copiaDeElementos.addAll(elementosADibujar);
 			if(this.imagenFondoNivel !=null) {
 				g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
 			}
@@ -135,8 +134,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 			        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
 			    }
 			}
-		}
-		primerCiclo=false;
+			copiaDeElementos.clear();
 	}
 	
 	private class FontLoader {

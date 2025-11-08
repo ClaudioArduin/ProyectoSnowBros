@@ -4,6 +4,7 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Pared;
 import Obstaculos.ParedDestructible;
+import Juego.ElementoJuego;
 import Juego.ModoDeJuego;
 import Juego.Sonido;
 
@@ -16,7 +17,7 @@ public class Bro extends Personaje {
     protected boolean movimientoIzquierda;
     protected boolean saltando;
     protected static final int GRAVEDAD = 3;     
-    protected static final int IMPULSO_SALTO = -25; 
+    protected static final int IMPULSO_SALTO = -30; 
     protected  int VELOCIDAD_MOV = 8;    
     
     //atributos agregados para que ande power up azul
@@ -149,7 +150,10 @@ public class Bro extends Personaje {
 	
 	public String getNombre() {return miInformacion.getNombre();}
     //velocidades 
-    public void disminuirVida() {miInformacion.restarVida();}
+    public void disminuirVida() {
+    	miInformacion.restarVida();
+    	miJuego.setVida(getVida());
+    }
     
     public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
     
@@ -212,7 +216,7 @@ public class Bro extends Personaje {
         }
     }
     
-    public void setChoqueConPared(Pared pared) {
+    public void setChoqueConPared(ElementoJuego pared) {
     	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
         velocidadX = 0; 
         movimientoDerecha = false;

@@ -214,7 +214,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	@Override
-	public void registrarElemento(ElementoLogico elementoLogico) {
+	public void registrarElemento(ElementoJuego elementoLogico) {
 		panelNivel.incorporarElemento(elementoLogico);
 		panelNivel.repaint();
 		refrescar();
