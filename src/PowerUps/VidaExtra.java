@@ -19,8 +19,8 @@ public class VidaExtra extends PowerUp{
 	public void visitar(Bro b) {
 			reproducirSonido();
 			b.setVida(b.getVida()+1);
-			b.setPuntaje(puntaje);
-			miNivel.marcarParaEliminar((ElementoJuego) this);
+			b.aumentarPuntaje(this.getPuntaje());
+			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);
 			miJuego.setVida(b.getVida());
 			miJuego.setPuntaje(b.getPuntaje());

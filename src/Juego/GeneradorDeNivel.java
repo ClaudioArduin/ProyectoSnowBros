@@ -202,7 +202,7 @@ public class GeneradorDeNivel {
                 	nuevoNivel.agregarElemento(rojo);
                 	rojo.setNivel(nuevoNivel);
                 	rojo.setJuego(j);
-                	
+                	break;
                 case "VERDE":
                 	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(verde);

@@ -54,10 +54,10 @@ public class Bro extends Personaje {
             }
            
             }
-        mover();
-        }
+        
+        
 
-        /*// --- Efecto Temporal de Daño (Poción Roja) ---
+        //  Efecto Temporal de Daño (Poción Roja) 
         if (efectoDanioActivo) {
             tiempoRestanteEfectoDanio -= tiempoTranscurrido;
             
@@ -66,9 +66,8 @@ public class Bro extends Personaje {
                 efectoDanioActivo = false;
                 danioTemporalAgregado = 0;
             }
-        }*/
-
-        // Después de actualizar efectos, seguís con el resto del comportamiento
+        }
+    } 
 
     public void aplicarEfectoVelocidadTemporal(int aumento, int duracionMiliSegundos) {
         float duracionSegundos =duracionMiliSegundos / 1000.0f; 

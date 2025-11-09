@@ -11,20 +11,23 @@ import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
 
 public class Fruta extends PowerUp{
-
+	protected int puntajeFruta=500;
 
 	public Fruta(int x, int y, int alto, int ancho, Ropero ropero, String archivoSonido, int p) {
 		super(x, y, alto, ancho,ropero, "powerUp.wav", p);
 	}
 	@Override
 	public void visitar(Bro b) {
+		
 			reproducirSonido();
-			 b.aumentarPuntaje(puntaje);
-			miNivel.marcarParaEliminar((ElementoJuego) this);
+			b.aumentarPuntaje(this.getPuntaje());
+			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);
 			miJuego.setPuntaje(b.getPuntaje());
 	}
-
+	public int getPuntajeFruta() {
+		return puntajeFruta;
+	}
 	@Override
 	public void visitar(TrollAmarillo b) {}
 	@Override
