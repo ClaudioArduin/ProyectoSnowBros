@@ -42,7 +42,7 @@ public class Juego implements ControladorJuego{
 		generador = new GeneradorDeNivel();	
 	}
 	
-	public void generarNivelUno() {
+	public void generarNivelUno() { 
 		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarBro();
@@ -50,7 +50,7 @@ public class Juego implements ControladorJuego{
 		miInfo = new InfoJugador();
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
-		nivelActual.setModoJuego(modoActual);
+		nivelActual.setModoJuego(modoActual); 
 		modoActual.setJuego(this);
 		modoActual.setRankings();
 	}
@@ -65,10 +65,6 @@ public class Juego implements ControladorJuego{
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
-		modoActual.setJuego(this);
-		modoActual.setJuego(this);
-		modoActual.activarJuego();
-		modoActual.setRankings();
 		nivelActual.iniciarHilos();
 	}
 	

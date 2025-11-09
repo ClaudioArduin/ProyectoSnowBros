@@ -170,6 +170,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	public void limpiarElementos() {
 		synchronized (elementosADibujar) {
+			System.out.println("aaaaaaaa");
 			elementosADibujar.clear();
 		}
 		primerCiclo=true;
