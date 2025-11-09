@@ -74,18 +74,13 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaQuebradiza;
 	}
 	
-	public Escalera crearEscaleraLarga(int x, int y) {
-	    Escalera escaleraLarga = new Escalera(x, y, 50, 250, fabricaDeRoperos.crearRoperoEscaleraLarga());
-	    return escaleraLarga;
-	}
-
-	public Escalera crearEscaleraCorta(int x, int y) {
-	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscaleraCorta());
+	public Escalera crearEscalera(int x, int y) {
+	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscalera());
 	    return escaleraCorta;
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
-		Trampa nuevaTrampa = new Trampa(x, y, 30, 30, fabricaDeRoperos.crearRoperoTrampa());
+		Trampa nuevaTrampa = new Trampa(x, y, 30, 60, fabricaDeRoperos.crearRoperoTrampa());
 		return nuevaTrampa;
 	}
 	
@@ -115,7 +110,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
-		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 200, fabricaDeRoperos.crearRoperoParedDestructible());
+		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 110, fabricaDeRoperos.crearRoperoParedDestructible());
 		return nuevaParedDestructible;
 	}
 	

@@ -5,13 +5,23 @@ import Personajes.Enemigo;
 public class EstadoEscalera extends EstadoBasico {
     private static final int VELOCIDAD=5;
     protected Enemigo enemigo;
+    protected int contadorCiclos;
+    
     public EstadoEscalera(Enemigo e) {
     	enemigo=e;
     }
     @Override
     public void mover() {
+        if(contadorCiclos>0){
+            contadorCiclos--;
+            enemigo.setY(enemigo.getY()-VELOCIDAD);
+        }else{
+            enemigo.setEstado(enemigo.getEstadoOriginal());
+        }
+    }
 
-    		enemigo.setY(enemigo.getY()-VELOCIDAD);
+    public void setCiclos(int distanciaASubir){
+        contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD);
     }
 
     @Override
@@ -34,6 +44,7 @@ public class EstadoEscalera extends EstadoBasico {
 		}
 
     }
+    
 
 	@Override
 	public void chocarConPlataforma() {

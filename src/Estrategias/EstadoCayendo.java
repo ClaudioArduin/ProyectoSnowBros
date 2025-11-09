@@ -8,7 +8,7 @@ public class EstadoCayendo extends EstadoBasico {
 	protected Enemigo enemigo;
 	
     public void mover() {
-        enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
+        enemigo.setY(enemigo.getY() + 10);
         if(enemigo.getDireccion()==1) {
         	enemigo.setEstadoVisual(6);
         }
@@ -36,7 +36,6 @@ public class EstadoCayendo extends EstadoBasico {
         enemigo.setEstado(enemigo.getEstadoOriginal());
         enemigo.setEnSuelo(true);
     }
-    public void chocarConSensor(){}
     
 	@Override
 	public void recibirColisionConBro(Bro bro) {

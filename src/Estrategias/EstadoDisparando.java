@@ -1,5 +1,6 @@
 package Estrategias;
 
+import Obstaculos.Escalera;
 import Personajes.Bro;
 import Personajes.Disparador;
 
@@ -15,12 +16,16 @@ public class EstadoDisparando extends EstadoBasico {
     protected Disparador enemigo;
     
     public EstadoDisparando(Disparador e) {
-		enemigo=e;
+        enemigo=e;
 	}
     
+    public void setEnemigo(Disparador e) {
+        enemigo= e;
+    }
+
     public void mover() {
         contadorCiclos++; // El temporizador avanza
-
+        
         if (estaMoviendo) {
             
             // --- ESTADO: MOVIENDO ---
@@ -35,35 +40,35 @@ public class EstadoDisparando extends EstadoBasico {
             } else {
                 enemigo.setEstadoVisual(7);
             }
-                // Verificar si el temporizador de movimiento terminó
+            // Verificar si el temporizador de movimiento terminó
             if (contadorCiclos >= CICLOS_PARA_MOVER && enemigo.estaEnSuelo()) {
                 // Cambiar a estado de disparo
-                	if(enemigo.getDireccion()==1) {
-                		enemigo.setEstadoVisual(8);
-                	}
-                	else {
+                if(enemigo.getDireccion()==1) {
+                    enemigo.setEstadoVisual(8);
+                }
+                else {
                 		enemigo.setEstadoVisual(9);
                 	}
-                estaMoviendo = false;
-                //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
-                contadorCiclos = 0; // Reiniciar temporizador
-            }
-
-        } else {
-            
-            // Estado detenido            
-            
-            
-            // Verificar si el temporizador de disparo terminó
-            if (contadorCiclos >= CICLOS_PARA_DISPARAR) {
-                boolean auxUnDisparo=true;
-                // Acción de disparar
-                if (auxUnDisparo) {
-                    //dispararFuego(enemigo); // Llama al método de disparo
+                    estaMoviendo = false;
+                    //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
+                    contadorCiclos = 0; // Reiniciar temporizador
+                }
+                
+            } else {
+                
+                // Estado detenido            
+                
+                
+                // Verificar si el temporizador de disparo terminó
+                if (contadorCiclos >= CICLOS_PARA_DISPARAR) {
+                    boolean auxUnDisparo=true;
+                    // Acción de disparar
+                    if (auxUnDisparo) {
+                        //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
                     enemigo.disparar();
                 }
-
+                
                 // Volver al estado de movimiento
                 estaMoviendo = true;
                 contadorCiclos = 0; // Reiniciar temporizador
@@ -79,6 +84,13 @@ public class EstadoDisparando extends EstadoBasico {
     public int getClaveVisual() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
+    }
+
+    public void chocarConEscalera(Escalera escalera){
+        int distanciaASubir=enemigo.getY()-escalera.getY()+enemigo.getAlto();
+        EstadoEscalera estadoEscalera=new EstadoEscalera(enemigo);
+		estadoEscalera.setCiclos(distanciaASubir);
+		enemigo.setEstado(estadoEscalera);
     }
 
     public void recibirImpactoDeNieve() {
@@ -101,7 +113,4 @@ public class EstadoDisparando extends EstadoBasico {
 		bro.disminuirVida();
 	}
 	
-	public void setEnemigo(Disparador e) {
-    	enemigo= e;
-    }
 }
