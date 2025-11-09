@@ -79,32 +79,55 @@ public class Nivel {
 	}
 	
 	public void eliminarElemento(ElementoJuego e) {
-		elementosDeJuego.remove(e);
+	    synchronized (elementosDeJuego) {
+			elementosDeJuego.remove(e);
+		}
 		hiloBro.eliminarElemento(e);
 	}
 	
 	public void eliminarMovible(Movible m) {
-		misMovibles.remove(m);
-		elementosDeJuego.remove(m);
+	    synchronized (misMovibles) {
+			misMovibles.remove(m);
+		}
+	    synchronized (elementosDeJuego) {
+			elementosDeJuego.remove(m);
+		}
+		
 		hiloBro.eliminarElemento((ElementoJuego) m);
 		hiloBro.eliminarMovible(m);
 	}
-	public void eliminarPendientes() {
-		for (ElementoJuego e : paraEliminar) {
-            elementosDeJuego.remove(e);
-            misMovibles.remove(e);
-            misEnemigos.remove(e);
-            misPowerUps.remove(e);
-            
-        }
-        paraEliminar.clear();
-	} 
 	
-	 public void marcarParaEliminar(ElementoJuego e) {
+	public void eliminarPendientes() {
+	    LinkedList<ElementoJuego> copiaParaEliminar;
+	    
+	    synchronized (paraEliminar) {
+	        copiaParaEliminar = new LinkedList<>(paraEliminar);
+	        paraEliminar.clear(); 
+	    }
+
+	    for (ElementoJuego e : copiaParaEliminar) {
+	    	synchronized (elementosDeJuego) {
+	            elementosDeJuego.remove(e);
+	        }
+	        synchronized (misMovibles) {
+	            misMovibles.remove(e);
+	        }
+	        synchronized (misEnemigos) {
+	            misEnemigos.remove(e);
+	        }
+	        synchronized (misPowerUps) {
+	            misPowerUps.remove(e);
+	        }
+	    }
+	}
+	
+	public void marcarParaEliminar(ElementoJuego e) {
+	    synchronized (paraEliminar) {
 	        if (!paraEliminar.contains(e)) {
 	            paraEliminar.add(e);
 	        }
 	    }
+	 }
 	
 	public void agregarBro(Bro b) {
 		bro = b;	
@@ -113,9 +136,11 @@ public class Nivel {
 	public void moverIzquierda(boolean b) {
 		bro.moverIzquierda(b);
 	}
+	
 	public void moverDerecha(boolean b) {
 		bro.moverDerecha(b);
 	}
+	
 	public void saltar(Boolean b) {
 		bro.saltar(b);
 	}
@@ -184,18 +209,23 @@ public class Nivel {
 	}
 
 	public void verificarColisionEnemigo() {
-	    Iterator<Enemigo> itEnemigos = misEnemigos.iterator();
-	    while (itEnemigos.hasNext()) {
-	        Enemigo e = itEnemigos.next();
-	        Iterator<ElementoJuego> itElementos = elementosDeJuego.iterator();
-	        while (itElementos.hasNext()) {
-	            ElementoJuego elemento = itElementos.next();
-	            if (e.getBounds().intersects(elemento.getBounds())) {
+	    LinkedList<Enemigo> enemigosCopia;
+	    LinkedList<ElementoJuego> elementosCopia;
+	    synchronized (misEnemigos) {
+	        enemigosCopia = new LinkedList<>(misEnemigos);
+	    }
+	    synchronized (elementosDeJuego) { 
+	        elementosCopia = new LinkedList<>(elementosDeJuego);
+	    }
+
+	    for (Enemigo e : enemigosCopia) {
+	        for (ElementoJuego elemento : elementosCopia) {
+	            if (e.getBounds().intersects(elemento.getBounds()) && e != elemento) {
 	                e.aceptar(elemento);
 	            }
 	        }
 	    }
-	} 
+	}
 	
 	public void disparaBro(DisparoNieve d) {
 		bro.disparar();
@@ -238,6 +268,7 @@ public class Nivel {
 		moviblesPendientes.clear();
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
+
 	}
 	
 	public void aumentarCantIntangibles() {
@@ -255,5 +286,9 @@ public class Nivel {
 	public void setInformacionABro(InfoJugador miInfo) {
 		bro.setInfoJugador(miInfo);
 		
+	}
+	
+	public void darPuntaje(int puntaje) {
+		bro.aumentarPuntaje(puntaje);
 	}
 }

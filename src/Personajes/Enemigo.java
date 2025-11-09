@@ -64,18 +64,23 @@ public abstract class Enemigo extends Personaje{
 	    }
 	}
 
-	public void eliminarme(){	
+	public void eliminarme(){
+		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
+
 	}
 
 	public void setChoqueEntreEnemigo(Enemigo bola,Enemigo enemigo){
 		estadoActual.recibirChoqueEnemigo(bola,enemigo);
 	}
+	
 	public int getVelocidadInicial() {
 		return velocidadInicial;
 	}
+	
+	public void darPuntaje() {}
 	
 
 }

@@ -29,8 +29,8 @@ public class InfoJugador {
 	public int getPuntaje() { return puntaje; }
 	
 	public void setModoJuego(ModoDeJuego m) { modo=m;}
-	public void setPuntaje(int p) {
-	    this.puntaje = p;
+	public void aumentarPuntaje(int p) {
+	    puntaje += p;
 	}
 
 	public void setVida(int v) {

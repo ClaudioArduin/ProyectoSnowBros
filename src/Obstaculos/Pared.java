@@ -17,7 +17,9 @@ public class Pared extends Obstaculo {
 	
 
 	@Override
-	public void visitar(Bro b) {}
+	public void visitar(Bro b) {	
+		if(b.getVelocidadY()>=0) b.setChoqueConPared(this);
+	}
 
 	@Override
 	public void visitar(TrollAmarillo b) {

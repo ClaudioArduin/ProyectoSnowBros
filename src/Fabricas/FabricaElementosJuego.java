@@ -60,22 +60,22 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaMovil crearPlataformaMovil(int x, int y) {
-		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 3, 3, fabricaDeRoperos.crearRoperoPlataformaMovil());
+		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaMovil());
 		return nuevoMovil;
 	}
 	
 	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
-		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 40, 240, fabricaDeRoperos.crearRoperoPlataformaEstatica());
+		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
 		return nuevaEstatica;
 	}
 	
 	public PlataformaQuebradiza crearPlataformaQuebradiza(int x, int y) {
-		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 3, 3, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
+		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
 		return nuevaQuebradiza;
 	}
 	
 	public Escalera crearEscaleraLarga(int x, int y) {
-	    Escalera escaleraLarga = new Escalera(x, y, 50, 350, fabricaDeRoperos.crearRoperoEscaleraLarga());
+	    Escalera escaleraLarga = new Escalera(x, y, 50, 250, fabricaDeRoperos.crearRoperoEscaleraLarga());
 	    return escaleraLarga;
 	}
 
@@ -129,27 +129,27 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Azul crearPowerUpAzul(int x, int y,String archivoSonido) {
-		Azul azul = new Azul(x, y, 16, 16, fabricaDeRoperos.crearRoperoAzul(), archivoSonido);
+		Azul azul = new Azul(x, y, 16, 16, fabricaDeRoperos.crearRoperoAzul(), archivoSonido, 300);
 		return azul;
 	}
 	
 	public Rojo crearPowerUpRojo(int x, int y,String archivoSonido) {
-		Rojo rojo = new Rojo(x, y, 16, 16, fabricaDeRoperos.crearRoperoRojo(), archivoSonido);
+		Rojo rojo = new Rojo(x, y, 16, 16, fabricaDeRoperos.crearRoperoRojo(), archivoSonido, 300);
 		return rojo;
 	}
 	
 	public Fruta crearPowerUpFruta(int x, int y,String archivoSonido) {
-		Fruta fruta = new Fruta(x, y, 16, 16, fabricaDeRoperos.crearRoperoFruta(), archivoSonido);
+		Fruta fruta = new Fruta(x, y, 16, 16, fabricaDeRoperos.crearRoperoFruta(), archivoSonido, 500);
 		return fruta;
 	}
 
 	public Verde crearPowerUpVerde(int x, int y,String archivoSonido) {
-		Verde verde = new Verde(x, y, 16, 16, fabricaDeRoperos.crearRoperoVerde(), archivoSonido);
+		Verde verde = new Verde(x, y, 16, 16, fabricaDeRoperos.crearRoperoVerde(), archivoSonido, 300);
 		return verde;
 	}
 
 	public VidaExtra crearPowerUpVidaExtra(int x, int y,String archivoSonido) {
-		VidaExtra vidaExtra= new VidaExtra(x, y,16, 16,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido);
+		VidaExtra vidaExtra= new VidaExtra(x, y,16, 16,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido, 0);
 		return vidaExtra;
 	}
 

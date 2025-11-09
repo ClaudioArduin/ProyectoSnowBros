@@ -8,6 +8,8 @@ import java.io.ObjectInputStream;
 import java.util.LinkedList;
 import java.util.Random;
 
+import javax.swing.SwingUtilities;
+
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
@@ -170,13 +172,17 @@ public class Juego implements ControladorJuego{
 		
 	}
 	public void ganar() {
-		nivelActual.pararHilo();
-		if (nivelActual.getNumeroDeNivel() == 1){
-	  		generarNivelDos();
-		}else{ 
-			boolean mostrar = modoActual.agregarAlRanking(getNombre(), getPuntaje());
-			controladorGrafica.mostrarPanelGanar(mostrar); 
-		}
+	    nivelActual.pararHilo();
+	    SwingUtilities.invokeLater(new Runnable() {
+	        public void run() {
+	            if (nivelActual.getNumeroDeNivel() == 1) {
+	                generarNivelDos();
+	            } else { 
+	                boolean mostrar = modoActual.agregarAlRanking(getNombre(), getPuntaje());
+	                controladorGrafica.mostrarPanelGanar(mostrar); 
+	            }
+	        }
+	    });
 	}
 
 	@Override

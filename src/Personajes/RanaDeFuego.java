@@ -3,8 +3,11 @@ package Personajes;
 
 import Estrategias.EstadoBasico;
 import Estrategias.EstadoDisparando;
+import Estrategias.EstadoEscalera;
+import java.util.Random;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 
 
@@ -12,10 +15,13 @@ import Obstaculos.ParedDestructible;
 public class RanaDeFuego extends Disparador{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
+	private static final int VELOCIDAD_ESCALERA = 5;
+	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
 	protected int tiempoCaminando = 300;
 	protected int tiempoDisparando = 30;
 	protected int contadorCiclos = 120;
-    protected EstadoDisparando estrategiaDisparar = new EstadoDisparando(this);
+	protected EstadoEscalera estadoEscalera;
+    protected EstadoDisparando estadoDisparar = new EstadoDisparando(this);
 	
 	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estadoActual);
@@ -41,6 +47,17 @@ public class RanaDeFuego extends Disparador{
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 		}
 	}
+
+	public void setChoqueConEscalera(Escalera escalera){
+	
+		Random randomSalirDePlataforma = new Random();
+		int decision = randomSalirDePlataforma.nextInt(100);
+		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
+			int distanciaASubir=y-escalera.getY()+alto;
+			contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
+			estadoActual = new EstadoEscalera(this);
+		}
+	}
 	
 	@Override
 	public void setEstadoVisual(int estadoVisual) {
@@ -58,6 +75,10 @@ public class RanaDeFuego extends Disparador{
 		if(!congelado) {	
 			congelado=true;
 		}
+	}
+	
+	public void darPuntaje() {
+		miNivel.darPuntaje(150);
 	}
 	
 	@Override

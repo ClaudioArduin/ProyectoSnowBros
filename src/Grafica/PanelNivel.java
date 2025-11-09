@@ -2,11 +2,9 @@ package Grafica;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Collection;
 import java.util.LinkedList;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -29,7 +27,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected JPanel panelInfo;
 	protected boolean primerCiclo=true;
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
-	protected LinkedList<ElementoLogico> elementosADibujar;
+	protected LinkedList<ElementoJuego> elementosADibujar;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
@@ -57,10 +55,12 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		this.add(panelInfo, BorderLayout.NORTH);
 	}
 	
-	public void incorporarElemento(ElementoLogico elementoLogico) {
-		this.elementosADibujar.add(elementoLogico);
-	
+	public void incorporarElemento(ElementoJuego elementoLogico) {
+		synchronized (elementosADibujar) {
+			this.elementosADibujar.add(elementoLogico);
+		}
 	}
+	
 	public void keyPressed(KeyEvent e) {
 	    int key = e.getKeyCode();
 	    if (key == KeyEvent.VK_A) getControladorJuego().setMoviendoIzquierda(true);
@@ -100,6 +100,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	public ControladorJuego getControladorJuego() {
 		return controladorVistas.getControlador();
 	}
+	
 	public void actualizarPanelInfo() {
         String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
         
@@ -109,39 +110,37 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	
 	public void eliminarme(ElementoJuego elemento) {
-		elementosADibujar.remove(elemento);
+		synchronized (elementosADibujar) {
+			elementosADibujar.remove(elemento);
+		}
 		this.repaint();
 	}
 	
 	protected void paintComponent(Graphics g) { 
-		try {
-			if(!primerCiclo) {
-				super.paintComponent(g);
-				//LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>((Collection<? extends ElementoJuego>) elementosADibujar);
-				
-				if(this.imagenFondoNivel !=null) {
-					g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
-				}
-				for (ElementoLogico elemento : elementosADibujar) {
-				    if (elemento == null) {
-				        System.err.println("⚠️ elemento nulo en elementosADibujar");
-				        continue;
-				    }
-				    if (elemento.getRopero() == null) {
-				        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
-				        continue;
-				    }
-				    Image spriteActual = elemento.getRopero().getRutaImagenActual();
-				    if (spriteActual != null) {
-				        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
-				    }
-				}
-			}
-			primerCiclo=false;
-		} catch ( java.util.ConcurrentModificationException w) {
-			
+		super.paintComponent(g);
+		LinkedList<ElementoJuego> copiaDeElementos; 
+		synchronized (elementosADibujar) {
+			copiaDeElementos = new LinkedList<>(elementosADibujar);
 		}
-	}
+		
+		if(this.imagenFondoNivel !=null) {
+			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+		}
+		for (ElementoLogico elemento : copiaDeElementos) {
+		    if (elemento == null) {
+		        System.err.println("⚠️ elemento nulo en elementosADibujar");
+		        continue;
+		    }
+		    if (elemento.getRopero() == null) {
+		        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
+		        continue;
+		    }
+		    Image spriteActual = elemento.getRopero().getRutaImagenActual();
+		    if (spriteActual != null) {
+		        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+		    }
+		}
+}
 	
 	private class FontLoader {
 
@@ -168,8 +167,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	        }
 	    }
 	}
+	
 	public void limpiarElementos() {
-	    elementosADibujar.clear();
-	    primerCiclo=true;
+		synchronized (elementosADibujar) {
+			elementosADibujar.clear();
+		}
+		primerCiclo=true;
 	}
 }

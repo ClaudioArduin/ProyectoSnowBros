@@ -4,12 +4,13 @@ import Fabricas.Ropero;
 import Juego.ElementoJuego;
 import Juego.*;
 public abstract class PowerUp extends ElementoJuego {
-	protected int puntaje=300;
+	protected int puntaje;
 	protected float tiempoEnMapa=4f;
 	protected int tiempoEfecto=5000;
 	protected Sonido sonido;
-	public PowerUp(int x, int y,int alto, int ancho, Ropero ropero, String archivoSonido) {
+	public PowerUp(int x, int y,int alto, int ancho, Ropero ropero, String archivoSonido, int p) {
 		super(x,y,alto,ancho, ropero);
+		puntaje = p;
 		this.sonido = new Sonido(archivoSonido);
 	}
 	

@@ -11,14 +11,14 @@ import Personajes.TrollRojo;
 
 public class Azul extends PowerUp {
 	protected int velocidadAgregado = 2;
-	public Azul(int x, int y, int alto, int ancho, Ropero crearRoperoAzul, String archivoSonido) {
-		super(x, y, alto, ancho, crearRoperoAzul, "powerUp.wav");
+	public Azul(int x, int y, int alto, int ancho, Ropero crearRoperoAzul, String archivoSonido, int p) {
+		super(x, y, alto, ancho, crearRoperoAzul, "powerUp.wav", p);
 	}
 	@Override
 	public void visitar(Bro b) {
 	        reproducirSonido();
 	        b.aplicarEfectoVelocidadTemporal(velocidadAgregado, tiempoEfecto);
-	        b.setPuntaje(b.getPuntaje() + this.getPuntaje());
+	        b.aumentarPuntaje(puntaje);
 	        miJuego.setPuntaje(b.getPuntaje());
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);

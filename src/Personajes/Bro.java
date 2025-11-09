@@ -2,6 +2,9 @@ package Personajes;
 
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.Pared;
+import Obstaculos.ParedDestructible;
+import Juego.ElementoJuego;
 import Juego.ModoDeJuego;
 import Juego.Sonido;
 
@@ -14,7 +17,7 @@ public class Bro extends Personaje {
     protected boolean movimientoIzquierda;
     protected boolean saltando;
     protected static final int GRAVEDAD = 3;     
-    protected static final int IMPULSO_SALTO = -25; 
+    protected static final int IMPULSO_SALTO = -30; 
     protected  int VELOCIDAD_MOV = 8;    
     
     //atributos agregados para que ande power up azul
@@ -104,9 +107,15 @@ public class Bro extends Personaje {
     }
     public void setModoJuego(ModoDeJuego modo) {miInformacion.setModoJuego(modo);}
     
-    public void setPuntaje(int p) {miInformacion.setPuntaje(p);}
+    public void aumentarPuntaje(int p) {
+    	miInformacion.aumentarPuntaje(p);
+    	miJuego.setPuntaje(getPuntaje());
+    }
     
-    public void setVida(int v) {miInformacion.setVida(v);}
+    public void setVida(int v) {
+    	miInformacion.setVida(v);
+    	miJuego.setVida(getVida());
+    }
     
     public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
@@ -116,10 +125,21 @@ public class Bro extends Personaje {
     
     public void setNombre(String nombre) {miInformacion.setNombre(nombre);}
     
-    //geters
-
+    public void setMoviendoDerecha(boolean b) {movimientoDerecha=b;}
+    
+    public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
+    
+  //getters
+    public boolean moviendoDerecha() {
+    	return movimientoDerecha;
+    }
+     
+    public boolean moviendoIzquierda() {
+    	return movimientoIzquierda;
+    }
+    
     public int getPuntaje() {return miInformacion.getPuntaje();}
-    //getters
+    
     public int getVelocidad() {return VELOCIDAD_MOV;}
     
     public int getDanio() {return danio;}
@@ -130,7 +150,10 @@ public class Bro extends Personaje {
 	
 	public String getNombre() {return miInformacion.getNombre();}
     //velocidades 
-    public void disminuirVida() {miInformacion.restarVida();}
+    public void disminuirVida() {
+    	miInformacion.restarVida();
+    	miJuego.setVida(getVida());
+    }
     
     public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
     
@@ -162,7 +185,7 @@ public class Bro extends Personaje {
         }
 
         x += velocidadX;
-
+ 
         //Salto
         if (saltando && enSuelo) {
             velocidadY = IMPULSO_SALTO;
@@ -193,7 +216,19 @@ public class Bro extends Personaje {
         }
     }
     
+    public void setChoqueConPared(ElementoJuego pared) {
+    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
+        velocidadX = 0; 
+        movimientoDerecha = false;
+        movimientoIzquierda = false;      
+    }
     
+    public void setChoqueConParedDestructible(ParedDestructible pared) {
+    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
+        velocidadX = 0; 
+        movimientoDerecha = false;
+        movimientoIzquierda = false;       
+    }
     
     //visitor
     public void aceptar(Visitor c) {

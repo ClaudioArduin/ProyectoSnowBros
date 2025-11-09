@@ -2,19 +2,35 @@ package Personajes;
 
 import Estrategias.EstadoMoviendoLateral;
 import Estrategias.EstadoBasico;
+import java.util.Random;
+import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 
 public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
+	private static final int VELOCIDAD_ESCALERA= 5;
+	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
+
+	protected boolean enEscalera=false;
+	protected int ciclosParaSubirEscalera;
+	
 	public TrollRojo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoTrollRojo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoTrollRojo, estadoActual);
 		estadoOriginal = new EstadoMoviendoLateral(this);
 	}
 	
 	public void mover() {
+		if(ciclosParaSubirEscalera>0) {
+			ciclosParaSubirEscalera--;
+		}
+		if(enEscalera&&ciclosParaSubirEscalera<=0){
+			enEscalera=false;
+			estadoActual=estadoOriginal;
+		}
   		estadoActual.mover();
 	}
 	
@@ -35,12 +51,27 @@ public class TrollRojo extends Enemigo {
 	
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
 	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
-
+	public void setChoqueConEscalera(Escalera escalera){
+		
+		Random randomSalirDePlataforma = new Random();
+		int decision = randomSalirDePlataforma.nextInt(100);
+		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
+			enEscalera=true;
+			int distanciaASubir=y-escalera.getY()+alto;
+			ciclosParaSubirEscalera=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
+			estadoActual=new EstadoEscalera(this);
+		}
+        
+	}
 	public void setImpactosDeNieve() {
 		estadoActual.recibirImpactoDeNieve();
 		if(!congelado) {
 			congelado=true;
 		}
+	}
+	
+	public void darPuntaje() {
+		miNivel.darPuntaje(150);
 	}
 	
 	public void aceptar(Visitor c) {

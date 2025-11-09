@@ -14,7 +14,7 @@ public interface ControladorGrafica {
 	public void mostrarPanelModoJuego();
 	public void mostrarPanelGameOver();
 	public void mostrarPanelGanar(boolean b);
-	public void registrarElemento(ElementoLogico elementoLogico);
+	public void registrarElemento(ElementoJuego elementoLogico);
 	public void limpiarPanelNivel();
 	public void eliminarme(ElementoJuego elemento);
 	public void setVida(int v);
