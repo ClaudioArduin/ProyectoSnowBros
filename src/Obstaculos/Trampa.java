@@ -18,8 +18,6 @@ public class Trampa extends Obstaculo{
 	@Override
 	public void visitar(Bro b) {
         b.disminuirVida();
-		b.setX(0);
-		b.setY(0); 
 	}
 	@Override
 	public void visitar(TrollAmarillo b) {b.setChoqueConTrampa();}
