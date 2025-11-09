@@ -8,7 +8,7 @@ import Personajes.Enemigo;
 public class EstadoSaltoAleatorio extends EstadoBasico {
      
     private static final int VELOCIDAD_SAlTO = 4; 
-    private static final int DISTANCIA_SALTO = 150; 
+    private static final int DISTANCIA_SALTO = 100; 
     private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     
@@ -20,6 +20,10 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     private Random random = new Random();
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
+    public EstadoSaltoAleatorio(Enemigo e) {
+    	enemigo=e;
+    }
+    
     public void mover() {
 
         contadorCambio++;
@@ -29,9 +33,11 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
             } else {
                 enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
-                
             }
-                finalizarMovimientoVertical();
+            if(yDestino==enemigo.getY()) {
+            	finalizarMovimientoVertical();
+            	contadorCambio=0;
+            }
         }else {//Horizontal
             if (random.nextInt(200) < 1) { 
                 iniciarMovimientoVertical();
@@ -47,6 +53,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         }
     }
     private void iniciarMovimientoVertical() {
+    	enemigo.setEnSuelo(false);
         estaMoviendoVertical = true; 
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
         // Decide si sube o baja

@@ -1,5 +1,6 @@
 package Estrategias;
 
+import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
@@ -15,6 +16,7 @@ public abstract class EstadoBasico {
     public void recibirImpactoDeNieve() {}
     public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {}
     public void chocarConSensor(){}
+    public void chocarConEscalera(Escalera escalera){}
     public void chocarConSensorFinDeMapa(Enemigo enemigo){}
     public abstract void chocarConPlataforma();
 }

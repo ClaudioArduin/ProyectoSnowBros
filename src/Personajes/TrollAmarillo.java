@@ -24,7 +24,7 @@ public class TrollAmarillo extends Enemigo {
 	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
-		estadoOriginal = new EstadoSaltoAleatorio();
+		estadoOriginal = new EstadoSaltoAleatorio(this);
 	}
 	
 	public void mover() {
@@ -50,8 +50,8 @@ public class TrollAmarillo extends Enemigo {
 
 	public void setChoqueConEscalera(Escalera escalera){
 		
-		Random randomSalirDePlataforma = new Random();
-		int decision = randomSalirDePlataforma.nextInt(100);
+		Random randomParaUsarEscalera = new Random();
+		int decision = randomParaUsarEscalera.nextInt(100);
 		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
 			enEscalera=true;
 			int distanciaASubir=y-escalera.getY()+alto;
