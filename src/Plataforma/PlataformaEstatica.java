@@ -1,7 +1,7 @@
 package Plataforma;
 
-import Estrategias.EstrategiaBasicaDeMovimientoLateral;
-import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstadoMoviendoLateral;
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;

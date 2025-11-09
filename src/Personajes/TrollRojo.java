@@ -1,10 +1,9 @@
 package Personajes;
 
+import Estrategias.EstadoMoviendoLateral;
+import Estrategias.EstadoBasico;
 import java.util.Random;
-
-import Estrategias.EstrategiaBasicaDeMovimientoLateral;
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaEscalera;
+import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Escalera;
@@ -19,9 +18,9 @@ public class TrollRojo extends Enemigo {
 	protected boolean enEscalera=false;
 	protected int ciclosParaSubirEscalera;
 	
-	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstrategiaDeMovimiento estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoTrollRojo, estrategiaActual);
-		estrategiaOriginal = new EstrategiaBasicaDeMovimientoLateral();
+	public TrollRojo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoTrollRojo,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, velocidadInicial, roperoTrollRojo, estadoActual);
+		estadoOriginal = new EstadoMoviendoLateral(this);
 	}
 	
 	public void mover() {
@@ -30,27 +29,28 @@ public class TrollRojo extends Enemigo {
 		}
 		if(enEscalera&&ciclosParaSubirEscalera<=0){
 			enEscalera=false;
-			estrategiaActual=estrategiaOriginal;
+			estadoActual=estadoOriginal;
 		}
-  		estrategiaActual.mover(this);
-		
+  		estadoActual.mover();
 	}
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}
 	
 	public void setChocarConSensor(){
-		estrategiaActual.chocarConSensor(this);
+		estadoActual.chocarConSensor();
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estrategiaActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa(this);
 	}
 	
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
+	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
 	public void setChoqueConEscalera(Escalera escalera){
 		
 		Random randomSalirDePlataforma = new Random();
@@ -59,17 +59,12 @@ public class TrollRojo extends Enemigo {
 			enEscalera=true;
 			int distanciaASubir=y-escalera.getY()+alto;
 			ciclosParaSubirEscalera=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
-			EstrategiaEscalera estrategiaEscalera =new EstrategiaEscalera();
-			estrategiaActual=estrategiaEscalera;
+			estadoActual=new EstadoEscalera(this);
 		}
         
 	}
-
-	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
-	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
-	
 	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
+		estadoActual.recibirImpactoDeNieve();
 		if(!congelado) {
 			congelado=true;
 		}
@@ -85,7 +80,7 @@ public class TrollRojo extends Enemigo {
 
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 	@Override

@@ -3,14 +3,15 @@ package Estrategias;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaCongelado extends EstrategiaDeMovimiento {
+public class EstadoCongelado extends EstadoBasico {
 	
-	public EstrategiaCongelado(Enemigo e){
-		e.darPuntaje();
+	protected Enemigo enemigo;
+	
+	public EstadoCongelado(Enemigo e) {
+		enemigo=e;
 	}
 
-    @Override
-    public void mover(Enemigo enemigo) {
+    public void mover() {
     	enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
     }
 
@@ -19,15 +20,24 @@ public class EstrategiaCongelado extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
     
-    public void recibirColisionConBro(Enemigo enemigo,Bro bro) {
+    public void recibirColisionConBro(Bro bro) {
         final int DERECHA = 1;
         final int IZQUIERDA = -1;
-        EstrategiaAvalancha estrategiaAvalancha= new EstrategiaAvalancha();
+        EstadoAvalancha estrategiaAvalancha= new EstadoAvalancha(enemigo);
         if (bro.getX()<enemigo.getX()) {
             estrategiaAvalancha.setDireccion(DERECHA);    
         } else {
             estrategiaAvalancha.setDireccion(IZQUIERDA);
         }  
-        enemigo.setEstrategiaDeMovimiento(estrategiaAvalancha);
-    }   
+        enemigo.setEstado(estrategiaAvalancha);
+    }
+   
+	public void chocarConPlataforma() {
+        enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
+    }
+	
+	public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
 }

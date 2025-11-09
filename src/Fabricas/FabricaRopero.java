@@ -118,9 +118,8 @@ public class FabricaRopero {
 	public Ropero crearRoperoFantasma() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(0, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");
-		retornar.put(1, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");//derecha
-		retornar.put(2, rutaCarpeta+"/BolaFuego/bola_fuego_der.png");//izquierda
+		retornar.put(1, rutaCarpeta+"/Calabaza/fantasma_der.png");//derecha
+		retornar.put(2, rutaCarpeta+"/Calabaza/fantasma_izq.png");//izquierda
 	
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
@@ -271,7 +270,7 @@ public class FabricaRopero {
 	public Ropero crearRoperoDisparoBomba() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
-		retornar.put(0, rutaCarpeta+".png");
+		retornar.put(0, rutaCarpeta+"/Jefes/disparo_bomba.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
@@ -387,11 +386,11 @@ public class FabricaRopero {
 	public Ropero crearRoperoMoghera() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
-		retornar.put(0, rutaCarpeta+"/PowerUps/VidaExtra.png");
+		retornar.put(0, rutaCarpeta+"/Jefes/Moghera.png");
 		//llenar el mapeo
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
@@ -400,7 +399,7 @@ public class FabricaRopero {
 	public Ropero crearRoperoKamakichi() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
-		retornar.put(0, rutaCarpeta+".png");
+		retornar.put(0, rutaCarpeta+"/Jefes/Gamakichi.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);

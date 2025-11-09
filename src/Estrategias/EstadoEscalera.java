@@ -2,11 +2,16 @@ package Estrategias;
 
 import Personajes.Bro;
 import Personajes.Enemigo;
-public class EstrategiaEscalera extends EstrategiaDeMovimiento {
+public class EstadoEscalera extends EstadoBasico {
     private static final int VELOCIDAD=5;
+    protected Enemigo enemigo;
+    
+    public EstadoEscalera(Enemigo e) {
+    	enemigo=e;
+    }
     
     @Override
-    public void mover(Enemigo enemigo) {
+    public void mover() {
         enemigo.setY(enemigo.getY()-VELOCIDAD);
     }
 
@@ -17,13 +22,13 @@ public class EstrategiaEscalera extends EstrategiaDeMovimiento {
     }
 
     @Override
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+    public void recibirColisionConBro(Bro bro) {
         bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
     }
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
 			enemigo.setEstadoVisual(4);
 		}
@@ -32,5 +37,10 @@ public class EstrategiaEscalera extends EstrategiaDeMovimiento {
 		}
 
     }
-    
+
+	@Override
+	public void chocarConPlataforma() {
+		// TODO Auto-generated method stub
+		
+	}
 }

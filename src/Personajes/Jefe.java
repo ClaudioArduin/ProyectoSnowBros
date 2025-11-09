@@ -1,12 +1,12 @@
 package Personajes;
 
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 
-public abstract class Jefe extends Personaje{
+public abstract class Jefe extends Enemigo{
 
-	public Jefe(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
+	public Jefe(int x, int y, int alto, int velocidadInicial, int ancho, Ropero ropero, EstadoBasico estrategia) {
+		super(x, y, alto, ancho, ancho, ropero, estrategia);
 		// TODO Auto-generated constructor stub
 	}
-
 }

@@ -24,6 +24,7 @@ public class Nivel {
 	protected int numeroDeNivel;
 	protected int cantIntangibles;
 	protected int tiempoHastaCalabaza;
+	public boolean deboGenerarJefe;
 	
 	public Nivel(Juego j) {
 		miJuego = j;
@@ -39,6 +40,7 @@ public class Nivel {
 		hiloBro = new HiloParaBro();
 		tiempoHastaCalabaza=1000;
 		cantIntangibles=0;
+		deboGenerarJefe=true;
 	}
 	
 	public void repintarPanel() { 
@@ -186,6 +188,10 @@ public class Nivel {
 		 return miJuego.getModoJuego();
 	}
 	
+	public void setdeboGenerarJefe(boolean b) {
+		deboGenerarJefe = b;
+	}
+	
 	public void setNumeroDeNivel(int n) {
 		numeroDeNivel = n;
 		
@@ -228,12 +234,21 @@ public class Nivel {
 	public void actualizar(float tiempoTranscurrido) {
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
-		LinkedList<Enemigo> enemigos = misEnemigos;
 		for (Enemigo e : misEnemigos) {
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
+		if(!deboGenerarJefe) {
+			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
+		}
+		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){
+			miJuego.generarMoghera(500, 400);
+			deboGenerarJefe=false;
+		}
+		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
+			miJuego.generarKamakichi(500, 450);
+			deboGenerarJefe=false;
+		}
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
 		}

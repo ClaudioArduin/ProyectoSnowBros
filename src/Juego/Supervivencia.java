@@ -10,7 +10,7 @@ import Personajes.Enemigo;
 public class Supervivencia extends ModoDeJuego {
 
 	@Override
-	public void checkearGanar(int cantEnemigos, int puntaje) {
+	public void checkearEnemigos(int cantEnemigos, int puntaje) {
 		
 		if (cantEnemigos==0 && puntaje >= 3000) {
 			ganar();

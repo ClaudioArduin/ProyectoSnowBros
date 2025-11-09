@@ -3,16 +3,20 @@ package Estrategias;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
+public class EstadoSemiCongelado extends EstadoBasico {
 	
     private static final int MAX_IMPACTOS = 3;
     private int impactosRecibidos=1;
     private int tiempoCongelado=1000;
     private int PRIMER_ESTADO_CONGELACION = 4;
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
+    protected Enemigo enemigo;
     
-    @Override
-    public void mover(Enemigo enemigo) {
+    public EstadoSemiCongelado(Enemigo e) {
+		enemigo=e;
+	}
+    
+    public void mover() {
 //        int nuevoY = enemigo.getY() ;
 //        enemigo.setY(nuevoY);
 //        int nuevoX = enemigo.getX() ;
@@ -32,11 +36,11 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
             }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
         	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
-            enemigo.setEstrategiaDeMovimiento(new EstrategiaCongelado(enemigo));
+            enemigo.setEstado(new EstadoCongelado(enemigo));
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
-        		enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
+        		enemigo.setEstado(enemigo.getEstrategiaOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
             
@@ -48,12 +52,21 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
+    public void recibirImpactoDeNieve() {
         impactosRecibidos++;
         tiempoCongelado=+2000;
     }
 
     @Override
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {}
+    public void recibirColisionConBro(Bro bro) {}
+    
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
+    
+    public void chocarConPlataforma() {
+    	enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
+    }
     
 }

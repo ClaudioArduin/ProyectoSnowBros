@@ -1,19 +1,19 @@
 package Personajes;
 
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Moghera extends Jefe{
 
-	public Moghera(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
+	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
+		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
 		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public void mover() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
+		estadoActual.mover();
 	}
 
 	@Override
@@ -44,8 +44,7 @@ public class Moghera extends Jefe{
 
 	@Override
 	public void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+		
 	}
 
 }

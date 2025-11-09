@@ -1,30 +1,30 @@
 package Personajes;
 
 
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaFlotante;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoFlotante;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Fantasma extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	public Fantasma(int x, int y, int ancho, int alto, int vI, Ropero roperoParaFantasma,EstrategiaDeMovimiento estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoParaFantasma, estrategiaActual);
-		estrategiaOriginal = new EstrategiaFlotante();
+	public Fantasma(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaFantasma,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, velocidadInicial, roperoParaFantasma, estadoActual);
+		estadoOriginal = new EstadoFlotante();
 	}
 
 	@Override
 	public  void setEstadoVisual(int estadoVisual) {miEstilo.setEstadoActual(estadoVisual);}
 	
-	public void setImpactosDeNieve() {estrategiaActual.recibirImpactoDeNieve(this);}
+	public void setImpactosDeNieve() {estadoActual.recibirImpactoDeNieve();}
 	
 	public void mover() {
-		estrategiaActual.mover(this);
+		estadoActual.mover();
 	}
 	
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
@@ -35,7 +35,7 @@ public class Fantasma extends Enemigo {
 	@Override
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 

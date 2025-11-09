@@ -1,15 +1,19 @@
 package Estrategias;
 
 import java.util.Random;
-
 import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento {
-
-    @Override
-    public void mover(Enemigo  enemigo) {
+public class EstadoMoviendoLateral extends EstadoBasico {
+    
+	protected Enemigo enemigo;
+	
+	public EstadoMoviendoLateral(Enemigo e) {
+		enemigo=e;
+	}
+	
+    public void mover() {
         int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
         int nuevaY = enemigo.getY() + 5;
         enemigo.setY(nuevaY);
@@ -21,7 +25,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         }
     }
     
-    public void recibirGolpePared(Enemigo enemigo) {
+    public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }
     
@@ -37,8 +41,8 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
 			enemigo.setEstadoVisual(4);
 		}
@@ -48,7 +52,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 
     }
     
-    public void chocarConPlataforma(Enemigo enemigo) {
+    public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
         if(enemigo.getDireccion()==1) {
@@ -58,7 +62,7 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
 			enemigo.getRopero().setEstadoActual(2);
 		}
     }
-    public void chocarConSensor(Enemigo enemigo) {
+    public void chocarConSensor() {
         if(enemigo.estaEnSuelo()){
             Random randomSalirDePlataforma = new Random();
             int decision = randomSalirDePlataforma.nextInt(100);
@@ -68,15 +72,24 @@ public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento 
             if(enemigo.getDireccion()==1) {
                 enemigo.setX(enemigo.getX()+1);
             }else{
-                enemigo.setX(enemigo.getX()-1);
+                 enemigo.setX(enemigo.getX()-1);
             }
             enemigo.setEnSuelo(false);
         }
 	}
     
-	public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e) {
-		e.cambiarDireccion();
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
+    
+	public void recibirGolpeParedDestructible(ParedDestructible pared) {
+		enemigo.cambiarDireccion();
 	}
 
-
+	@Override
+	public void recibirColisionConBro(Bro bro) {
+		bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+	}
 }

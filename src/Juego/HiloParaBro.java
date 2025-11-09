@@ -41,6 +41,7 @@ public class HiloParaBro extends Thread {
         while (seguir) {
         	if (modo.getJuegoActivo()) {
         		bro.mover();
+        		if(!elementosMovibles.isEmpty())
         		for (Movible e : elementosMovibles) {
         			e.mover();
         		}

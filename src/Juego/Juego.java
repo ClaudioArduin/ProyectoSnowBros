@@ -17,6 +17,8 @@ import Personajes.Calabaza;
 import Personajes.Enemigo;
 import Personajes.Fantasma;
 import Personajes.InfoJugador;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
 
@@ -249,5 +251,20 @@ public class Juego implements ControladorJuego{
 		f.setNivel(nivelActual);
 		nivelActual.aumentarCantIntangibles();
 	}
-
+	
+	public void generarKamakichi(int x, int y) {
+		Kamakichi k = miFabrica.crearKamakichi(x, y);
+		nivelActual.agregarElemento(k);
+		nivelActual.agregarMovible(k);
+		k.setJuego(this);
+		k.setNivel(nivelActual);
+	}
+	public void generarMoghera(int x, int y) {
+		Moghera m = miFabrica.crearMoghera(x, y);
+		nivelActual.agregarElemento(m);
+		nivelActual.agregarMovible(m);
+		nivelActual.agregarEnemigo(m);
+		m.setJuego(this);
+		m.setNivel(nivelActual);
+	}
 }

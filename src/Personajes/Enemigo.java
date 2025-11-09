@@ -1,15 +1,15 @@
 package Personajes;
 
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaDetenida;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoDetenido;
 import Fabricas.Ropero;
 import Juego.Sonido;
 
 
 
 public abstract class Enemigo extends Personaje{
-	protected EstrategiaDeMovimiento estrategiaActual;
-	protected EstrategiaDeMovimiento estrategiaOriginal;
+	protected EstadoBasico estadoActual;
+	protected EstadoBasico estadoOriginal;
 	protected boolean eliminado;
 	protected int velocidadInicial;
 
@@ -18,12 +18,12 @@ public abstract class Enemigo extends Personaje{
 	protected float tiempoCongeladoRestante;
 
 	protected Sonido sonidoChoque;
-	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
+	public Enemigo(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero,EstadoBasico estadoActual) {
 		super(x, y, alto, ancho, ropero);
-		this.estrategiaActual=estrategiaActual;
+		this.estadoActual=estadoActual;
 		velocidadY=5;
-		velocidadX=vI;
-		velocidadInicial=vI;
+		velocidadX=velocidadInicial;
+		this.velocidadInicial=velocidadInicial;
 		tiempoCongeladoRestante=0.0f;
 		sonidoChoque= new Sonido("colisionBroEnemigo.wav");
 		
@@ -36,17 +36,17 @@ public abstract class Enemigo extends Personaje{
     }
 	public void setCongelado(boolean congelado){this.congelado=congelado;}
 	
-	public void setEstrategiaDeMovimiento(EstrategiaDeMovimiento estrategia) {this.estrategiaActual = estrategia;}
+	public void setEstado(EstadoBasico estado) {this.estadoActual = estado;}
 	
-	public void setChocarConPlataforma() {estrategiaActual.chocarConPlataforma(this);}
+	public void setChocarConPlataforma() {estadoActual.chocarConPlataforma();}
 	
-	public EstrategiaDeMovimiento getEstrategiaOriginal() {
-		return estrategiaOriginal;
+	public EstadoBasico getEstrategiaOriginal() {
+		return estadoOriginal;
 	} 
 	
 	public void detenerTemporalmente(int milisegundos) {
 		if (!detenido) {
-	        setEstrategiaDeMovimiento(new EstrategiaDetenida()); 
+	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
 	    }
 		tiempoCongeladoRestante = milisegundos / 1000.0f;
@@ -56,7 +56,7 @@ public abstract class Enemigo extends Personaje{
 	    if (detenido) {
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
-	            setEstrategiaDeMovimiento(estrategiaOriginal); 
+	            setEstado(estadoOriginal); 
 	            detenido = false;
 	            tiempoCongeladoRestante = 0;
 	        }
@@ -73,7 +73,7 @@ public abstract class Enemigo extends Personaje{
 	}
 
 	public void setChoqueEntreEnemigo(Enemigo bola,Enemigo enemigo){
-		estrategiaActual.recibirChoqueEnemigo(bola,enemigo);
+		estadoActual.recibirChoqueEnemigo(bola,enemigo);
 	}
 	
 	public int getVelocidadInicial() {

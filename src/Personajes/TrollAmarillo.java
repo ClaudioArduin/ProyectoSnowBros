@@ -2,55 +2,33 @@ package Personajes;
 
 import java.util.Random;
 
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaEscalera;
-import Estrategias.EstrategiaSaltar;
-import Estrategias.EstrategiaSaltarAbajo;
-import Estrategias.EstrategiaTorllAmarillo;
-import Estrategias.EstrategiaSemiCongelado;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoSaltando;
+import Estrategias.EstadoSaltandoAbajo;
+import Estrategias.EstadoSaltoAleatorio;
+import Estrategias.EstadoSemiCongelado;
+import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 
 public class TrollAmarillo extends Enemigo {  
+    protected EstadoBasico estrategiaSaltar = new EstadoSaltando(this);
+    protected EstadoBasico estrategiaSaltarAbajo = new EstadoSaltandoAbajo(this);
+    protected int tiempoRestanteEstrategia = 180;
     private static final int VELOCIDAD_ESCALERA = 5;
 	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
-	protected EstrategiaDeMovimiento estrategiaSaltar = new EstrategiaSaltar();
-    protected EstrategiaDeMovimiento estrategiaSaltarAbajo = new EstrategiaSaltarAbajo();
-    protected int tiempoRestanteEstrategia = 80;
 	protected int tiempoDeSaltos = 50/10;
 	protected boolean enEscalera=false;
 	
-	public TrollAmarillo(int x, int y, int ancho, int alto, int vI, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoParaTrollAmarillo, estrategiaActual);
-		estrategiaOriginal = new EstrategiaTorllAmarillo();
+	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
+		estadoOriginal = new EstadoSaltoAleatorio();
 	}
 	
 	public void mover() {
-		if(!congelado) {
-			if (tiempoRestanteEstrategia >0) {
-				tiempoRestanteEstrategia--;
-			}
-			if(tiempoRestanteEstrategia==0) {
-				Random random = new Random();
-				int decision = random.nextInt(100);
-				if(decision<100) {
-					if(enEscalera&&tiempoRestanteEstrategia<=0){
-						enEscalera=false;
-						estrategiaActual=estrategiaOriginal;
-					}else{
-						estrategiaActual=estrategiaOriginal;
-						tiempoRestanteEstrategia = 180 + random.nextInt(120);
-					}
-				}
-				else {
-					estrategiaActual = (random.nextBoolean()) ? estrategiaSaltar : estrategiaSaltarAbajo;
-					tiempoRestanteEstrategia=tiempoDeSaltos;
-				}
-			}
-			estrategiaActual.mover(this);
-		}
+		estadoActual.mover();
 	}
 	
 	public void setEstadoVisual(int estadoVisual){
@@ -58,15 +36,15 @@ public class TrollAmarillo extends Enemigo {
 	}
 	
 	public void setChocarConSensor(){
-		estrategiaActual.chocarConSensor(this);
+		estadoActual.chocarConSensor();
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estrategiaActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa(this);
 	}
 
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? 1 : 2);
 	}
 
@@ -78,22 +56,21 @@ public class TrollAmarillo extends Enemigo {
 			enEscalera=true;
 			int distanciaASubir=y-escalera.getY()+alto;
 			tiempoRestanteEstrategia=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
-			EstrategiaEscalera estrategiaEscalera =new EstrategiaEscalera();
-			estrategiaActual=estrategiaEscalera;
+			estadoActual=new EstadoEscalera(this);
 		}
         
 	}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
 	
 	public void setChoqueConTrampa() {
-		estrategiaActual.recibirGolpeConTrampa(this);
+		estadoActual.recibirGolpeConTrampa();
 	}
 
 	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
+		estadoActual.recibirImpactoDeNieve();
 		if(!congelado) {
-			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+			setEstado(new EstadoSemiCongelado(this));
 			congelado=true;
 		}
 	}
@@ -108,7 +85,7 @@ public class TrollAmarillo extends Enemigo {
 
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 	@Override

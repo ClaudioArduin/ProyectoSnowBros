@@ -5,23 +5,22 @@ import java.util.Random;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
+public class EstadoSaltoAleatorio extends EstadoBasico {
      
-    private static final int VELOCIDAD = 4;
     private static final int VELOCIDAD_SAlTO = 4; 
     private static final int DISTANCIA_SALTO = 150; 
-    
     private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     
     private boolean estaMoviendoVertical = false;
     private int yDestino;
+    
+    protected Enemigo enemigo;
 
     private Random random = new Random();
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
-    @Override
-    public void mover(Enemigo enemigo) {
+    public void mover() {
 
         contadorCambio++;
         
@@ -32,10 +31,10 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
                 enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
                 
             }
-                finalizarMovimientoVertical(enemigo);
+                finalizarMovimientoVertical();
         }else {//Horizontal
             if (random.nextInt(200) < 1) { 
-                iniciarMovimientoVertical(enemigo);
+                iniciarMovimientoVertical();
             }
             if(contadorCambio > 50 && random.nextInt(100) < 2) { 
             enemigo.cambiarDireccion();
@@ -47,7 +46,7 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
             enemigo.setX(nuevaX);
         }
     }
-    private void iniciarMovimientoVertical(Enemigo enemigo) {
+    private void iniciarMovimientoVertical() {
         estaMoviendoVertical = true; 
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
         // Decide si sube o baja
@@ -57,13 +56,13 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
             this.yDestino=proxYDestino;
         }
     }
-    private void finalizarMovimientoVertical(Enemigo enemigo) {
+    private void finalizarMovimientoVertical() {
         estaMoviendoVertical = false;
         enemigo.setVelocidadX(enemigo.getVelocidadInicial());
         // Vuelve a colisionar con plataformas 
     }
     
-    public void recibirGolpePared(Enemigo enemigo) {
+    public void recibirGolpePared() {
         enemigo.cambiarDireccion();
         contadorCambio = 0;
     }
@@ -74,11 +73,11 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
         
     }
 
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
 
-    public void chocarConPlataforma(Enemigo enemigo) {
+    public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
         	if(enemigo.getDireccion()==1) {
@@ -93,4 +92,14 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     public int getClaveVisual() {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
+    
+    public void setEnemigo(Enemigo e) {
+    	enemigo = e;
+    }
+	@Override
+	public void recibirColisionConBro(Bro bro) {
+		bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+	}
 }

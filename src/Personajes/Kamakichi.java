@@ -1,12 +1,13 @@
 package Personajes;
 
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Kamakichi extends Jefe{
 
-	public Kamakichi(int x, int y, int alto, int ancho, Ropero ropero) {
-		super(x, y, alto, ancho, ropero);
+	public Kamakichi(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
+		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
 		// TODO Auto-generated constructor stub
 	}
 

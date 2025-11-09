@@ -3,8 +3,8 @@ package Fabricas;
 import Personajes.*;
 import Plataforma.*;
 import PowerUps.*;
-import Estrategias.EstrategiaBasicaDeMovimientoCaida;
-import Estrategias.EstrategiaFlotante;
+import Estrategias.EstadoCayendo;
+import Estrategias.EstadoFlotante;
 import Obstaculos.*;
 import Proyectil.*;
 
@@ -22,30 +22,40 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}  
 	
 	public TrollRojo crearTrollRojo(int x, int y) {
+		EstadoCayendo estado = new EstadoCayendo();
 		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
-		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 64, 64, 3, roperoParaTrollRojo,new EstrategiaBasicaDeMovimientoCaida());
+		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 64, 64, 3, roperoParaTrollRojo,estado);
+		estado.setEnemigo(nuevoTrollRojo);
 		return nuevoTrollRojo;
 	}
 	
 	public TrollAmarillo crearTrollAmarillo(int x, int y) {
+		EstadoCayendo estado = new EstadoCayendo();
 		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
-		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 64, 64, 4, roperoParaTrollAmarillo,new EstrategiaBasicaDeMovimientoCaida());
+		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 64, 64, 4, roperoParaTrollAmarillo,estado);
+		estado.setEnemigo(nuevoTrollAmarillo);
 		return nuevoTrollAmarillo;
 	}
 	
 	public RanaDeFuego crearRanaDeFuego(int x, int y) {
+		EstadoCayendo estado = new EstadoCayendo();
 		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
-		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 64, 64, 3, roperoParaRanaDeFuego ,new EstrategiaBasicaDeMovimientoCaida());
+		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 64, 64, 3, roperoParaRanaDeFuego ,estado);
+		estado.setEnemigo(nuevoRanaDeFuego);
 		return nuevoRanaDeFuego;
 	}
 	
 	public Calabaza crearCalabaza(int x, int y) {
-		Calabaza nuevoCalabaza = new Calabaza(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoCalabaza(),new EstrategiaFlotante());
+		EstadoFlotante estado = new EstadoFlotante();
+		Calabaza nuevoCalabaza = new Calabaza(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoCalabaza(),estado);
+		estado.setEnemigo(nuevoCalabaza);
 		return nuevoCalabaza;
 	}
 	
 	public Fantasma crearFantasma(int x, int y) {
-		Fantasma nuevoFantasma = new Fantasma(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoFantasma(),new EstrategiaFlotante());
+		EstadoFlotante estado = new EstadoFlotante();
+		Fantasma nuevoFantasma = new Fantasma(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoFantasma(),estado);
+		estado.setEnemigo(nuevoFantasma);
 		return nuevoFantasma;
 	}
 	
@@ -146,5 +156,19 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public DisparoNieve crearDisparoNieve(int x, int y, int direccion) {
 		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
 		return disparo;
+	}
+	
+	public Kamakichi crearKamakichi(int x, int y) {
+		EstadoCayendo estado = new EstadoCayendo();
+		Kamakichi k = new Kamakichi(x, y, 150, 150, 2, fabricaDeRoperos.crearRoperoKamakichi(), estado);
+		estado.setEnemigo(k);
+		return k;
+	}
+	
+	public Moghera crearMoghera(int x, int y) {
+		EstadoCayendo estado = new EstadoCayendo();
+		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), estado);
+		estado.setEnemigo(m);
+		return m;
 	}
 }
