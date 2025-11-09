@@ -32,7 +32,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
 		elementosADibujar= new LinkedList<>();
-		imagenFondoNivel = new ImageIcon(getClass().getResource("/Recursos/FondoNivel.png")).getImage();
+		imagenFondoNivel = new ImageIcon(getClass().getResource("/Recursos/FondoNivel1.png")).getImage();
 		setLayout(new BorderLayout()); 
 		this.setFocusable(true);
 		this.requestFocusInWindow();
