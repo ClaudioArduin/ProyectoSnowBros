@@ -147,4 +147,14 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
 		return disparo;
 	}
+	
+	public Kamakichi crearKamakichi(int x, int y) {
+		Kamakichi k = new Kamakichi(x, y, 150, 150, 2, fabricaDeRoperos.crearRoperoKamakichi(), new EstrategiaBasicaDeMovimientoCaida());
+		return k;
+	}
+	
+	public Moghera crearMoghera(int x, int y) {
+		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), new EstrategiaBasicaDeMovimientoCaida());
+		return m;
+	}
 }

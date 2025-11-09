@@ -390,13 +390,13 @@ public class FabricaRopero {
 		//llenar el mapeo
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(200, 200, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
 	}
 	
-	public Ropero crearRoperoGamakichi() {
+	public Ropero crearRoperoKamakichi() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/Jefes/Gamakichi.png");

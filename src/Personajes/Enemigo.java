@@ -18,12 +18,12 @@ public abstract class Enemigo extends Personaje{
 	protected float tiempoCongeladoRestante;
 
 	protected Sonido sonidoChoque;
-	public Enemigo(int x, int y, int alto, int ancho, int vI, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
+	public Enemigo(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero,EstrategiaDeMovimiento estrategiaActual) {
 		super(x, y, alto, ancho, ropero);
 		this.estrategiaActual=estrategiaActual;
 		velocidadY=5;
-		velocidadX=vI;
-		velocidadInicial=vI;
+		velocidadX=velocidadInicial;
+		this.velocidadInicial=velocidadInicial;
 		tiempoCongeladoRestante=0.0f;
 		sonidoChoque= new Sonido("colisionBroEnemigo.wav");
 		
