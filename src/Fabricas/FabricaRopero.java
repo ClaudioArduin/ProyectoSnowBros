@@ -32,7 +32,8 @@ public class FabricaRopero {
 		retornar.put(11, rutaCarpeta+"/Bro/bro_empuja_der.png");
 		retornar.put(12, rutaCarpeta+"/Bro/bro_disp_izq.png");
 		retornar.put(13, rutaCarpeta+"/Bro/bro_disp_der.png"); 
-		retornar.put(14, rutaCarpeta+"/Bro/bro_muriendo.png"); 
+		retornar.put(14, rutaCarpeta+"/Bro/bro_muriendo.png");
+		retornar.put(15, rutaCarpeta+"/Bro/bro_subiendo_escalera_der.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(64, 64, Image.SCALE_SMOOTH);
