@@ -85,7 +85,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
-		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 3, 3, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 40, 240, fabricaDeRoperos.crearRoperoSueloResbaladizo());
 		return nuevoSueloResbaladizo;
 	} 
 	
@@ -110,7 +110,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
-		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 110, fabricaDeRoperos.crearRoperoParedDestructible());
+		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 90, fabricaDeRoperos.crearRoperoParedDestructible());
 		return nuevaParedDestructible;
 	}
 	
