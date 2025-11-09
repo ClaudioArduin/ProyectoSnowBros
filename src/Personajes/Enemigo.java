@@ -40,7 +40,7 @@ public abstract class Enemigo extends Personaje{
 	
 	public void setChocarConPlataforma() {estadoActual.chocarConPlataforma();}
 	
-	public EstadoBasico getEstrategiaOriginal() {
+	public EstadoBasico getEstadoOriginal() {
 		return estadoOriginal;
 	} 
 	

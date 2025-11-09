@@ -14,9 +14,8 @@ public class Escalera extends Obstaculo{
 	public Escalera(int x, int y, int ancho, int alto, Ropero roperoParaEscalera) {
 		super(x, y, alto, ancho, roperoParaEscalera);
 	}
-
 	@Override
-	public void visitar(Bro b) {}
+	public void visitar(Bro b) {b.setChoqueConEscalera(); System.out.println("Bro está colisionando con la escalera");}
 	@Override
 	public void visitar(TrollAmarillo b) {b.setChoqueConEscalera(this);}
 	@Override

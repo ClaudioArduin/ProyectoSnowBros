@@ -36,7 +36,7 @@ public class EstadoCayendo extends EstadoBasico {
     
     
     public void chocarConPlataforma() {
-        enemigo.setEstado(enemigo.getEstrategiaOriginal());
+        enemigo.setEstado(enemigo.getEstadoOriginal());
         enemigo.setEnSuelo(true);
     }
     public void chocarConSensor(){}

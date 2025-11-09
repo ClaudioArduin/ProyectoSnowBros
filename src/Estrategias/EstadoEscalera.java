@@ -5,14 +5,13 @@ import Personajes.Enemigo;
 public class EstadoEscalera extends EstadoBasico {
     private static final int VELOCIDAD=5;
     protected Enemigo enemigo;
-    
     public EstadoEscalera(Enemigo e) {
     	enemigo=e;
     }
-    
     @Override
     public void mover() {
-        enemigo.setY(enemigo.getY()-VELOCIDAD);
+
+    		enemigo.setY(enemigo.getY()-VELOCIDAD);
     }
 
     @Override
@@ -23,7 +22,6 @@ public class EstadoEscalera extends EstadoBasico {
 
     @Override
     public void recibirColisionConBro(Bro bro) {
-        bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
     }

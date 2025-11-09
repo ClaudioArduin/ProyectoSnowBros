@@ -199,6 +199,7 @@ public class Nivel {
 	
 	private void verificarColisionBro() {
 	    bro.setEnSuelo(false);
+	    
 	    Iterator<ElementoJuego> it = elementosDeJuego.iterator();
 	    while (it.hasNext()) {
 	        ElementoJuego elemento = it.next();
@@ -206,6 +207,7 @@ public class Nivel {
 	            bro.aceptar(elemento);
 	        }
 	    }
+	    
 	}
 
 	public void verificarColisionEnemigo() {
