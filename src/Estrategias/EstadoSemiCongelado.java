@@ -40,7 +40,7 @@ public class EstadoSemiCongelado extends EstadoBasico {
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
-        		enemigo.setEstado(enemigo.getEstrategiaOriginal());
+        		enemigo.setEstado(enemigo.getEstadoOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
             

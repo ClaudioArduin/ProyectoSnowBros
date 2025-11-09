@@ -15,11 +15,7 @@ import Obstaculos.ParedDestructible;
 public class RanaDeFuego extends Disparador{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	private static final int VELOCIDAD_ESCALERA = 5;
 	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
-	protected int tiempoCaminando = 300;
-	protected int tiempoDisparando = 30;
-	protected int contadorCiclos = 120;
 	protected EstadoEscalera estadoEscalera;
     protected EstadoDisparando estadoDisparar = new EstadoDisparando(this);
 	
@@ -53,9 +49,7 @@ public class RanaDeFuego extends Disparador{
 		Random randomParaUsarEscalera = new Random();
 		int decision = randomParaUsarEscalera.nextInt(100);
 		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
-			int distanciaASubir=y-escalera.getY()+alto;
-			contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
-			estadoActual = new EstadoEscalera(this);
+			estadoActual.chocarConEscalera(escalera); 
 		}
 	}
 	
@@ -63,8 +57,6 @@ public class RanaDeFuego extends Disparador{
 	public void setEstadoVisual(int estadoVisual) {
 		miEstilo.setEstadoActual(estadoVisual);
 	}
-	
-	public void setContadorCiclos() {contadorCiclos=150;}
 	
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
 	
