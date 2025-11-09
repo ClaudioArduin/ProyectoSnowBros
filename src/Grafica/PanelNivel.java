@@ -58,9 +58,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	public void incorporarElemento(ElementoJuego elementoLogico) {
-		this.elementosADibujar.add(elementoLogico);
-	
+		synchronized (elementosADibujar) {
+			this.elementosADibujar.add(elementoLogico);
+		}
 	}
+	
 	public void keyPressed(KeyEvent e) {
 	    int key = e.getKeyCode();
 	    if (key == KeyEvent.VK_A) getControladorJuego().setMoviendoIzquierda(true);
@@ -100,6 +102,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	public ControladorJuego getControladorJuego() {
 		return controladorVistas.getControlador();
 	}
+	
 	public void actualizarPanelInfo() {
         String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
         
@@ -109,33 +112,37 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	
 	public void eliminarme(ElementoJuego elemento) {
-		elementosADibujar.remove(elemento);
+		synchronized (elementosADibujar) {
+			elementosADibujar.remove(elemento);
+		}
 		this.repaint();
 	}
 	
 	protected void paintComponent(Graphics g) { 
-			super.paintComponent(g);
-			LinkedList<ElementoJuego> copiaDeElementos = new LinkedList<ElementoJuego>() ;
-			copiaDeElementos.addAll(elementosADibujar);
-			if(this.imagenFondoNivel !=null) {
-				g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
-			}
-			for (ElementoLogico elemento : elementosADibujar) {
-			    if (elemento == null) {
-			        System.err.println("⚠️ elemento nulo en elementosADibujar");
-			        continue;
-			    }
-			    if (elemento.getRopero() == null) {
-			        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
-			        continue;
-			    }
-			    Image spriteActual = elemento.getRopero().getRutaImagenActual();
-			    if (spriteActual != null) {
-			        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
-			    }
-			}
-			copiaDeElementos.clear();
-	}
+		super.paintComponent(g);
+		LinkedList<ElementoJuego> copiaDeElementos; 
+		synchronized (elementosADibujar) {
+			copiaDeElementos = new LinkedList<>(elementosADibujar);
+		}
+		
+		if(this.imagenFondoNivel !=null) {
+			g.drawImage(this.imagenFondoNivel, 0, 0, this.getWidth(), this.getHeight(), null);
+		}
+		for (ElementoLogico elemento : copiaDeElementos) {
+		    if (elemento == null) {
+		        System.err.println("⚠️ elemento nulo en elementosADibujar");
+		        continue;
+		    }
+		    if (elemento.getRopero() == null) {
+		        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
+		        continue;
+		    }
+		    Image spriteActual = elemento.getRopero().getRutaImagenActual();
+		    if (spriteActual != null) {
+		        g.drawImage(spriteActual, elemento.getX(), elemento.getY(), null);
+		    }
+		}
+}
 	
 	private class FontLoader {
 
@@ -162,8 +169,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	        }
 	    }
 	}
+	
 	public void limpiarElementos() {
-	    elementosADibujar.clear();
-	    primerCiclo=true;
+		synchronized (elementosADibujar) {
+			elementosADibujar.clear();
+		}
+		primerCiclo=true;
 	}
 }

@@ -65,7 +65,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Escalera crearEscaleraLarga(int x, int y) {
-	    Escalera escaleraLarga = new Escalera(x, y, 50, 350, fabricaDeRoperos.crearRoperoEscaleraLarga());
+	    Escalera escaleraLarga = new Escalera(x, y, 50, 250, fabricaDeRoperos.crearRoperoEscaleraLarga());
 	    return escaleraLarga;
 	}
 
