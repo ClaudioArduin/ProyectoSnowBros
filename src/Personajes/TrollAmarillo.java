@@ -53,10 +53,7 @@ public class TrollAmarillo extends Enemigo {
 		Random randomParaUsarEscalera = new Random();
 		int decision = randomParaUsarEscalera.nextInt(100);
 		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
-			enEscalera=true;
-			int distanciaASubir=y-escalera.getY()+alto;
-			tiempoRestanteEstrategia=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
-			estadoActual=new EstadoEscalera(this);
+			estadoActual.chocarConEscalera(escalera); 
 		}
         
 	}

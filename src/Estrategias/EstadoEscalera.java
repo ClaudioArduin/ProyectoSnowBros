@@ -32,8 +32,7 @@ public class EstadoEscalera extends EstadoBasico {
 
     @Override
     public void recibirColisionConBro(Bro bro) {
-		bro.setX(0);
-		bro.setY(0);
+		bro.disminuirVida();
     }
     public void recibirImpactoDeNieve() {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));

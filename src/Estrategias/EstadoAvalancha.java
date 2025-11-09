@@ -47,7 +47,6 @@ public class EstadoAvalancha extends EstadoBasico {
    }
     
    public void recibirGolpeConTrampa() {
-	   System.out.println("aa");
 	   enemigo.eliminarme();}
     
     public void recibirColisionConBro(Bro bro) {

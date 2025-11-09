@@ -60,7 +60,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaMovil crearPlataformaMovil(int x, int y) {
-		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaMovil());
+		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 100, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
 		return nuevoMovil;
 	}
 	
@@ -85,7 +85,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
+<<<<<<< HEAD
 		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 40, 240, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+=======
+		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 220, 1, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		return nuevoSueloResbaladizo;
 	} 
 	

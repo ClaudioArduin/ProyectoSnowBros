@@ -1,6 +1,8 @@
 package Estrategias;
 
 import java.util.Random;
+
+import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
@@ -31,8 +33,6 @@ public class EstadoMoviendoLateral extends EstadoBasico {
     
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
     }
 
 
@@ -62,6 +62,14 @@ public class EstadoMoviendoLateral extends EstadoBasico {
 			enemigo.getRopero().setEstadoActual(2);
 		}
     }
+
+    public void chocarConEscalera(Escalera escalera){
+        int distanciaASubir=enemigo.getY()-escalera.getY()+enemigo.getAlto();
+        EstadoEscalera estadoEscalera=new EstadoEscalera(enemigo);
+		estadoEscalera.setCiclos(distanciaASubir);
+		enemigo.setEstado(estadoEscalera);
+    }
+    
     public void chocarConSensor() {
         if(enemigo.estaEnSuelo()){
             Random randomSalirDePlataforma = new Random();
@@ -89,7 +97,5 @@ public class EstadoMoviendoLateral extends EstadoBasico {
 	@Override
 	public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
 	}
 }
