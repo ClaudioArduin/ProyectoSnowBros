@@ -9,7 +9,6 @@ import Personajes.Enemigo;
 public class EstrategiaBasicaDeMovimientoLateral extends EstrategiaDeMovimiento {
     
     private static int VELOCIDAD = 3; 
-    @Override
     public void mover(Enemigo  enemigo) {
         int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
         int nuevaY = enemigo.getY() + 5;

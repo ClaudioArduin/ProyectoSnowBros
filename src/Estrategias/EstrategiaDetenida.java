@@ -5,7 +5,6 @@ import Personajes.Enemigo;
 
 public class EstrategiaDetenida extends EstrategiaDeMovimiento{
 
-	@Override
 	public void mover(Enemigo enemigo) {
 	}
 

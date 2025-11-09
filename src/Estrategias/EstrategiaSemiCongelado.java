@@ -11,7 +11,6 @@ public class EstrategiaSemiCongelado extends EstrategiaDeMovimiento {
     private int PRIMER_ESTADO_CONGELACION = 4;
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
     
-    @Override
     public void mover(Enemigo enemigo) {
 //        int nuevoY = enemigo.getY() ;
 //        enemigo.setY(nuevoY);

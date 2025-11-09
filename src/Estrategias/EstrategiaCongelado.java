@@ -5,7 +5,6 @@ import Personajes.Enemigo;
 
 public class EstrategiaCongelado extends EstrategiaDeMovimiento {
 
-    @Override
     public void mover(Enemigo enemigo) {
     	enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
     }

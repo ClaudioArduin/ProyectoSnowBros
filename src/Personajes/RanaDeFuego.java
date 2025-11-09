@@ -10,7 +10,7 @@ import Obstaculos.ParedDestructible;
 
 
 
-public class RanaDeFuego extends Enemigo {
+public class RanaDeFuego extends Disparador{
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
 	protected int tiempoCaminando = 300;
@@ -31,28 +31,7 @@ public class RanaDeFuego extends Enemigo {
 	}
 	
 	public void mover() {
-		if(!congelado && !detenido) {
-			contadorCiclos--;
-			if(estadoActual == EstadoAI.DISPARANDO) {
-				estrategiaDisparar.mover(this);
-				if(contadorCiclos<=0) {
-					estrategiaDisparar.resetearDispare();
-					estadoActual = EstadoAI.CAMINANDO;
-					contadorCiclos = tiempoCaminando;
-				}
-			}
-			else {
-				estrategiaCaminar.mover(this);
-				if(contadorCiclos<=0) {
-					estadoActual = EstadoAI.DISPARANDO;
-					contadorCiclos = tiempoDisparando;
-					disparar();
-				}
-			}
-		}
-		else {
-			estrategiaActual.mover(this);
-		}
+		estrategiaActual.mover(this);
 	}
 	
 	public void setChocarConSensor(){
@@ -122,5 +101,5 @@ public class RanaDeFuego extends Enemigo {
 	public void disparar() {
 		miJuego.disparar(this);
 	}
-
+	
 }

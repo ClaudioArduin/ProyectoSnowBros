@@ -6,7 +6,6 @@ import Personajes.Enemigo;
 
 public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
  
-    @Override
     public void mover(Enemigo enemigo) {
         enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
         if(enemigo.getDireccion()==1) {

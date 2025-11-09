@@ -20,7 +20,6 @@ public class EstrategiaTorllAmarillo extends EstrategiaDeMovimiento {
     private Random random = new Random();
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
-    @Override
     public void mover(Enemigo enemigo) {
 
         contadorCambio++;

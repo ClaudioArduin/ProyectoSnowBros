@@ -7,7 +7,6 @@ public class EstrategiaSaltarAbajo extends EstrategiaDeMovimiento{
 	
     private static final int DISTANCIA_SALTO=50;
     
-    @Override
     public void mover(Enemigo enemigo) {
         int nuevaX =enemigo.getX()+DISTANCIA_SALTO;
         if (nuevaX<600) {

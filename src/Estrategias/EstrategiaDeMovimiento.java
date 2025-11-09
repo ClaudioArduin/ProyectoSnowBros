@@ -5,7 +5,6 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 
 public abstract class EstrategiaDeMovimiento {
-    public abstract void mover(Enemigo enemigo);
     public abstract int getClaveVisual();
     public abstract void recibirColisionConBro(Enemigo enemigo, Bro bro) ;
     public  void recibirGolpePared(Enemigo enemigo){}

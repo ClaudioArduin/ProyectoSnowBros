@@ -16,7 +16,6 @@ public class EstrategiaFlotante extends EstrategiaDeMovimiento {
 
     private int dirX = 0;
     private int dirY = 0;
-    @Override
     
     public void mover(Enemigo enemigo) {
         contadorMovimiento++;
