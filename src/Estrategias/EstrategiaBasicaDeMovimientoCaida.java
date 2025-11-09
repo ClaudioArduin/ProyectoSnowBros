@@ -8,7 +8,7 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
  
     @Override
     public void mover(Enemigo enemigo) {
-        enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
+        enemigo.setY(enemigo.getY() +10);
         if(enemigo.getDireccion()==1) {
         	enemigo.setEstadoVisual(6);
         }

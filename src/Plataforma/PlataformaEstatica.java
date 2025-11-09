@@ -24,8 +24,7 @@ public class PlataformaEstatica  extends Plataforma  {
 	}
 	@Override
 	public void visitar(TrollAmarillo b) {
-		b.setY(b.getY()-5);
-        b.setEnSuelo(true);
+		b.setChocarConPlataforma();
 	}
 	@Override
 	public void visitar(TrollRojo b) {

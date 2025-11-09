@@ -15,7 +15,7 @@ public class EstrategiaSaltar extends EstrategiaDeMovimiento {
         }
         if (nuevaY>0) {
             
-            enemigo.setY(enemigo.getY()-DISTANCIA_SALTO);
+            enemigo.setY(enemigo.getY()-10);
         }   
     }
 

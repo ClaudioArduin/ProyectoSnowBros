@@ -18,13 +18,13 @@ public class Escalera extends Obstaculo{
 	@Override
 	public void visitar(Bro b) {}
 	@Override
-	public void visitar(TrollAmarillo b) {}
+	public void visitar(TrollAmarillo b) {b.setChoqueConEscalera(this);}
 	@Override
-	public void visitar(TrollRojo b) {}
+	public void visitar(TrollRojo b) {b.setChoqueConEscalera(this);}
 	@Override
 	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {}
+	public void visitar(RanaDeFuego b) {b.setChoqueConEscalera(this);}
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override
