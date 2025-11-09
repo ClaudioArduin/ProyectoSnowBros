@@ -33,7 +33,7 @@ public class Bro extends Personaje {
     protected int danioTemporalAgregado;
     //sonido
     protected Sonido sonidoSalto;
-    
+    //escalera
     protected boolean estaEnEscalera;
     protected boolean enPlataformaResbaladiza;
     
@@ -49,9 +49,6 @@ public class Bro extends Personaje {
         sonidoSalto = new Sonido("saltoBro.wav"); 
         
     }
-    //metodos para cuando suba la escalera
-    public void setChoqueConEscalera() {estaEnEscalera=true;}
-      
     //metodos que sirven en power up
     public void actualizar(float tiempoTranscurrido) {
         // --- Efecto de Velocidad Temporal (Poción Azul) ---
@@ -139,6 +136,7 @@ public class Bro extends Personaje {
     public void setMoviendoDerecha(boolean b) {movimientoDerecha=b;}
     
     public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
+  //metodos para cuando suba la escalera
     
     public void setVelocidad (int velocidad) {
     	VELOCIDAD_MOV = velocidad;
@@ -148,6 +146,7 @@ public class Bro extends Personaje {
     	enPlataformaResbaladiza = b;
     }
     
+    public void setChoqueConEscalera() {estaEnEscalera=true;}
   //getters
     public boolean moviendoDerecha() {
     	return movimientoDerecha;
@@ -215,10 +214,15 @@ public class Bro extends Personaje {
 
         }
         //escalera
-        if(estaEnEscalera && saltando) {
-        	y-=5;
-        	miEstilo.setEstadoActual(7);
-  
+        if(estaEnEscalera){
+        	if(saltando) {
+        		y-=5;
+        		miEstilo.setEstadoActual(15);
+        	}
+        	else if(!saltando && !enSuelo) {
+        		y+=5;
+        		miEstilo.setEstadoActual(15);
+        	}
         }
         
         //caida por gravedad si no esta en la escalera
