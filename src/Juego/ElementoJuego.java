@@ -9,7 +9,7 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	 protected int x, y, alto, ancho;
 	 protected Ropero miEstilo;
 	 protected Observer observer; 
-	 protected Nivel miNivel;
+	 protected Nivel miNivel; 
 	 protected Juego miJuego;
 	 protected int ultimaDireccion = 1;
 	 

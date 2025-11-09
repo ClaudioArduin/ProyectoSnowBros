@@ -34,8 +34,6 @@ public class DisparoFuego extends Proyectil{
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
 		miJuego.setVida(b.getVida());
 		miNivel.marcarParaEliminar((ElementoJuego) this);
 		miJuego.eliminarme(this);

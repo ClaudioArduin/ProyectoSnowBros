@@ -20,7 +20,13 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(Bro b) {
-		if(b.getVelocidadY()>=0) b.setEnSuelo(true);
+		if(b.getVelocidadY()>=0) {
+			b.setEnSuelo(true);
+			if(b.getEnSueloResbaladizo()) {
+				b.setVelocidad(b.getVelocidad()*2);
+				b.setEnSueloResbaladizo(false);
+			}
+		}else b.setEnSuelo(false);
 	}
 	@Override
 	public void visitar(TrollAmarillo b) {
