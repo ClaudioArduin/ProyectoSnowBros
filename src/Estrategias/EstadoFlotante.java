@@ -56,14 +56,12 @@ public class EstadoFlotante extends EstadoBasico {
     public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }
-    
-    public void setEnemigo(Enemigo e) {
-    	enemigo=e;
-    }
    
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-    
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
 }

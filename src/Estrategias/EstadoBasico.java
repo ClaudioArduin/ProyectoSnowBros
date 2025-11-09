@@ -16,4 +16,5 @@ public abstract class EstadoBasico {
     public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {}
     public void chocarConSensor(){}
     public void chocarConSensorFinDeMapa(Enemigo enemigo){}
+    public abstract void chocarConPlataforma();
 }

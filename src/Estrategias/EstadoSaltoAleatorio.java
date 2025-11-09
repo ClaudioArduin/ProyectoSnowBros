@@ -74,7 +74,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     }
 
     public void recibirImpactoDeNieve() {
-        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
 
     public void chocarConPlataforma() {

@@ -2,7 +2,6 @@ package Personajes;
 
 import Estrategias.EstadoFlotante;
 import Estrategias.EstadoBasico;
-import Estrategias.EstadoFlotante;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -10,9 +9,9 @@ public class Calabaza extends Enemigo{
 	
 	protected int tiempoHastaFantasma;
 	
-	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstadoBasico estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
-		estrategiaOriginal = new EstadoFlotante();
+	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, vI, roperoParaCalabaza, estadoActual);
+		estadoOriginal = new EstadoFlotante();
 		tiempoHastaFantasma=1000;
 	}
 	
@@ -21,18 +20,18 @@ public class Calabaza extends Enemigo{
 		if(tiempoHastaFantasma==0) {
 			miJuego.generarFantasma(x, y);
 		}
-		estrategiaActual.mover(this);
+		estadoActual.mover();
 	}
 	
 	@Override
 	public void setEstadoVisual(int estadoVisual) {miEstilo.setEstadoActual(estadoVisual);}
 	
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 	}
 	
 	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
+		estadoActual.recibirImpactoDeNieve();
 	}
 	@Override
 	public void aceptar(Visitor c) {
@@ -41,7 +40,7 @@ public class Calabaza extends Enemigo{
 	@Override
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 	@Override

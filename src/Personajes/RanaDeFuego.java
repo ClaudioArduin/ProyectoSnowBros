@@ -1,7 +1,6 @@
 package Personajes;
 
 
-import Estrategias.EstadoMoviendoLateral;
 import Estrategias.EstadoBasico;
 import Estrategias.EstadoDisparando;
 import Fabricas.Ropero;
@@ -16,34 +15,28 @@ public class RanaDeFuego extends Disparador{
 	protected int tiempoCaminando = 300;
 	protected int tiempoDisparando = 30;
 	protected int contadorCiclos = 120;
-	protected enum EstadoAI {
-        CAMINANDO,
-        DISPARANDO
-    }
-	protected EstadoAI estadoActual = EstadoAI.CAMINANDO;
-	protected EstadoBasico estrategiaCaminar = new EstadoMoviendoLateral();
-    protected EstadoDisparando estrategiaDisparar = new EstadoDisparando();
+    protected EstadoDisparando estrategiaDisparar = new EstadoDisparando(this);
 	
-	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstadoBasico estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
+	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estadoActual);
 		velocidadInicial=vI;
-		estrategiaOriginal= new EstadoMoviendoLateral();
+		estadoOriginal= new EstadoDisparando(this);
 	}
 	
 	public void mover() {
-		estrategiaActual.mover(this);
+		estadoActual.mover();
 	}
 	
 	public void setChocarConSensor(){
-		estrategiaActual.chocarConSensor(this);
+		estadoActual.chocarConSensor();
 	}
 
 	public void setChocarConSensorFinDeMapa(){
-		estrategiaActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa(this);
 	}
 
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 		if(miEstilo.getEstadoActual()==1) {
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 		}
@@ -56,12 +49,12 @@ public class RanaDeFuego extends Disparador{
 	
 	public void setContadorCiclos() {contadorCiclos=150;}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
 	
-	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
+	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
 
 	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
+		estadoActual.recibirImpactoDeNieve();
 		if(!congelado) {	
 			congelado=true;
 		}
@@ -74,7 +67,7 @@ public class RanaDeFuego extends Disparador{
 
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 

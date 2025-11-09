@@ -6,6 +6,10 @@ import Personajes.Enemigo;
 public class EstadoDetenido extends EstadoBasico{
 	
 	protected Enemigo enemigo;
+	
+	public EstadoDetenido(Enemigo e) {
+		enemigo=e;
+	}
 
 	public void mover() {
 	}
@@ -21,17 +25,15 @@ public class EstadoDetenido extends EstadoBasico{
     }
 	@Override
 	public void recibirImpactoDeNieve() {
-	    enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
+	    enemigo.setEstado(new EstadoSemiCongelado(enemigo));
 	    enemigo.setCongelado(true);
 	    enemigo.reproducirSonidoChoque();
-	}
-
-	public void setEnemigo(Enemigo e) {
-		enemigo=e;
 	}
 	public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-
+	public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
 }

@@ -9,35 +9,35 @@ import Obstaculos.ParedDestructible;
 public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstadoBasico estrategiaActual) {
-		super(x,y,alto,ancho, vI, roperoTrollRojo, estrategiaActual);
-		estrategiaOriginal = new EstadoMoviendoLateral();
+	public TrollRojo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoTrollRojo,EstadoBasico estadoActual) {
+		super(x,y,alto,ancho, velocidadInicial, roperoTrollRojo, estadoActual);
+		estadoOriginal = new EstadoMoviendoLateral(this);
 	}
 	
 	public void mover() {
-  		estrategiaActual.mover(this);
+  		estadoActual.mover();
 	}
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}
 	
 	public void setChocarConSensor(){
-		estrategiaActual.chocarConSensor(this);
+		estadoActual.chocarConSensor();
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estrategiaActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa(this);
 	}
 	
 	public void setChoqueConPared() {
-		estrategiaActual.recibirGolpePared(this);
+		estadoActual.recibirGolpePared();
 		miEstilo.setEstadoActual((miEstilo.getEstadoActual()==1) ? CAMINANDO_DERECHA : CAMINANDO_IZQUIERDA);
 	}
 	
-	public void setChoqueConParedDestructible(ParedDestructible pared) {estrategiaActual.recibirGolpeParedDestructible(pared, this);}
-	public void setChoqueConTrampa() {estrategiaActual.recibirGolpeConTrampa(this);}
+	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
+	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
 
 	public void setImpactosDeNieve() {
-		estrategiaActual.recibirImpactoDeNieve(this);
+		estadoActual.recibirImpactoDeNieve();
 		if(!congelado) {
 			congelado=true;
 		}
@@ -49,7 +49,7 @@ public class TrollRojo extends Enemigo {
 
 	public void visitar(Bro b) {
 		reproducirSonidoChoque();
-		estrategiaActual.recibirColisionConBro(this,b);
+		estadoActual.recibirColisionConBro(b);
 		miJuego.setVida(b.getVida());
 	}
 	@Override

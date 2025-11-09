@@ -8,6 +8,11 @@ import Personajes.Enemigo;
 public class EstadoMoviendoLateral extends EstadoBasico {
     
 	protected Enemigo enemigo;
+	
+	public EstadoMoviendoLateral(Enemigo e) {
+		enemigo=e;
+	}
+	
     public void mover() {
         int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadInicial());
         int nuevaY = enemigo.getY() + 5;
@@ -37,7 +42,7 @@ public class EstadoMoviendoLateral extends EstadoBasico {
     }
 
     public void recibirImpactoDeNieve() {
-        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
 			enemigo.setEstadoVisual(4);
 		}
@@ -73,6 +78,10 @@ public class EstadoMoviendoLateral extends EstadoBasico {
         }
 	}
     
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
+    
 	public void recibirGolpeParedDestructible(ParedDestructible pared) {
 		enemigo.cambiarDireccion();
 	}
@@ -83,9 +92,4 @@ public class EstadoMoviendoLateral extends EstadoBasico {
 		bro.setX(0);
 		bro.setY(0);
 	}
-	
-	public void setEnemigo(Enemigo e) {
-		enemigo=e;
-	}
-
 }

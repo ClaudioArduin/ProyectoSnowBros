@@ -14,6 +14,10 @@ public class EstadoDisparando extends EstadoBasico {
     private static final int CICLOS_PARA_DISPARAR = 50;
     protected Disparador enemigo;
     
+    public EstadoDisparando(Disparador e) {
+		enemigo=e;
+	}
+    
     public void mover() {
         contadorCiclos++; // El temporizador avanza
 
@@ -78,7 +82,7 @@ public class EstadoDisparando extends EstadoBasico {
     }
 
     public void recibirImpactoDeNieve() {
-        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
@@ -94,13 +98,12 @@ public class EstadoDisparando extends EstadoBasico {
     }
 	@Override
 	public void recibirColisionConBro(Bro bro) {
-		// TODO Auto-generated method stub
-		
+		bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
 	}
 	
 	public void setEnemigo(Disparador e) {
-		enemigo=e;
-		
-	}
-    
+    	enemigo= e;
+    }
 }

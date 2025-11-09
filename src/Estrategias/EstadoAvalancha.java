@@ -11,6 +11,10 @@ public class EstadoAvalancha extends EstadoBasico {
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
     protected Enemigo enemigo;
     
+    public EstadoAvalancha(Enemigo e) {
+    	enemigo=e;
+    }
+    
     public void mover() {
         int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
         int nuevaY = enemigo.getY() +5;
@@ -57,15 +61,13 @@ public class EstadoAvalancha extends EstadoBasico {
 
         }
     }
-    
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
 		enemigo.getRopero().setEstadoActual(3);
-    }
-    
-    public void setEnemigo(Enemigo e) {
-    	enemigo = e;
     }
     
 }

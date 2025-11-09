@@ -9,6 +9,10 @@ public class EstadoSaltando extends EstadoBasico {
     private int nuevaY=0; 
     protected Enemigo enemigo;
     
+    public EstadoSaltando(Enemigo e) {
+		enemigo=e;
+	}
+    
     public void mover() {
         if(enemigo.estaEnSuelo()==true){
             nuevaY =enemigo.getY()-DISTANCIA_SALTO;
@@ -33,7 +37,7 @@ public class EstadoSaltando extends EstadoBasico {
     }
     
     public void recibirImpactoDeNieve() {
-        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
 			enemigo.getRopero().setEstadoActual(4);
 		}
@@ -41,14 +45,11 @@ public class EstadoSaltando extends EstadoBasico {
 			enemigo.getRopero().setEstadoActual(5);
 		}
     }
-    
-    public void setEnemigo(Enemigo e) {
-    	enemigo = e;
-    }
-    
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-    
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
+    }
 }

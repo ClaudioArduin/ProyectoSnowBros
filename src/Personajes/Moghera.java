@@ -13,7 +13,7 @@ public class Moghera extends Jefe{
 
 	@Override
 	public void mover() {
-		estrategiaActual.mover(this);
+		estadoActual.mover();
 	}
 
 	@Override

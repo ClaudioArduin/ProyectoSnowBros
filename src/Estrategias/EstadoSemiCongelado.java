@@ -12,6 +12,10 @@ public class EstadoSemiCongelado extends EstadoBasico {
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
     protected Enemigo enemigo;
     
+    public EstadoSemiCongelado(Enemigo e) {
+		enemigo=e;
+	}
+    
     public void mover() {
 //        int nuevoY = enemigo.getY() ;
 //        enemigo.setY(nuevoY);
@@ -32,11 +36,11 @@ public class EstadoSemiCongelado extends EstadoBasico {
             }
         }else if(impactosRecibidos>=MAX_IMPACTOS){
         	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
-            enemigo.setEstrategiaDeMovimiento(new EstadoCongelado());
+            enemigo.setEstado(new EstadoCongelado(enemigo));
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
-        		enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
+        		enemigo.setEstado(enemigo.getEstrategiaOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
             
