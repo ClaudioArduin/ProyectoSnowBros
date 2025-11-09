@@ -252,7 +252,7 @@ public class FabricaRopero {
 		
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(100, 40, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(200, 40, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);

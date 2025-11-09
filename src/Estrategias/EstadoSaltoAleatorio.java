@@ -7,8 +7,8 @@ import Personajes.Enemigo;
 
 public class EstadoSaltoAleatorio extends EstadoBasico {
      
-    private static final int VELOCIDAD_SAlTO = 4; 
-    private static final int DISTANCIA_SALTO = 100; 
+    private static final int VELOCIDAD_SAlTO = 5; 
+    private static final int DISTANCIA_SALTO = 90; 
     private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     
@@ -42,7 +42,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
             if (random.nextInt(200) < 1) { 
                 iniciarMovimientoVertical();
             }
-            if(contadorCambio > 50 && random.nextInt(100) < 2) { 
+            if(contadorCambio > 50 && random.nextInt(100) < 50) { 
             enemigo.cambiarDireccion();
             contadorCambio = 0;
             }
@@ -82,14 +82,17 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     }
 
     public void chocarConPlataforma() {
-        enemigo.setY(enemigo.getY()-5);
-        enemigo.setEnSuelo(true);
-        	if(enemigo.getDireccion()==1) {
-        		enemigo.setEstadoVisual(1);
-        	}
-        	else {
-        		enemigo.setEstadoVisual(2);
-        	}
+        if(!estaMoviendoVertical){
+            enemigo.setY(enemigo.getY()-5);
+            enemigo.setEnSuelo(true);
+                if(enemigo.getDireccion()==1) {
+                    enemigo.setEstadoVisual(1);
+                }
+                else {
+                    enemigo.setEstadoVisual(2);
+                }
+
+        }
     }
     
     @Override
