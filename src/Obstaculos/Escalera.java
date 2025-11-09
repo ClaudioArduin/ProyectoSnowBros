@@ -29,5 +29,4 @@ public class Escalera extends Obstaculo{
 	@Override
 	public void visitar(Jefe b) {}
 
-	
 }
