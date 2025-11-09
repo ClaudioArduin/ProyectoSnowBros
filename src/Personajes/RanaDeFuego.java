@@ -50,8 +50,8 @@ public class RanaDeFuego extends Disparador{
 
 	public void setChoqueConEscalera(Escalera escalera){
 	
-		Random randomSalirDePlataforma = new Random();
-		int decision = randomSalirDePlataforma.nextInt(100);
+		Random randomParaUsarEscalera = new Random();
+		int decision = randomParaUsarEscalera.nextInt(100);
 		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
 			int distanciaASubir=y-escalera.getY()+alto;
 			contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
