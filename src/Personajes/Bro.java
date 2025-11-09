@@ -1,5 +1,7 @@
 package Personajes;
 
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Pared;
@@ -31,6 +33,10 @@ public class Bro extends Personaje {
     protected int danioTemporalAgregado;
     //sonido
     protected Sonido sonidoSalto;
+    
+    protected boolean estaEnEscalera;
+    
+
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         miInformacion = new InfoJugador();
@@ -39,7 +45,11 @@ public class Bro extends Personaje {
         velocidadTemporalAgregada=0;
         velocidadOriginal=VELOCIDAD_MOV;
         sonidoSalto = new Sonido("saltoBro.wav"); 
+        
     }
+    //metodos para cuando suba la escalera
+    public void setChoqueConEscalera() {estaEnEscalera=true;}
+      
     //metodos que sirven en power up
     public void actualizar(float tiempoTranscurrido) {
         // --- Efecto de Velocidad Temporal (Poción Azul) ---
@@ -54,10 +64,10 @@ public class Bro extends Personaje {
             }
            
             }
-        mover();
-        }
+        
+        
 
-        /*// --- Efecto Temporal de Daño (Poción Roja) ---
+        //  Efecto Temporal de Daño (Poción Roja) 
         if (efectoDanioActivo) {
             tiempoRestanteEfectoDanio -= tiempoTranscurrido;
             
@@ -66,9 +76,8 @@ public class Bro extends Personaje {
                 efectoDanioActivo = false;
                 danioTemporalAgregado = 0;
             }
-        }*/
-
-        // Después de actualizar efectos, seguís con el resto del comportamiento
+        }
+    } 
 
     public void aplicarEfectoVelocidadTemporal(int aumento, int duracionMiliSegundos) {
         float duracionSegundos =duracionMiliSegundos / 1000.0f; 
@@ -86,7 +95,7 @@ public class Bro extends Personaje {
     }
     //metodo para power up rojo
     public void aplicarEfectoDanioTemporal(int aumento, int duracionMiliSegundos) {
-        float duracionSegundos = (float) duracionMiliSegundos / 1000.0f;
+        float duracionSegundos = duracionMiliSegundos / 1000.0f;
 
         if (efectoDanioActivo) {
             tiempoRestanteEfectoDanio = duracionSegundos;
@@ -167,36 +176,43 @@ public class Bro extends Personaje {
     public void saltar(boolean b) {saltando = b;}
     
     public void mover() {
-        //Movimiento lateral
-        if (movimientoIzquierda) {
-            velocidadX = -VELOCIDAD_MOV;
-            miEstilo.setEstadoActual(2); 
-            ultimaDireccion= -1;
-
-        } else if (movimientoDerecha) {
-            velocidadX = VELOCIDAD_MOV;
-            miEstilo.setEstadoActual(6);
-            ultimaDireccion = 1;
-
-        } else {
-            velocidadX = 0;
-            miEstilo.setEstadoActual((ultimaDireccion == 1) ? 4 : 0);
-
-        }
-
-        x += velocidadX;
- 
+        //Movimiento lateral si no esta en escalera
+	        if (movimientoIzquierda) {
+	            velocidadX = -VELOCIDAD_MOV;
+	            miEstilo.setEstadoActual(2); 
+	            ultimaDireccion= -1;
+	
+	        } else if (movimientoDerecha) {
+	            velocidadX = VELOCIDAD_MOV;
+	            miEstilo.setEstadoActual(6);
+	            ultimaDireccion = 1;
+	
+	        } else {
+	            velocidadX = 0;
+	            miEstilo.setEstadoActual((ultimaDireccion == 1) ? 4 : 0);
+	
+	        }
+	
+	        x += velocidadX;
         //Salto
-        if (saltando && enSuelo) {
+        if (saltando && enSuelo && !estaEnEscalera) {
             velocidadY = IMPULSO_SALTO;
             enSuelo = false;
             sonidoSalto.reproducir();
              
 
         }
-
-        controlarCaida();
-
+        //escalera
+        if(estaEnEscalera && saltando) {
+        	y-=5;
+        	miEstilo.setEstadoActual(7);
+  
+        }
+        
+        //caida por gravedad si no esta en la escalera
+        if(!estaEnEscalera) {
+        	controlarCaida();
+        }
         //Límites de la pantalla
         if (x < 0) x = 0;
         if (x + ancho > 780) x = 780 - ancho;
@@ -205,6 +221,7 @@ public class Bro extends Personaje {
             enSuelo = true;
             velocidadY = 0;
         }
+        estaEnEscalera=false;
     }
     public void controlarCaida() {
         // aplica gravedad solo si no está en el suelo

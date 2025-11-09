@@ -10,7 +10,6 @@ public class EstadoEscalera extends EstadoBasico {
     public EstadoEscalera(Enemigo e) {
     	enemigo=e;
     }
-    
     @Override
     public void mover() {
         if(contadorCiclos>0){
@@ -33,7 +32,6 @@ public class EstadoEscalera extends EstadoBasico {
 
     @Override
     public void recibirColisionConBro(Bro bro) {
-        bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
     }

@@ -18,7 +18,7 @@ public class Azul extends PowerUp {
 	public void visitar(Bro b) {
 	        reproducirSonido();
 	        b.aplicarEfectoVelocidadTemporal(velocidadAgregado, tiempoEfecto);
-	        b.aumentarPuntaje(puntaje);
+	        b.aumentarPuntaje(this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
