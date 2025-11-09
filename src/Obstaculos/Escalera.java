@@ -17,7 +17,7 @@ public class Escalera extends Obstaculo{
 	@Override
 	public void visitar(Bro b) {b.setChoqueConEscalera(); System.out.println("Bro está colisionando con la escalera");}
 	@Override
-	public void visitar(TrollAmarillo b) {b.setChoqueConEscalera(this);}
+	public void visitar(TrollAmarillo b) {/*b.setChoqueConEscalera(this);*/}
 	@Override
 	public void visitar(TrollRojo b) {b.setChoqueConEscalera(this);}
 	@Override

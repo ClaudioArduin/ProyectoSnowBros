@@ -20,6 +20,10 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     private Random random = new Random();
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
+    public EstadoSaltoAleatorio(Enemigo e) {
+    	enemigo = e;
+    }
+    
     public void mover() {
 
         contadorCambio++;

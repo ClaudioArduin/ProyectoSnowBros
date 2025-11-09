@@ -35,6 +35,7 @@ public class Bro extends Personaje {
     protected Sonido sonidoSalto;
     
     protected boolean estaEnEscalera;
+    protected boolean enPlataformaResbaladiza;
     
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -44,6 +45,7 @@ public class Bro extends Personaje {
         tiempoRestanteEfectoVelocidad=0;
         velocidadTemporalAgregada=0;
         velocidadOriginal=VELOCIDAD_MOV;
+        enPlataformaResbaladiza = false;
         sonidoSalto = new Sonido("saltoBro.wav"); 
         
     }
@@ -138,6 +140,14 @@ public class Bro extends Personaje {
     
     public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
     
+    public void setVelocidad (int velocidad) {
+    	VELOCIDAD_MOV = velocidad;
+    }
+    
+    public void setEnSueloResbaladizo(boolean b) {
+    	enPlataformaResbaladiza = b;
+    }
+    
   //getters
     public boolean moviendoDerecha() {
     	return movimientoDerecha;
@@ -156,6 +166,8 @@ public class Bro extends Personaje {
     public int getVida() {return miInformacion.getVidas();}
 
 	public int getDireccion() {return ultimaDireccion;}
+	
+	public boolean getEnSueloResbaladizo() {return enPlataformaResbaladiza;}
 	
 	public String getNombre() {return miInformacion.getNombre();}
     //velocidades 

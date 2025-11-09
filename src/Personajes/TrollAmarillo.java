@@ -24,7 +24,7 @@ public class TrollAmarillo extends Enemigo {
 	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
-		estadoOriginal = new EstadoSaltoAleatorio();
+		estadoOriginal = new EstadoSaltoAleatorio(this);
 	}
 	
 	public void mover() {

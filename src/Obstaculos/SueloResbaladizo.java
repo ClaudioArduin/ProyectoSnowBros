@@ -16,7 +16,14 @@ public class SueloResbaladizo extends Obstaculo{
 	}
 
 	@Override
-	public void visitar(Bro b) {}
+	public void visitar(Bro b) {
+	    if (!b.getEnSueloResbaladizo()) {
+	        b.setEnSueloResbaladizo(true);
+	        b.setVelocidad(b.getVelocidad()/2);
+	    }
+	    if (b.getVelocidadY() >= 0)
+	        b.setEnSuelo(true);
+	}
 	@Override
 	public void visitar(TrollAmarillo b) {}
 	@Override
