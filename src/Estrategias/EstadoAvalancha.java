@@ -4,13 +4,14 @@ import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
+public class EstadoAvalancha extends EstadoBasico {
 	
     private static final int VELOCIDAD = 5;
     private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
+    protected Enemigo enemigo;
     
-    public void mover(Enemigo enemigo) {
+    public void mover() {
         int nuevaX = enemigo.getX() + (direccion * VELOCIDAD);
         int nuevaY = enemigo.getY() +5;
         enemigo.setY(nuevaY);
@@ -28,23 +29,24 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
         return 0; // Cambiar esto según la implementación
     }
     
-    public void recibirGolpePared(Enemigo enemigo) {
+    public void recibirGolpePared() {
         direccion=direccion*-1;
     }
 
-    public void chocarConSensorFinDeMapa(Enemigo enemigo){
+    public void chocarConSensorFinDeMapa(){
 		enemigo.eliminarme();
 	}
     
-    public void recibirGolpeParedDestructible(ParedDestructible pared, Enemigo e){
+    public void recibirGolpeParedDestructible(ParedDestructible pared){
     	pared.eliminarme();
-        e.eliminarme();
+        enemigo.eliminarme();
    }
     
-   public void recibirGolpeConTrampa(Enemigo e) {
-	   System.out.println("aa");e.eliminarme();}
+   public void recibirGolpeConTrampa() {
+	   System.out.println("aa");
+	   enemigo.eliminarme();}
     
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+    public void recibirColisionConBro(Bro bro) {
         // No hacer nada, la avalancha no se ve afectada por Bros
     }
     
@@ -56,10 +58,14 @@ public class EstrategiaAvalancha extends EstrategiaDeMovimiento {
         }
     }
     
-    public void chocarConPlataforma(Enemigo enemigo) {
+    public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
 		enemigo.getRopero().setEstadoActual(3);
+    }
+    
+    public void setEnemigo(Enemigo e) {
+    	enemigo = e;
     }
     
 }

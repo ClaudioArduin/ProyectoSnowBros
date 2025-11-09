@@ -2,23 +2,23 @@ package Personajes;
 
 import java.util.Random;
 
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaSaltar;
-import Estrategias.EstrategiaSaltarAbajo;
-import Estrategias.EstrategiaTorllAmarillo;
-import Estrategias.EstrategiaSemiCongelado;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoSaltando;
+import Estrategias.EstadoSaltandoAbajo;
+import Estrategias.EstadoSaltoAleatorio;
+import Estrategias.EstadoSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.ParedDestructible;
 
 public class TrollAmarillo extends Enemigo {  
-    protected EstrategiaDeMovimiento estrategiaSaltar = new EstrategiaSaltar();
-    protected EstrategiaDeMovimiento estrategiaSaltarAbajo = new EstrategiaSaltarAbajo();
+    protected EstadoBasico estrategiaSaltar = new EstadoSaltando();
+    protected EstadoBasico estrategiaSaltarAbajo = new EstadoSaltandoAbajo();
     protected int tiempoRestanteEstrategia = 180;
 	
-	public TrollAmarillo(int x, int y, int ancho, int alto, int vI, Ropero roperoParaTrollAmarillo,EstrategiaDeMovimiento estrategiaActual) {
+	public TrollAmarillo(int x, int y, int ancho, int alto, int vI, Ropero roperoParaTrollAmarillo,EstadoBasico estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaTrollAmarillo, estrategiaActual);
-		estrategiaOriginal = new EstrategiaTorllAmarillo();
+		estrategiaOriginal = new EstadoSaltoAleatorio();
 	}
 	
 	public void mover() {
@@ -67,7 +67,7 @@ public class TrollAmarillo extends Enemigo {
 	public void setImpactosDeNieve() {
 		estrategiaActual.recibirImpactoDeNieve(this);
 		if(!congelado) {
-			setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+			setEstrategiaDeMovimiento(new EstadoSemiCongelado());
 			congelado=true;
 		}
 	}

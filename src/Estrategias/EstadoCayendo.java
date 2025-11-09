@@ -1,12 +1,13 @@
 package Estrategias;
 
-import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
+public class EstadoCayendo extends EstadoBasico {
+	
+	protected Enemigo enemigo;
  
-    public void mover(Enemigo enemigo) {
+    public void mover() {
         enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
         if(enemigo.getDireccion()==1) {
         	enemigo.setEstadoVisual(6);
@@ -28,16 +29,27 @@ public class EstrategiaBasicaDeMovimientoCaida extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
 
     }
     
     
-    public void chocarConPlataforma(Enemigo enemigo) {
+    public void chocarConPlataforma() {
         enemigo.setEstrategiaDeMovimiento(enemigo.getEstrategiaOriginal());
         enemigo.setEnSuelo(true);
     }
-    public void chocarConSensor(Enemigo enemigo){}
+    public void chocarConSensor(){}
+    
+	public void setEnemigo(Enemigo e) {
+		enemigo = e;
+		
+	}
+	@Override
+	public void recibirColisionConBro(Bro bro) {
+		bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+	}
 	
 }

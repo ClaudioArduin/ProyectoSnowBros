@@ -2,9 +2,8 @@ package Estrategias;
 
 import Personajes.Bro;
 import Personajes.Disparador;
-import Personajes.Enemigo;
 
-public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
+public class EstadoDisparando extends EstadoBasico {
  
     private boolean estaMoviendo = true;
     private int contadorCiclos = 0;
@@ -13,8 +12,9 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
     private static final int CICLOS_PARA_MOVER = 150; 
     // 50 ciclos * 20ms = 1000ms (1 segundo detenido para disparar)
     private static final int CICLOS_PARA_DISPARAR = 50;
+    protected Disparador enemigo;
     
-    public void mover(Disparador enemigo) {
+    public void mover() {
         contadorCiclos++; // El temporizador avanza
 
         if (estaMoviendo) {
@@ -66,7 +66,7 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
             }
         }
     }
-    public void recibirGolpePared(Enemigo enemigo) {
+    public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }
 
@@ -77,10 +77,10 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
-        enemigo.setEstrategiaDeMovimiento(new EstrategiaSemiCongelado());
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstrategiaDeMovimiento(new EstadoSemiCongelado());
     }
-    public void chocarConPlataforma(Enemigo enemigo) {
+    public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
         if(estaMoviendo) {
@@ -93,8 +93,13 @@ public class EstrategiaDetenerseADisparar extends EstrategiaDeMovimiento {
         }
     }
 	@Override
-	public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+	public void recibirColisionConBro(Bro bro) {
 		// TODO Auto-generated method stub
+		
+	}
+	
+	public void setEnemigo(Disparador e) {
+		enemigo=e;
 		
 	}
     

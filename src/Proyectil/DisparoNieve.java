@@ -1,8 +1,8 @@
 package Proyectil;
 
-import Estrategias.EstrategiaBasicaDeMovimientoCaida;
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaSemiCongelado;
+import Estrategias.EstadoCayendo;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoSemiCongelado;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;

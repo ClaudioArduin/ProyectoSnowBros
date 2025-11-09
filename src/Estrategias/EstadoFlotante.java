@@ -5,7 +5,7 @@ import java.util.Random;
 import Personajes.Bro;
 import Personajes.Enemigo;
 
-public class EstrategiaFlotante extends EstrategiaDeMovimiento {
+public class EstadoFlotante extends EstadoBasico {
     private Random random = new Random();
     private int contadorMovimiento = 0;
     private static final int TIEMPO_PARA_NUEVO_MOVIMIENTO = 60;
@@ -13,11 +13,12 @@ public class EstrategiaFlotante extends EstrategiaDeMovimiento {
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
 	private static final int CAMINANDO_IZQUIERDA = 1;
     private static final int CAMINANDO_DERECHA = 2;
+    protected Enemigo enemigo;
 
     private int dirX = 0;
     private int dirY = 0;
     
-    public void mover(Enemigo enemigo) {
+    public void mover() {
         contadorMovimiento++;
         if (contadorMovimiento >= TIEMPO_PARA_NUEVO_MOVIMIENTO) {
             dirX = random.nextInt(3) - 1; // -1, 0, o 1
@@ -33,7 +34,7 @@ public class EstrategiaFlotante extends EstrategiaDeMovimiento {
     }
 
     @Override
-    public void recibirImpactoDeNieve(Enemigo enemigo) {
+    public void recibirImpactoDeNieve() {
         /*int contadorTiempoStunt=60;
         if (contadorTiempoStunt>0){
             contadorTiempoStunt--;
@@ -41,7 +42,7 @@ public class EstrategiaFlotante extends EstrategiaDeMovimiento {
     }
 
     @Override
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+    public void recibirColisionConBro(Bro bro) {
         bro.disminuirVida();
 		bro.setX(0);
 		bro.setY(0);
@@ -52,9 +53,17 @@ public class EstrategiaFlotante extends EstrategiaDeMovimiento {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
     
-    public void recibirGolpePared(Enemigo enemigo) {
+    public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }
-
+    
+    public void setEnemigo(Enemigo e) {
+    	enemigo=e;
+    }
    
+    public void chocarConPlataforma() {
+        enemigo.setY(enemigo.getY()-5);
+        enemigo.setEnSuelo(true);
+    }
+    
 }

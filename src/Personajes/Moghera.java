@@ -1,12 +1,12 @@
 package Personajes;
 
-import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
 public class Moghera extends Jefe{
 
-	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstrategiaDeMovimiento estrategia) {
+	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
 		// TODO Auto-generated constructor stub
 	}

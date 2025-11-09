@@ -1,8 +1,8 @@
 package Personajes;
 
-import Estrategias.EstrategiaFlotante;
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaFlotante;
+import Estrategias.EstadoFlotante;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoFlotante;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
@@ -10,9 +10,9 @@ public class Calabaza extends Enemigo{
 	
 	protected int tiempoHastaFantasma;
 	
-	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstrategiaDeMovimiento estrategiaActual) {
+	public Calabaza(int x, int y, int ancho, int alto, int vI, Ropero roperoParaCalabaza,EstadoBasico estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaCalabaza, estrategiaActual);
-		estrategiaOriginal = new EstrategiaFlotante();
+		estrategiaOriginal = new EstadoFlotante();
 		tiempoHastaFantasma=1000;
 	}
 	

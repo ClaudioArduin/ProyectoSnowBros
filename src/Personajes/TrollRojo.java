@@ -1,7 +1,7 @@
 package Personajes;
 
-import Estrategias.EstrategiaBasicaDeMovimientoLateral;
-import Estrategias.EstrategiaDeMovimiento;
+import Estrategias.EstadoMoviendoLateral;
+import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.ParedDestructible;
@@ -9,9 +9,9 @@ import Obstaculos.ParedDestructible;
 public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstrategiaDeMovimiento estrategiaActual) {
+	public TrollRojo(int x, int y, int ancho, int alto, int vI, Ropero roperoTrollRojo,EstadoBasico estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoTrollRojo, estrategiaActual);
-		estrategiaOriginal = new EstrategiaBasicaDeMovimientoLateral();
+		estrategiaOriginal = new EstadoMoviendoLateral();
 	}
 	
 	public void mover() {

@@ -1,9 +1,9 @@
 package Personajes;
 
 
-import Estrategias.EstrategiaBasicaDeMovimientoLateral;
-import Estrategias.EstrategiaDeMovimiento;
-import Estrategias.EstrategiaDetenerseADisparar;
+import Estrategias.EstadoMoviendoLateral;
+import Estrategias.EstadoBasico;
+import Estrategias.EstadoDisparando;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.ParedDestructible;
@@ -21,13 +21,13 @@ public class RanaDeFuego extends Disparador{
         DISPARANDO
     }
 	protected EstadoAI estadoActual = EstadoAI.CAMINANDO;
-	protected EstrategiaDeMovimiento estrategiaCaminar = new EstrategiaBasicaDeMovimientoLateral();
-    protected EstrategiaDetenerseADisparar estrategiaDisparar = new EstrategiaDetenerseADisparar();
+	protected EstadoBasico estrategiaCaminar = new EstadoMoviendoLateral();
+    protected EstadoDisparando estrategiaDisparar = new EstadoDisparando();
 	
-	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstrategiaDeMovimiento estrategiaActual) {
+	public RanaDeFuego(int x, int y, int ancho, int alto, int vI, Ropero roperoParaRanaDeFuego,EstadoBasico estrategiaActual) {
 		super(x,y,alto,ancho, vI, roperoParaRanaDeFuego, estrategiaActual);
 		velocidadInicial=vI;
-		estrategiaOriginal= new EstrategiaBasicaDeMovimientoLateral();
+		estrategiaOriginal= new EstadoMoviendoLateral();
 	}
 	
 	public void mover() {
