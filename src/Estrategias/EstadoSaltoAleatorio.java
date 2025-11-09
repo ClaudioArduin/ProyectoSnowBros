@@ -21,11 +21,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
     public EstadoSaltoAleatorio(Enemigo e) {
-<<<<<<< HEAD
-    	enemigo = e;
-=======
     	enemigo=e;
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
     }
     
     public void mover() {
@@ -79,9 +75,6 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
-        bro.setX(0);
-        bro.setY(0);
-        
     }
 
     public void recibirImpactoDeNieve() {

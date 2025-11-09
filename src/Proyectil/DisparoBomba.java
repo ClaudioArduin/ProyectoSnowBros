@@ -25,7 +25,7 @@ public class DisparoBomba extends Proyectil{
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		miNivel.marcarParaEliminar((ElementoJuego) this);
+		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 		miJuego.setVida(b.getVida());
 	}

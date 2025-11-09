@@ -31,8 +31,6 @@ public class EstadoMoviendoLateral extends EstadoBasico {
     
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
     }
 
 
@@ -89,7 +87,5 @@ public class EstadoMoviendoLateral extends EstadoBasico {
 	@Override
 	public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
 	}
 }

@@ -44,8 +44,6 @@ public class EstadoFlotante extends EstadoBasico {
     @Override
     public void recibirColisionConBro(Bro bro) {
         bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
     }
 
     @Override

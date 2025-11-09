@@ -18,9 +18,6 @@ public class EstadoCayendo extends EstadoBasico {
     }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
-		
     }
 
     @Override
@@ -44,8 +41,7 @@ public class EstadoCayendo extends EstadoBasico {
 	@Override
 	public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
+
 	}
 	public void setEnemigo(Enemigo e) {
     	enemigo= e;
