@@ -14,14 +14,7 @@ import Obstaculos.Escalera;
 import Obstaculos.ParedDestructible;
 
 public class TrollAmarillo extends Enemigo {  
-    protected EstadoBasico estrategiaSaltar = new EstadoSaltando(this);
-    protected EstadoBasico estrategiaSaltarAbajo = new EstadoSaltandoAbajo(this);
-    protected int tiempoRestanteEstrategia = 180;
-    private static final int VELOCIDAD_ESCALERA = 5;
-	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
-	protected int tiempoDeSaltos = 50/10;
-	protected boolean enEscalera=false;
-	
+	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
 		estadoOriginal = new EstadoSaltoAleatorio(this);
