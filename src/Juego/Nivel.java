@@ -240,7 +240,7 @@ public class Nivel {
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		if(!deboGenerarJefe) {
+		if(deboGenerarJefe) {
 			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		}
 		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){

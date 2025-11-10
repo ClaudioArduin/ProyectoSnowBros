@@ -55,9 +55,6 @@ public class Supervivencia extends ModoDeJuego {
 		}
 	}
 	
-	//@Override
-	//public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
-
 	@Override
 	//sirve para que controlar apariciones de enemigos
 	public void actualizarTiempo(float tiempoTranscurrido) {
