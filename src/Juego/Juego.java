@@ -70,15 +70,12 @@ public class Juego implements ControladorJuego{
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
-<<<<<<< HEAD
-=======
 		modoActual.setJuego(this);
 		modoActual.setJuego(this);
 		modoActual.activarJuego();
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		nivelActual.iniciarHilos();
 	}
 	

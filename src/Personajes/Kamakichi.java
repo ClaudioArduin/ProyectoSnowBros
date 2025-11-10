@@ -6,7 +6,7 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 import Proyectil.DisparoBomba;
 
-public class Kamakichi extends Enemigo{
+public class Kamakichi extends Disparador{
 
     public Kamakichi(int x, int y, int ancho, int alto, int velocidad, Ropero ropero, int topY, int bottomY) {
         super(x, y, ancho, alto, velocidad, ropero, null);

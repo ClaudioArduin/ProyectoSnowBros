@@ -1,10 +1,11 @@
 package Estrategias;
 
 import Personajes.Bro;
+import Personajes.Disparador;
 import Personajes.Kamakichi;
 
 public class EstrategiaKamakichi extends EstadoBasico {
-	Kamakichi kamakichi;
+	Disparador enemigo;
 
 	private enum Estado { SUBIENDO, BAJANDO, ESPERANDO }
     private Estado estado = Estado.SUBIENDO; 
@@ -17,7 +18,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
     private final int TIEMPO_ESPERA = 60;
     
 	public EstrategiaKamakichi(Kamakichi k, int topY, int bottomY) {
-		kamakichi = k;
+		enemigo = k;
         this.topY = topY;
         this.bottomY = bottomY;
 	}
@@ -25,17 +26,17 @@ public class EstrategiaKamakichi extends EstadoBasico {
     public void mover() {
     	switch (estado) {
         case SUBIENDO:
-        	kamakichi.setY(kamakichi.getY() - kamakichi.getVelocidadY());
-            if (kamakichi.getY() <= topY) { 
-            	kamakichi.setY(topY);
+        	enemigo.setY(enemigo.getY() - enemigo.getVelocidadY());
+            if (enemigo.getY() <= topY) { 
+            	enemigo.setY(topY);
                 iniciarEspera(); // pausa y dispara
             }
             break;
 
         case BAJANDO:
-            kamakichi.setY(kamakichi.getY() + kamakichi.getVelocidadY());
-            if (kamakichi.getY() >= bottomY) {
-                kamakichi.setY(bottomY);
+        	enemigo.setY(enemigo.getY() + enemigo.getVelocidadY());
+            if (enemigo.getY() >= bottomY) {
+            	enemigo.setY(bottomY);
                 iniciarEspera(); // pausa y dispara
             }
             break;
@@ -43,7 +44,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
         case ESPERANDO:
             contadorEspera++;
             if (!disparoHecho) {
-                kamakichi.disparar();       // dispara una vez al comenzar la espera
+            	enemigo.disparar();       // dispara una vez al comenzar la espera
                 disparoHecho = true;
             }
             if (contadorEspera >= TIEMPO_ESPERA) {
@@ -62,7 +63,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
 
     private void terminarEspera() {
         // Cambiar dirección después de esperar
-        if (kamakichi.getY() <= topY) {
+        if (enemigo.getY() <= topY) {
             estado = Estado.BAJANDO;
         } else {
             estado = Estado.SUBIENDO;

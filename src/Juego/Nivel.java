@@ -69,12 +69,13 @@ public class Nivel {
 	}
 
 	public void agregarElemento(ElementoJuego e) {
-		elementosDeJuego.addLast(e);
+		elementosPendientes.addLast(e);
 		miJuego.registrarElemento(e);	
 	}
 	
 	public void agregarPowerUp(PowerUp p) {
 		PowerUpPendiente.addLast(p);
+		elementosPendientes.addLast(p);
 	}
 
 	public void agregarMovible(Movible m) {
@@ -178,7 +179,7 @@ public class Nivel {
 		return miJuego.getModoJuego();
 	}
 	
-	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUp() {
+	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUpConEnemigo() {
 		return generadorDePowerUp;
 	}
 	
@@ -243,32 +244,20 @@ public class Nivel {
 	public void actualizar(float tiempoTranscurrido) {
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
-		for (Enemigo e : misEnemigos) {
+		for (Enemigo e : misEnemigos) { 
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		if(deboGenerarJefe) {
+		if(!deboGenerarJefe) {
 			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		}
 		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){
-<<<<<<< HEAD
 			miJuego.generarKamakichi(350, 550);
-=======
-			prepararNivelParaMoghera();
-			miJuego.generarMoghera(500, 400);
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 			deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
-<<<<<<< HEAD
 			miJuego.generarMoghera(500, 400);
-=======
-			for(Enemigo e: misEnemigos) {
-				marcarParaEliminar(e);
-			}
-			miJuego.generarKamakichi(500, 450);
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
-			deboGenerarJefe=false;
+			deboGenerarJefe=false; 
 		}
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
@@ -291,13 +280,6 @@ public class Nivel {
 		PowerUpPendiente.clear();
 	}
 	
-	public void prepararNivelParaMoghera() {
-		for(ElementoJuego e : elementosDeJuego) {
-			marcarParaEliminar(e);
-			miJuego.eliminarme(e);
-		}
-		miJuego.prepararNivelMoghera();
-	}
 	
 	public void aumentarCantIntangibles() {
 		cantIntangibles++;

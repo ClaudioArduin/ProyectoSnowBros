@@ -65,7 +65,7 @@ public abstract class Enemigo extends Personaje{
 	}
 
 	public void eliminarme(){
-		miNivel.getGeneradorDePowerUp().intentarGenerarPowerUp(x, y);
+		miNivel.getGeneradorDePowerUpConEnemigo().intentarGenerarPowerUp(x, y);
 		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
