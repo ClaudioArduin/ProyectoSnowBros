@@ -40,18 +40,12 @@ public class Supervivencia extends ModoDeJuego {
 	
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
-		
-<<<<<<< HEAD
-		if (puntaje >= 3000) {
+		if (puntaje >= puntajeParaGanar) {
 			if(miNivel.getNumeroDeNivel() == 1) {
 				miJuego.generarNivelDos();
 			}else {
 				ganar();
 			}
-=======
-		if (puntaje >= puntajeParaGanar) {
-			ganar();
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		}
 	}
 	
