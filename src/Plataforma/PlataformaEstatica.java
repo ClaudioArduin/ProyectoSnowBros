@@ -46,8 +46,7 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
+		moghera.setChocarConPlataforma();
 	}
 
 	@Override

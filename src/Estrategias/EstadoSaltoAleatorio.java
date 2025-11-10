@@ -7,21 +7,23 @@ import Personajes.Enemigo;
 
 public class EstadoSaltoAleatorio extends EstadoBasico {
      
-    private static final int VELOCIDAD_SAlTO = 5; 
-    private static final int DISTANCIA_SALTO = 90; 
-    private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
-    private static final int LIMITE_INFERIOR_PANTALLA = 600;
+    protected int VELOCIDAD_SALTO = 5; 
+    protected int DISTANCIA_SALTO = 90; 
+    protected static final int LIMITE_SUPERIOR_PANTALLA = 0; 
+    protected static final int LIMITE_INFERIOR_PANTALLA = 600;
     
-    private boolean estaMoviendoVertical = false;
-    private int yDestino;
+    protected boolean estaMoviendoVertical = false;
+    protected int yDestino;
     
     protected Enemigo enemigo;
 
-    private Random random = new Random();
-    private int contadorCambio = 0; // Para evitar cambios en cada frame
+    protected Random random = new Random();
+    protected int contadorCambio = 0; // Para evitar cambios en cada frame
     
-    public EstadoSaltoAleatorio(Enemigo e) {
+    public EstadoSaltoAleatorio(Enemigo e, int velocidadSalto, int distanciaSalto) {
     	enemigo=e;
+    	VELOCIDAD_SALTO=velocidadSalto;
+    	DISTANCIA_SALTO=distanciaSalto;
     }
     
     public void mover() {
@@ -30,9 +32,10 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         
         if (estaMoviendoVertical) {
             if (enemigo.getY() < yDestino  ) {
-                enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
-            } else {
-                enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
+                enemigo.setY(enemigo.getY() + VELOCIDAD_SALTO);
+            } 
+            else {
+                enemigo.setY(enemigo.getY() - VELOCIDAD_SALTO);
             }
             if(yDestino==enemigo.getY()) {
             	finalizarMovimientoVertical();
@@ -52,7 +55,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
             enemigo.setX(nuevaX);
         }
     }
-    private void iniciarMovimientoVertical() {
+    protected void iniciarMovimientoVertical() {
     	enemigo.setEnSuelo(false);
         estaMoviendoVertical = true; 
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
@@ -63,7 +66,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
             this.yDestino=proxYDestino;
         }
     }
-    private void finalizarMovimientoVertical() {
+    protected void finalizarMovimientoVertical() {
         estaMoviendoVertical = false;
         enemigo.setVelocidadX(enemigo.getVelocidadInicial());
         // Vuelve a colisionar con plataformas 

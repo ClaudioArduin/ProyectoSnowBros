@@ -14,7 +14,7 @@ public class TrollAmarillo extends Enemigo {
 	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
-		estadoOriginal = new EstadoSaltoAleatorio(this);
+		estadoOriginal = new EstadoSaltoAleatorio(this, 5, 90);
 	}
 	
 	public void mover() {
