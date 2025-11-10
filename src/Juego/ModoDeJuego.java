@@ -62,10 +62,7 @@ public abstract class ModoDeJuego {
 	
 	public abstract void checkearGanar(int cantEnemigos, int puntaje);
 
-	public void generarEnemigo() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 	
 	
 }
