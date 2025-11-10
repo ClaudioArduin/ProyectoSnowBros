@@ -4,30 +4,21 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.util.LinkedList;
 import java.util.Random;
 
-import Fabricas.FabricaElementosJuego;
 import Personajes.Enemigo;
 
 public class Supervivencia extends ModoDeJuego {
 	protected float tiempoAcumulado;
 	protected int segEntreAparicion;
-	protected int oleadaActual = 1;
 	protected Random random;
+	protected int puntajeParaGanar=3000;
 	public Supervivencia() {
 		tiempoAcumulado=0;
 		segEntreAparicion=3;
 		random= new Random();
-		
 	}
-	/*public void generarOleada() {
-	    for (int i = 0; i < oleadaActual + 2; i++) {
-	        generarEnemigo(); // reutilizás tu método actual
-	    }
-	    oleadaActual++;
-	}*/
-	@Override
+	
 	public void generarEnemigo() {
 	    Enemigo nuevo = generarEnemigoRandom();
 	    miNivel.agregarEnemigo(nuevo);
@@ -50,15 +41,23 @@ public class Supervivencia extends ModoDeJuego {
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
 		
+<<<<<<< HEAD
 		if (puntaje >= 3000) {
 			if(miNivel.getNumeroDeNivel() == 1) {
 				miJuego.generarNivelDos();
 			}else {
 				ganar();
 			}
+=======
+		if (puntaje >= puntajeParaGanar) {
+			ganar();
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		}
 	}
 	
+	//@Override
+	//public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
+
 	@Override
 	public void actualizarTiempo(float tiempoTranscurrido) {
 		tiempoAcumulado+=tiempoTranscurrido;
