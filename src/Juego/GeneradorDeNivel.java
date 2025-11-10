@@ -113,15 +113,9 @@ public class GeneradorDeNivel {
                     estatica.setNivel(nuevoNivel);
                     estatica.setJuego(j);
 					break;
-					
-                case "ESCALERA_LARGA": 
-                	Escalera escaleraL = fabricaDeElementos.crearEscaleraLarga(x, y);
-                	nuevoNivel.agregarElemento(escaleraL);
-                	escaleraL.setNivel(nuevoNivel);
-                	escaleraL.setJuego(j);
-                	break;
-                case "ESCALERA_CORTA": 
-                	Escalera escaleraC = fabricaDeElementos.crearEscaleraCorta(x, y);
+				
+                case "ESCALERA": 
+                	Escalera escaleraC = fabricaDeElementos.crearEscalera(x, y);
                 	nuevoNivel.agregarElemento(escaleraC);
                 	escaleraC.setNivel(nuevoNivel);
                 	escaleraC.setJuego(j);
@@ -148,7 +142,7 @@ public class GeneradorDeNivel {
                 	paredDestructible.setJuego(j);
                 	break;
 
-                case "SENSOR_BORDEPLATAFORMA": 
+                case "SENSOR_BORDE_PLATAFORMA": 
                 	SensorBordePlataforma sensorBordePlataforma = fabricaDeElementos.crearSensorBordePlataforma(x, y);
                 	nuevoNivel.agregarElemento(sensorBordePlataforma);
                 	sensorBordePlataforma.setNivel(nuevoNivel);
@@ -162,7 +156,6 @@ public class GeneradorDeNivel {
                 	sensorFinDeMapa.setJuego(j);
                 	break;
             
-                	
                 case "TRAMPA": 
                 	Trampa trampa = fabricaDeElementos.crearTrampa(x, y);
                 	nuevoNivel.agregarElemento(trampa);
@@ -170,14 +163,12 @@ public class GeneradorDeNivel {
                 	trampa.setJuego(j);
                 	break;	
                 	
-                	
                 case "SUELO_RESBALADIZO": 
                 	SueloResbaladizo sueloResbaladizo = fabricaDeElementos.crearSueloResbaladizo(x, y);
                 	nuevoNivel.agregarElemento(sueloResbaladizo);
                 	sueloResbaladizo.setNivel(nuevoNivel);
                 	sueloResbaladizo.setJuego(j);
                 	break;
-              	
             
                 case "BRO":
                     // Crea a Bro y le dice al nivel dónde empieza
@@ -203,6 +194,7 @@ public class GeneradorDeNivel {
                 	rojo.setNivel(nuevoNivel);
                 	rojo.setJuego(j);
                 	break;
+                	
                 case "VERDE":
                 	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(verde);
@@ -210,6 +202,7 @@ public class GeneradorDeNivel {
                 	verde.setNivel(nuevoNivel);
                 	verde.setJuego(j);
                 	break;
+                	
                 case "FRUTA":
                 	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y,nombre);
                 	nuevoNivel.agregarPowerUp(fruta);
@@ -217,6 +210,7 @@ public class GeneradorDeNivel {
                 	fruta.setNivel(nuevoNivel);
                 	fruta.setJuego(j);
                 	break;
+                	
                 case "VIDA_EXTRA":
                 	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
                 	nuevoNivel.agregarPowerUp(vidaExtra);

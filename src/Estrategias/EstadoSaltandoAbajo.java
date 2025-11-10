@@ -29,9 +29,7 @@ public class EstadoSaltandoAbajo extends EstadoBasico{
 
     @Override
     public void recibirColisionConBro(Bro bro) {
-        bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);    
+        bro.disminuirVida();  
     }
     
     public void recibirImpactoDeNieve() {

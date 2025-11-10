@@ -60,7 +60,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaMovil crearPlataformaMovil(int x, int y) {
-		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaMovil());
+		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 200, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
 		return nuevoMovil;
 	}
 	
@@ -74,23 +74,18 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaQuebradiza;
 	}
 	
-	public Escalera crearEscaleraLarga(int x, int y) {
-	    Escalera escaleraLarga = new Escalera(x, y, 50, 250, fabricaDeRoperos.crearRoperoEscaleraLarga());
-	    return escaleraLarga;
-	}
-
-	public Escalera crearEscaleraCorta(int x, int y) {
-	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscaleraCorta());
+	public Escalera crearEscalera(int x, int y) {
+	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscalera());
 	    return escaleraCorta;
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
-		Trampa nuevaTrampa = new Trampa(x, y, 30, 30, fabricaDeRoperos.crearRoperoTrampa());
+		Trampa nuevaTrampa = new Trampa(x, y, 30, 60, fabricaDeRoperos.crearRoperoTrampa());
 		return nuevaTrampa;
 	}
 	
 	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
-		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 3, 3, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 40, 240, fabricaDeRoperos.crearRoperoSueloResbaladizo());
 		return nuevoSueloResbaladizo;
 	} 
 	
@@ -115,7 +110,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
-		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 200, fabricaDeRoperos.crearRoperoParedDestructible());
+		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 90, fabricaDeRoperos.crearRoperoParedDestructible());
 		return nuevaParedDestructible;
 	}
 	

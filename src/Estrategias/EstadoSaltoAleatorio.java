@@ -7,8 +7,8 @@ import Personajes.Enemigo;
 
 public class EstadoSaltoAleatorio extends EstadoBasico {
      
-    private static final int VELOCIDAD_SAlTO = 4; 
-    private static final int DISTANCIA_SALTO = 150; 
+    private static final int VELOCIDAD_SAlTO = 5; 
+    private static final int DISTANCIA_SALTO = 90; 
     private static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
     
@@ -20,6 +20,10 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     private Random random = new Random();
     private int contadorCambio = 0; // Para evitar cambios en cada frame
     
+    public EstadoSaltoAleatorio(Enemigo e) {
+    	enemigo=e;
+    }
+    
     public void mover() {
 
         contadorCambio++;
@@ -29,14 +33,16 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
                 enemigo.setY(enemigo.getY() + VELOCIDAD_SAlTO);
             } else {
                 enemigo.setY(enemigo.getY() - VELOCIDAD_SAlTO);
-                
             }
-                finalizarMovimientoVertical();
+            if(yDestino==enemigo.getY()) {
+            	finalizarMovimientoVertical();
+            	contadorCambio=0;
+            }
         }else {//Horizontal
             if (random.nextInt(200) < 1) { 
                 iniciarMovimientoVertical();
             }
-            if(contadorCambio > 50 && random.nextInt(100) < 2) { 
+            if(contadorCambio > 50 && random.nextInt(100) < 50) { 
             enemigo.cambiarDireccion();
             contadorCambio = 0;
             }
@@ -47,6 +53,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         }
     }
     private void iniciarMovimientoVertical() {
+    	enemigo.setEnSuelo(false);
         estaMoviendoVertical = true; 
         // El Troll ignora colisiones de plataformas mientras se mueve en Y
         // Decide si sube o baja
@@ -68,9 +75,6 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     }
     public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
         bro.disminuirVida();
-        bro.setX(0);
-        bro.setY(0);
-        
     }
 
     public void recibirImpactoDeNieve() {
@@ -78,14 +82,17 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     }
 
     public void chocarConPlataforma() {
-        enemigo.setY(enemigo.getY()-5);
-        enemigo.setEnSuelo(true);
-        	if(enemigo.getDireccion()==1) {
-        		enemigo.setEstadoVisual(1);
-        	}
-        	else {
-        		enemigo.setEstadoVisual(2);
-        	}
+        if(!estaMoviendoVertical){
+            enemigo.setY(enemigo.getY()-5);
+            enemigo.setEnSuelo(true);
+                if(enemigo.getDireccion()==1) {
+                    enemigo.setEstadoVisual(1);
+                }
+                else {
+                    enemigo.setEstadoVisual(2);
+                }
+
+        }
     }
     
     @Override

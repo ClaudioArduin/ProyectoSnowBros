@@ -53,15 +53,11 @@ public class TrollRojo extends Enemigo {
 	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
 	public void setChoqueConEscalera(Escalera escalera){
 		
-		Random randomSalirDePlataforma = new Random();
-		int decision = randomSalirDePlataforma.nextInt(100);
+		Random randomParaUsarEscalera = new Random();
+		int decision = randomParaUsarEscalera.nextInt(100);
 		if(decision<=PROBABILIDAD_DE_SUBIR_ESCALERA){
-			enEscalera=true;
-			int distanciaASubir=y-escalera.getY()+alto;
-			ciclosParaSubirEscalera=(int) Math.ceil((double) distanciaASubir / VELOCIDAD_ESCALERA);
-			estadoActual=new EstadoEscalera(this);
+			estadoActual.chocarConEscalera(escalera); 
 		}
-        
 	}
 	public void setImpactosDeNieve() {
 		estadoActual.recibirImpactoDeNieve();

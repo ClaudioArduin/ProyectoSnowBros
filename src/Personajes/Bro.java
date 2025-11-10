@@ -35,7 +35,9 @@ public class Bro extends Personaje {
     protected Sonido sonidoSalto;
     //escalera
     protected boolean estaEnEscalera;
-   
+    protected boolean enPlataformaResbaladiza;
+    
+
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
         super(x, y, alto, ancho, ropero);
         miInformacion = new InfoJugador();
@@ -43,6 +45,7 @@ public class Bro extends Personaje {
         tiempoRestanteEfectoVelocidad=0;
         velocidadTemporalAgregada=0;
         velocidadOriginal=VELOCIDAD_MOV;
+        enPlataformaResbaladiza = false;
         sonidoSalto = new Sonido("saltoBro.wav"); 
         
     }
@@ -123,6 +126,11 @@ public class Bro extends Personaje {
     	miJuego.setVida(getVida());
     }
     
+    public void restablecerPos() {
+    	x = 100;
+    	y  = 100;
+    }
+    
     public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
     public void aumentarDanio(int d) {danio += d;}
@@ -136,7 +144,15 @@ public class Bro extends Personaje {
     public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
   //metodos para cuando suba la escalera
     
-    public void setChoqueConEscalera() {estaEnEscalera=true;}
+    public void setVelocidad (int velocidad) {
+    	VELOCIDAD_MOV = velocidad;
+    }
+    
+    public void setEnSueloResbaladizo(boolean b) {
+    	enPlataformaResbaladiza = b;
+    }
+    
+    public void setChoqueConEscalera(boolean b) {estaEnEscalera=b;}
   //getters
     public boolean moviendoDerecha() {
     	return movimientoDerecha;
@@ -148,6 +164,10 @@ public class Bro extends Personaje {
     
     public int getPuntaje() {return miInformacion.getPuntaje();}
     
+    public boolean getEnEscalera() {
+    	return estaEnEscalera;
+    }
+    
     public int getVelocidad() {return VELOCIDAD_MOV;}
     
     public int getDanio() {return danio;}
@@ -156,11 +176,14 @@ public class Bro extends Personaje {
 
 	public int getDireccion() {return ultimaDireccion;}
 	
+	public boolean getEnSueloResbaladizo() {return enPlataformaResbaladiza;}
+	
 	public String getNombre() {return miInformacion.getNombre();}
     //velocidades 
     public void disminuirVida() {
     	miInformacion.restarVida();
     	miJuego.setVida(getVida());
+    	restablecerPos();
     }
     
     public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
