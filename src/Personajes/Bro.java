@@ -115,6 +115,7 @@ public class Bro extends Personaje {
     public void aumentarPuntaje(int p) {
     	miInformacion.aumentarPuntaje(p);
     	miJuego.setPuntaje(getPuntaje());
+    	
     }
     
     public void setVida(int v) {

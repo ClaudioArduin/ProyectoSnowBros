@@ -55,6 +55,9 @@ public class Juego implements ControladorJuego{
 		nivelActual.setModoJuego(modoActual);
 		modoActual.setJuego(this);
 		modoActual.setRankings();
+		modoActual.setFabrica(this.miFabrica); 
+		modoActual.setNivel(this.nivelActual);
+
 	}
 
 	public void generarNivelDos() {
@@ -71,6 +74,8 @@ public class Juego implements ControladorJuego{
 		modoActual.setJuego(this);
 		modoActual.activarJuego();
 		modoActual.setRankings();
+		modoActual.setFabrica(this.miFabrica); 
+		modoActual.setNivel(this.nivelActual);
 		nivelActual.iniciarHilos();
 	}
 	
@@ -116,6 +121,10 @@ public class Juego implements ControladorJuego{
 		return rankingContrareloj;
 	}
 	
+	public FabricaElementosJuego getFabrica(){
+		return miFabrica;
+	}
+	
 	public Ranking getRankingSupervivencia() {
 		return rankingSupervivencia;
 	}
@@ -138,6 +147,8 @@ public class Juego implements ControladorJuego{
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		modoActual=modo;
+		modoActual.setNivel(nivelActual);
+		modoActual.setFabrica(miFabrica);
 	}
 
 	public void setMoviendoDerecha(boolean b) {

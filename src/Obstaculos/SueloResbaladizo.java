@@ -26,13 +26,13 @@ public class SueloResbaladizo extends Obstaculo{
 	        b.setEnSuelo(true);
 	}
 	@Override
-	public void visitar(TrollAmarillo b) {}
+	public void visitar(TrollAmarillo b) {b.setChocarConPlataforma();}
 	@Override
-	public void visitar(TrollRojo b) {}
+	public void visitar(TrollRojo b) {b.setChocarConPlataforma();}
 	@Override
 	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(RanaDeFuego b) {}
+	public void visitar(RanaDeFuego b) {b.setChocarConPlataforma();}
 	@Override
 	public void visitar(Fantasma b) {}
 

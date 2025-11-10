@@ -11,7 +11,7 @@ public class Clasico extends ModoDeJuego {
 	public Clasico() {}
 
 	@Override
-	public void checkearEnemigos(int cantEnemigos, int puntaje) {
+	public void checkearGanar(int cantEnemigos, int puntaje) {
 		if (cantEnemigos==0) {
 			ganar();
 		}

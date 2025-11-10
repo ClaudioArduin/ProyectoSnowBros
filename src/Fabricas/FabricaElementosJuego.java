@@ -85,7 +85,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
-		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 40, 240, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 240, 40, fabricaDeRoperos.crearRoperoSueloResbaladizo());
 		return nuevoSueloResbaladizo;
 	} 
 	
