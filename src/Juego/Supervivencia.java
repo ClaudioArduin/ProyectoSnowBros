@@ -55,13 +55,14 @@ public class Supervivencia extends ModoDeJuego {
 		}
 	}
 	
+	//@Override
+	//public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
+
 	@Override
 	//sirve para que controlar apariciones de enemigos
 	public void actualizarTiempo(float tiempoTranscurrido) {
-		System.out.println("actualizarTiempo llamado con: " + tiempoTranscurrido);
 		tiempoAcumulado+=tiempoTranscurrido;
 		if(tiempoAcumulado>=segEntreAparicion) {
-			System.out.println("Generando enemigo...");
 			generarEnemigo();
 			tiempoAcumulado=0;
 		}
