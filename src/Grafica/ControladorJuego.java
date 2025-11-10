@@ -19,4 +19,5 @@ public interface ControladorJuego {
 	public Ranking getRankingContrareloj();
 	public Ranking getRankingSupervivencia();
 	public void setNombre(String nombre);
+	public void desactivarJefes();
 }

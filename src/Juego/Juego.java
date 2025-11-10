@@ -315,4 +315,9 @@ public class Juego implements ControladorJuego{
 		p.setJuego(this);
 		p.setNivel(nivelActual);
 	}
+
+	@Override
+	public void desactivarJefes() {
+		nivelActual.setdeboGenerarJefe(false);
+	}
 }

@@ -17,5 +17,6 @@ public interface ControladorVistas {
 	public void configuracionPanelNivel();
 	void mostrarPanelGanar(boolean b);
 	public void limpiarPanelNivel();
+	public void desactivarJefes();
 	
 }
