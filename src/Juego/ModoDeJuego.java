@@ -41,7 +41,7 @@ public abstract class ModoDeJuego {
 	
 	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {
         if (!juegoActivo) { return;}
-        checkearEnemigos(cantEnemigos, puntaje);
+        checkearGanar(cantEnemigos, puntaje);
         if (juegoActivo) {
         	this.actualizarTiempo(tiempoTranscurrido);
         }
@@ -52,6 +52,12 @@ public abstract class ModoDeJuego {
 	
 	public abstract void actualizarTiempo(float tiempoTranscurrido);
 	
-	public abstract void checkearEnemigos(int cantEnemigos, int puntaje);
+	public abstract void checkearGanar(int cantEnemigos, int puntaje);
+
+	public void generarEnemigo() {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	
 }
