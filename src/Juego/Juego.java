@@ -119,6 +119,10 @@ public class Juego implements ControladorJuego{
 		return rankingContrareloj;
 	}
 	
+	public FabricaElementosJuego getFabrica(){
+		return miFabrica;
+	}
+	
 	public Ranking getRankingSupervivencia() {
 		return rankingSupervivencia;
 	}

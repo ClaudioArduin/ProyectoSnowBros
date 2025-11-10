@@ -4,6 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
+import PowerUps.GeneradorDePowerUpConEnemigo;
 import PowerUps.PowerUp;
 import Proyectil.*;
 
@@ -24,7 +25,8 @@ public class Nivel {
 	protected int numeroDeNivel;
 	protected int cantIntangibles;
 	protected int tiempoHastaCalabaza;
-	public boolean deboGenerarJefe;
+	protected GeneradorDePowerUpConEnemigo generadorDePowerUp;
+	protected boolean deboGenerarJefe;
 	
 	public Nivel(Juego j) {
 		miJuego = j;
@@ -41,6 +43,7 @@ public class Nivel {
 		tiempoHastaCalabaza=1000;
 		cantIntangibles=0;
 		deboGenerarJefe=true;
+		generadorDePowerUp= new GeneradorDePowerUpConEnemigo(miJuego, this, miJuego.getFabrica());
 	}
 	
 	public void repintarPanel() { 
@@ -173,6 +176,10 @@ public class Nivel {
 	
 	public ModoDeJuego getModoDeJuego() {
 		return miJuego.getModoJuego();
+	}
+	
+	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUp() {
+		return generadorDePowerUp;
 	}
 	
 	public void verificarColisiones() {
