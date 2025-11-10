@@ -46,15 +46,15 @@ public class Pared extends Obstaculo {
 	}
 
 
+
 	@Override
-	public void visitar(Kamakichi b) {
-		// TODO Auto-generated method stub
-		
+	public void visitar(Moghera moghera) {
+		moghera.setChoqueConPared();
 	}
 
 
-	@Override
-	public void visitar(Moghera b) {
+
+	public void visitar(Kamakichi kamakichi) {
 		// TODO Auto-generated method stub
 		
 	}
