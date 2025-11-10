@@ -4,7 +4,7 @@ import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class Moghera extends Jefe{
+public class Moghera extends Enemigo{
 
 	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
@@ -39,12 +39,19 @@ public class Moghera extends Jefe{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
 
 	@Override
 	public void setEstadoVisual(int i) {
 		
+	}
+
+	@Override
+	public void visitar(Moghera moghera) {
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
 	}
 
 }

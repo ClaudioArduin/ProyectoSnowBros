@@ -1,10 +1,7 @@
 package Personajes;
 
-import Estrategias.EstadoBasico;
-import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
-import Obstaculos.Pared;
 import Obstaculos.ParedDestructible;
 import Juego.ElementoJuego;
 import Juego.ModoDeJuego;
@@ -291,10 +288,12 @@ public class Bro extends Personaje {
     public void visitar(Fantasma b) {}
     @Override
     public void setEstadoVisual(int i) {}
-	@Override
-	public void visitar(Jefe b) {}
 
 	public void disparar() {
 		miEstilo.setEstadoActual(13);	
 	}
+	@Override
+	public void visitar(Moghera moghera) {}
+	@Override
+	public void visitar(Kamakichi kamakichi) {}
 }

@@ -49,7 +49,17 @@ public class Fantasma extends Enemigo {
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
+
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }

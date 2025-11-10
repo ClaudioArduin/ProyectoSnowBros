@@ -9,7 +9,8 @@ public interface Visitor  {
 	  public void visitar(Calabaza b);
 	  public void visitar(RanaDeFuego b);
 	  public void visitar(Fantasma b);
-	  public void visitar(Jefe b);
+	  public void visitar(Moghera moghera);
+	  public void visitar(Kamakichi kamakichi);
 
     
 

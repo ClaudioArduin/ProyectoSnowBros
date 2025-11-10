@@ -1,8 +1,5 @@
 package Juego;
 
-import java.util.LinkedList;
-
-import Personajes.Enemigo;
 
 public abstract class ModoDeJuego {
 	protected Juego miJuego;

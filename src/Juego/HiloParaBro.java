@@ -3,8 +3,6 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.Bro;
-import Personajes.Enemigo;
-import PowerUps.GeneradorRandomPowerUp;
 
 public class HiloParaBro extends Thread {
     private Bro bro;
