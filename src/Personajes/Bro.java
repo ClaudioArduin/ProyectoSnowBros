@@ -1,10 +1,7 @@
 package Personajes;
 
-import Estrategias.EstadoBasico;
-import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
-import Obstaculos.Pared;
 import Obstaculos.ParedDestructible;
 import Juego.ElementoJuego;
 import Juego.ModoDeJuego;
@@ -118,6 +115,7 @@ public class Bro extends Personaje {
     public void aumentarPuntaje(int p) {
     	miInformacion.aumentarPuntaje(p);
     	miJuego.setPuntaje(getPuntaje());
+    	
     }
     
     public void setVida(int v) {
@@ -297,13 +295,7 @@ public class Bro extends Personaje {
 		miEstilo.setEstadoActual(13);	
 	}
 	@Override
-	public void visitar(Kamakichi b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Moghera moghera) {}
 	@Override
-	public void visitar(Moghera b) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
 }

@@ -13,12 +13,14 @@ import javax.swing.SwingUtilities;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import Obstaculos.Pared;
 import Personajes.Calabaza;
 import Personajes.Enemigo;
 import Personajes.Fantasma;
 import Personajes.InfoJugador;
 import Personajes.Kamakichi;
 import Personajes.Moghera;
+import Plataforma.PlataformaEstatica;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
 
@@ -53,6 +55,9 @@ public class Juego implements ControladorJuego{
 		nivelActual.setModoJuego(modoActual); 
 		modoActual.setJuego(this);
 		modoActual.setRankings();
+		modoActual.setFabrica(this.miFabrica); 
+		modoActual.setNivel(this.nivelActual);
+
 	}
 
 	public void generarNivelDos() {
@@ -65,6 +70,15 @@ public class Juego implements ControladorJuego{
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
+<<<<<<< HEAD
+=======
+		modoActual.setJuego(this);
+		modoActual.setJuego(this);
+		modoActual.activarJuego();
+		modoActual.setRankings();
+		modoActual.setFabrica(this.miFabrica); 
+		modoActual.setNivel(this.nivelActual);
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		nivelActual.iniciarHilos();
 	}
 	
@@ -110,6 +124,10 @@ public class Juego implements ControladorJuego{
 		return rankingContrareloj;
 	}
 	
+	public FabricaElementosJuego getFabrica(){
+		return miFabrica;
+	}
+	
 	public Ranking getRankingSupervivencia() {
 		return rankingSupervivencia;
 	}
@@ -132,6 +150,8 @@ public class Juego implements ControladorJuego{
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		modoActual=modo;
+		modoActual.setNivel(nivelActual);
+		modoActual.setFabrica(miFabrica);
 	}
 
 	public void setMoviendoDerecha(boolean b) {
@@ -272,5 +292,40 @@ public class Juego implements ControladorJuego{
 		nivelActual.agregarEnemigo(m);
 		m.setJuego(this);
 		m.setNivel(nivelActual);
+	}
+
+	public void prepararNivelMoghera() {
+		PlataformaEstatica p = miFabrica.crearPlataformaEstatica(0, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(230, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(460, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(690, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(630, 370);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(0,  500);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(200, 380);
+		setearAPlataforma(p);
+		p=miFabrica.crearPlataformaEstatica(0, 260);
+		setearAPlataforma(p);
+		Pared pa = miFabrica.crearPared(0, 40);
+		setearAPared(pa);
+		pa= miFabrica.crearPared(767, 40);
+		setearAPared(pa);
+		
+	}
+	
+	public void setearAPlataforma(PlataformaEstatica p) {
+		nivelActual.agregarElemento(p);
+		p.setJuego(this);
+		p.setNivel(nivelActual);
+	}
+	public void setearAPared(Pared p) {
+		nivelActual.agregarElemento(p);
+		p.setJuego(this);
+		p.setNivel(nivelActual);
 	}
 }

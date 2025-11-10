@@ -1,8 +1,6 @@
 package Juego;
 
-import java.util.LinkedList;
-
-import Personajes.Enemigo;
+import Fabricas.FabricaElementosJuego;
 
 public abstract class ModoDeJuego {
 	protected Juego miJuego;
@@ -12,6 +10,8 @@ public abstract class ModoDeJuego {
 	protected Ranking rankingContrareloj;
 	protected Ranking rankingSupervivencia;
 	
+	protected FabricaElementosJuego miFabrica;
+	protected Nivel miNivel;
 	 
 	public ModoDeJuego() {}
 	
@@ -26,7 +26,12 @@ public abstract class ModoDeJuego {
 	public void setJuego(Juego j) {
 		miJuego=j;
 	}
-	
+	public void setFabrica(FabricaElementosJuego f) {
+		miFabrica=f;
+	}
+	public void setNivel(Nivel n) {
+		miNivel=n;
+	}
 	public void setRankings() {
 		rankingClasico = miJuego.getRankingClasico();
 		rankingContrareloj= miJuego.getRankingContrareloj();
@@ -41,7 +46,7 @@ public abstract class ModoDeJuego {
 	
 	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {
         if (!juegoActivo) { return;}
-        checkearEnemigos(cantEnemigos, puntaje);
+        checkearGanar(cantEnemigos, puntaje);
         if (juegoActivo) {
         	this.actualizarTiempo(tiempoTranscurrido);
         }
@@ -52,6 +57,9 @@ public abstract class ModoDeJuego {
 	
 	public abstract void actualizarTiempo(float tiempoTranscurrido);
 	
-	public abstract void checkearEnemigos(int cantEnemigos, int puntaje);
+	public abstract void checkearGanar(int cantEnemigos, int puntaje);
+
+	
+	
 	
 }

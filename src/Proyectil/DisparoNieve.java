@@ -1,13 +1,9 @@
 package Proyectil;
 
-import Estrategias.EstadoCayendo;
-import Estrategias.EstadoBasico;
-import Estrategias.EstadoSemiCongelado;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
-import Personajes.Jefe;
 import Personajes.Kamakichi;
 import Personajes.Moghera;
 import Personajes.RanaDeFuego;
@@ -74,22 +70,15 @@ public class DisparoNieve extends Proyectil{
 		miJuego.eliminarme(this);
 		
 	}
-
-
-
-	@Override
-	public void visitar(Kamakichi b) {
-		// TODO Auto-generated method stub
-		
-	}
-
-
-
 	@Override
 	public void visitar(Moghera b) {
 		// TODO Auto-generated method stub
 		
 	}
 
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }

@@ -3,8 +3,6 @@ package Juego;
 import java.util.LinkedList;
 
 import Personajes.Bro;
-import Personajes.Enemigo;
-import PowerUps.GeneradorRandomPowerUp;
 
 public class HiloParaBro extends Thread {
     private Bro bro;
@@ -41,9 +39,14 @@ public class HiloParaBro extends Thread {
         while (seguir) {
         	if (modo.getJuegoActivo()) {
         		bro.mover();
-        		if(!elementosMovibles.isEmpty())
-        		for (Movible e : elementosMovibles) {
-        			e.mover();
+        		if(!nivel.getMisMovibles().isEmpty()) {
+        			LinkedList<Movible> moviblesCopia;
+        			synchronized (nivel.getMisMovibles()) {
+        				moviblesCopia = new LinkedList<>(nivel.getMisMovibles());
+        			}
+        			for (Movible e : moviblesCopia) {
+        				e.mover();
+        			}
         		}
         		if(!primerCiclo) {
         			nivel.verificarColisiones();

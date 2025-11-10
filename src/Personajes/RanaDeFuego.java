@@ -101,13 +101,17 @@ public class RanaDeFuego extends Disparador{
 	}
 	@Override
 	public void visitar(Fantasma b) {}
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 
 	public void disparar() {
 		miJuego.disparar(this);
 	}
 
 	@Override
+<<<<<<< HEAD
 	public void visitar(Kamakichi b) {
 		// TODO Auto-generated method stub
 		
@@ -115,6 +119,15 @@ public class RanaDeFuego extends Disparador{
 
 	@Override
 	public void visitar(Moghera b) {
+=======
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		// TODO Auto-generated method stub
 		
 	}

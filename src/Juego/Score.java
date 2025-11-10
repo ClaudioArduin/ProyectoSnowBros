@@ -8,7 +8,7 @@ public class Score implements Serializable  {
 	
 	protected int puntaje;
 	protected String nombreJugador;
-	
+	protected int tiempo;
 	//constructor
 	
 	public Score(int p, String nombre) {
@@ -17,7 +17,6 @@ public class Score implements Serializable  {
 	}
 	
 	//metodos
-	
 	public int getPuntaje() {return puntaje;}
 	public String getNombreJugador() {return nombreJugador;}
 	public void setPuntaje(int p) {puntaje=p;};

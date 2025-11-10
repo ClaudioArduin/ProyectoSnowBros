@@ -4,6 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
+import PowerUps.GeneradorDePowerUpConEnemigo;
 import PowerUps.PowerUp;
 import Proyectil.*;
 
@@ -24,7 +25,8 @@ public class Nivel {
 	protected int numeroDeNivel;
 	protected int cantIntangibles;
 	protected int tiempoHastaCalabaza;
-	public boolean deboGenerarJefe;
+	protected GeneradorDePowerUpConEnemigo generadorDePowerUp;
+	protected boolean deboGenerarJefe;
 	
 	public Nivel(Juego j) {
 		miJuego = j;
@@ -41,6 +43,7 @@ public class Nivel {
 		tiempoHastaCalabaza=1000;
 		cantIntangibles=0;
 		deboGenerarJefe=true;
+		generadorDePowerUp= new GeneradorDePowerUpConEnemigo(miJuego, this, miJuego.getFabrica());
 	}
 	
 	public void repintarPanel() { 
@@ -175,6 +178,10 @@ public class Nivel {
 		return miJuego.getModoJuego();
 	}
 	
+	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUp() {
+		return generadorDePowerUp;
+	}
+	
 	public void verificarColisiones() {
         verificarColisionBro();
         verificarColisionEnemigo();
@@ -240,21 +247,33 @@ public class Nivel {
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		if(!deboGenerarJefe) {
+		if(deboGenerarJefe) {
 			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		}
 		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){
+<<<<<<< HEAD
 			miJuego.generarKamakichi(350, 550);
+=======
+			prepararNivelParaMoghera();
+			miJuego.generarMoghera(500, 400);
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 			deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
+<<<<<<< HEAD
 			miJuego.generarMoghera(500, 400);
+=======
+			for(Enemigo e: misEnemigos) {
+				marcarParaEliminar(e);
+			}
+			miJuego.generarKamakichi(500, 450);
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 			deboGenerarJefe=false;
 		}
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
 		}
-		if(tiempoHastaCalabaza==0) {
+		if(tiempoHastaCalabaza==0 && deboGenerarJefe) {
 			miJuego.generarCalabaza();
 			tiempoHastaCalabaza=-1;
 			cantIntangibles++;
@@ -270,6 +289,14 @@ public class Nivel {
 		moviblesPendientes.clear();
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
+	}
+	
+	public void prepararNivelParaMoghera() {
+		for(ElementoJuego e : elementosDeJuego) {
+			marcarParaEliminar(e);
+			miJuego.eliminarme(e);
+		}
+		miJuego.prepararNivelMoghera();
 	}
 	
 	public void aumentarCantIntangibles() {

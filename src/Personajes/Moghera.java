@@ -1,14 +1,16 @@
 package Personajes;
 
 import Estrategias.EstadoBasico;
+import Estrategias.EstadoPatrullaAleatoria;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class Moghera extends Jefe{
+public class Moghera extends Disparador{
 
 	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
 		// TODO Auto-generated constructor stub
+		estadoOriginal = new EstadoPatrullaAleatoria(this, 4, 200);
 	}
 
 	@Override
@@ -43,16 +45,20 @@ public class Moghera extends Jefe{
 		
 	}
 
-	@Override
-	public void visitar(Kamakichi b) {
-		// TODO Auto-generated method stub
+	public void visitar(Moghera moghera) {
 		
 	}
 
 	@Override
-	public void visitar(Moghera b) {
-		// TODO Auto-generated method stub
-		
+	public void visitar(Kamakichi kamakichi) {
 	}
 
+	@Override
+	public void disparar() {
+		// TODO Auto-generated method stub
+	}
+
+	public void setChoqueConPared() {
+		estadoActual.recibirGolpePared();
+	}
 }

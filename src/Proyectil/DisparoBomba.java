@@ -1,11 +1,9 @@
 package Proyectil;
 
 import Fabricas.Ropero;
-import Juego.ElementoJuego;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
-import Personajes.Jefe;
 import Personajes.Kamakichi;
 import Personajes.Moghera;
 import Personajes.RanaDeFuego;
@@ -43,13 +41,11 @@ public class DisparoBomba extends Proyectil{
 	public void visitar(Fantasma b) {}
 
 	@Override
-	public void visitar(Kamakichi b) {
+	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		
 	}
-
-	@Override
-	public void visitar(Moghera b) {
+	public void visitar(Kamakichi kamakichi) {
 		// TODO Auto-generated method stub
 		
 	}

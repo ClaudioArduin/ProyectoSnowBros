@@ -221,6 +221,7 @@ public class GeneradorDeNivel {
                 	
                }//switch 
             }//while
+            sc.close();
             return nuevoNivel;
 	}
 	

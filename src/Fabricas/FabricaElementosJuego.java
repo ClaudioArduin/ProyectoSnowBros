@@ -60,7 +60,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public PlataformaMovil crearPlataformaMovil(int x, int y) {
-		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 200, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
+		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 140, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
 		return nuevoMovil;
 	}
 	
@@ -155,7 +155,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	
 	public Kamakichi crearKamakichi(int x, int y) {
 		EstadoCayendo estado = new EstadoCayendo();
+<<<<<<< HEAD
 		Kamakichi k = new Kamakichi(x, y, 150, 150, 2, fabricaDeRoperos.crearRoperoKamakichi(), 50, 500);
+=======
+		Kamakichi k = new Kamakichi(x, y, 150, 130, 2, fabricaDeRoperos.crearRoperoKamakichi(), estado);
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 		estado.setEnemigo(k);
 		return k;
 	}
@@ -164,6 +168,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		EstadoCayendo estado = new EstadoCayendo();
 		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), estado);
 		estado.setEnemigo(m);
+		
 		return m;
 	}
 }

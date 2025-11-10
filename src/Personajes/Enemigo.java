@@ -16,7 +16,7 @@ public abstract class Enemigo extends Personaje{
 	protected boolean congelado = false;
 	protected boolean detenido = false;
 	protected float tiempoCongeladoRestante;
-
+	
 	protected Sonido sonidoChoque;
 	public Enemigo(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero,EstadoBasico estadoActual) {
 		super(x, y, alto, ancho, ropero);
@@ -65,11 +65,11 @@ public abstract class Enemigo extends Personaje{
 	}
 
 	public void eliminarme(){
+		miNivel.getGeneradorDePowerUp().intentarGenerarPowerUp(x, y);
 		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
-
 	}
 
 	public void setChoqueEntreEnemigo(Enemigo bola,Enemigo enemigo){

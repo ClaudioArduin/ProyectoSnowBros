@@ -4,34 +4,66 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.util.LinkedList;
+import java.util.Random;
+
 import Personajes.Enemigo;
 
 public class Supervivencia extends ModoDeJuego {
-
-	@Override
-	public void checkearEnemigos(int cantEnemigos, int puntaje) {
+	protected float tiempoAcumulado;
+	protected int segEntreAparicion;
+	protected Random random;
+	protected int puntajeParaGanar=1500;
+	public Supervivencia() {
+		tiempoAcumulado=0;
+		segEntreAparicion=3;
+		random= new Random();
+	}
+	
+	public void generarEnemigo() {
+	    Enemigo nuevo = generarEnemigoRandom();
+	    miNivel.agregarEnemigo(nuevo);
+	    miNivel.agregarElemento(nuevo);
+	    miNivel.agregarMovible(nuevo);
+        nuevo.setNivel(miNivel);
+        nuevo.setJuego(miJuego);
 		
-		if (cantEnemigos==0 && puntaje >= 3000) {
-			ganar();
-		}
-		
-		if(cantEnemigos==0 && puntaje< 3000) {
-			perder();
+	}
+	public Enemigo generarEnemigoRandom() {
+		int tipo= random.nextInt(3);
+		switch (tipo){
+			case 0: return miFabrica.crearTrollRojo(100, 200);
+			case 1: return miFabrica.crearTrollAmarillo(500, 300);
+			case 2: return miFabrica.crearRanaDeFuego(400, 100);
+			default: return miFabrica.crearTrollRojo(100, 200);
 		}
 	}
+	
+	@Override
+	public void checkearGanar(int cantEnemigos, int puntaje) {
+		if (puntaje >= puntajeParaGanar) {
+			if(miNivel.getNumeroDeNivel() == 1) {
+				miJuego.generarNivelDos();
+				puntajeParaGanar = 3000;
+			}else {
+				ganar();
+			}
+		}
+	}
+	
 
 	@Override
-	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
-
-	@Override
-	public void actualizarTiempo(float tiempoTranscurrido) {}
+	public void actualizarTiempo(float tiempoTranscurrido) {
+		tiempoAcumulado+=tiempoTranscurrido;
+		if(tiempoAcumulado>=segEntreAparicion) {
+			generarEnemigo();
+			tiempoAcumulado=0;
+		}
+	}
 	
 	public boolean agregarAlRanking(String nombre, int puntaje) {
-		return rankingSupervivencia.agregarPuntaje(nombre, puntaje);
-		
-		
+		return rankingSupervivencia.agregarPuntaje(nombre, puntaje);	
 	}
+	
 
 	@Override
 	public Ranking obtenerRanking() {
