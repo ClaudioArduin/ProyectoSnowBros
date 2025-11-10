@@ -13,7 +13,9 @@ public class Contrareloj extends ModoDeJuego{
 	
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
-		if (cantEnemigos==0) {
+		if (cantEnemigos==0 && miNivel.getNumeroDeNivel() == 1) {
+			miJuego.generarNivelDos();
+		}else {
 			ganar();
 		}
 	}

@@ -51,7 +51,11 @@ public class Supervivencia extends ModoDeJuego {
 	public void checkearGanar(int cantEnemigos, int puntaje) {
 		
 		if (puntaje >= 3000) {
-			ganar();
+			if(miNivel.getNumeroDeNivel() == 1) {
+				miJuego.generarNivelDos();
+			}else {
+				ganar();
+			}
 		}
 	}
 	
