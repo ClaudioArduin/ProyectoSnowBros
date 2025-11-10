@@ -6,6 +6,8 @@ import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
 import Personajes.Jefe;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
@@ -39,5 +41,14 @@ public class Fruta extends PowerUp{
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

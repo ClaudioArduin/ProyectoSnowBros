@@ -291,10 +291,19 @@ public class Bro extends Personaje {
     public void visitar(Fantasma b) {}
     @Override
     public void setEstadoVisual(int i) {}
-	@Override
-	public void visitar(Jefe b) {}
+
 
 	public void disparar() {
 		miEstilo.setEstadoActual(13);	
+	}
+	@Override
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
+		
 	}
 }

@@ -7,6 +7,8 @@ import Personajes.Calabaza;
 import Personajes.Enemigo;
 import Personajes.Fantasma;
 import Personajes.Jefe;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
@@ -40,7 +42,18 @@ public class Verde extends PowerUp{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
+
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
+		
+	}
+
 
 }

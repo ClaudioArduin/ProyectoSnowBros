@@ -24,8 +24,6 @@ public class Moghera extends Jefe{
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
 		miJuego.setVida(b.getVida());
 	}
 
@@ -39,11 +37,21 @@ public class Moghera extends Jefe{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
 
 	@Override
 	public void setEstadoVisual(int i) {
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
 		
 	}
 

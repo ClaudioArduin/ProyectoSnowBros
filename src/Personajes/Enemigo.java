@@ -20,7 +20,7 @@ public abstract class Enemigo extends Personaje{
 	protected Sonido sonidoChoque;
 	public Enemigo(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero,EstadoBasico estadoActual) {
 		super(x, y, alto, ancho, ropero);
-		this.estadoActual=estadoActual;
+		this.estadoActual=estadoActual; 
 		velocidadY=5;
 		velocidadX=velocidadInicial;
 		this.velocidadInicial=velocidadInicial;

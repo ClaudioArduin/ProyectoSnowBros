@@ -22,7 +22,6 @@ public class GeneradorDePowerUpConEnemigo {
 	
     public void intentarGenerarPowerUp(int x, int y) {
         float probabilidad = 0.15f;
- 
         if (random.nextFloat() < probabilidad) {
         	PowerUp powerUp = generarPowerUpRandom(x, y);
         	powerUp.setJuego(juego);

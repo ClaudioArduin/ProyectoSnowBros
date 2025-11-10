@@ -1,33 +1,37 @@
 package Personajes;
 
 import Estrategias.EstadoBasico;
+import Estrategias.EstrategiaKamakichi;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Proyectil.DisparoBomba;
 
-public class Kamakichi extends Jefe{
+public class Kamakichi extends Enemigo{
 
-	public Kamakichi(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
-		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
-		// TODO Auto-generated constructor stub
-	}
+    public Kamakichi(int x, int y, int ancho, int alto, int velocidad, Ropero ropero, int topY, int bottomY) {
+        super(x, y, ancho, alto, velocidad, ropero, null);
+        estadoActual = new EstrategiaKamakichi(this, topY, bottomY);
+        velocidadY=velocidad;
+    }
 
-
+    
 	@Override
 	public void mover() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
+		estadoActual.mover();
+		
+	}
+	
+	public void disparar() {
+		 miJuego.disparoKamakichi(this);
 	}
 
-	@Override
-	public void aceptar(Visitor c) {
+	public void aceptar(Visitor c) { 
 		c.visitar(this);
 	}
 	
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
 		miJuego.setVida(b.getVida());
 	}
 
@@ -41,12 +45,26 @@ public class Kamakichi extends Jefe{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
+
 	
 	@Override
 	public void setEstadoVisual(int i) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
 	}
+
+
+	@Override
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }

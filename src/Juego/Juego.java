@@ -202,6 +202,15 @@ public class Juego implements ControladorJuego{
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 	}
+	
+	public void disparoKamakichi(Kamakichi k) {
+		DisparoBomba disparo = miFabrica.crearDisparoBomba(k.getX()-k.getAncho(), k.getY(), k.getDireccion());
+		nivelActual.agregarMovible(disparo);
+		nivelActual.agregarElemento(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
+	}
+	
 	private Ranking leerRanking(String nombreArchivo) {
 		Ranking rankingCargado = new Ranking();
 	    try {
@@ -252,6 +261,7 @@ public class Juego implements ControladorJuego{
 		Kamakichi k = miFabrica.crearKamakichi(x, y);
 		nivelActual.agregarElemento(k);
 		nivelActual.agregarMovible(k);
+		nivelActual.agregarEnemigo(k);
 		k.setJuego(this);
 		k.setNivel(nivelActual);
 	}

@@ -101,11 +101,22 @@ public class RanaDeFuego extends Disparador{
 	}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
+
 
 	public void disparar() {
 		miJuego.disparar(this);
+	}
+
+	@Override
+	public void visitar(Kamakichi b) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Moghera b) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 }
