@@ -11,7 +11,7 @@ public class Score implements Serializable  {
 	protected int tiempo;
 	//constructor
 	
-	public Score(int p, String nombre, int t) {
+	public Score(int p, String nombre) {
 		puntaje=p;
 		nombreJugador=nombre;
 	}

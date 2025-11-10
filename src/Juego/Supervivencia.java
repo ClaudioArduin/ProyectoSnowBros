@@ -12,7 +12,7 @@ public class Supervivencia extends ModoDeJuego {
 	protected float tiempoAcumulado;
 	protected int segEntreAparicion;
 	protected Random random;
-	protected int puntajeParaGanar=3000;
+	protected int puntajeParaGanar=1500;
 	public Supervivencia() {
 		tiempoAcumulado=0;
 		segEntreAparicion=3;
@@ -43,14 +43,13 @@ public class Supervivencia extends ModoDeJuego {
 		if (puntaje >= puntajeParaGanar) {
 			if(miNivel.getNumeroDeNivel() == 1) {
 				miJuego.generarNivelDos();
+				puntajeParaGanar = 3000;
 			}else {
 				ganar();
 			}
 		}
 	}
 	
-	//@Override
-	//public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
 
 	@Override
 	public void actualizarTiempo(float tiempoTranscurrido) {
