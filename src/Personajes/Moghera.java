@@ -10,7 +10,7 @@ public class Moghera extends Disparador{
 	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
 		// TODO Auto-generated constructor stub
-		estadoOriginal = new EstadoPatrullaAleatoria(this, 4, 200);
+		estadoOriginal = new EstadoPatrullaAleatoria(this);
 	}
 
 	@Override

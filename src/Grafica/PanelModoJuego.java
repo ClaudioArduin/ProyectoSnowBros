@@ -76,6 +76,7 @@ public class PanelModoJuego extends PanelVista{
 				ModoDeJuego modo = new Contrareloj();
 				controladorVistas.configuracionPanelNivel();
 				controladorVistas.setModoJuego(modo);
+				controladorVistas.desactivarJefes();
 				controladorVistas.iniciarJuego();
 				
 			}
@@ -88,6 +89,7 @@ public class PanelModoJuego extends PanelVista{
 			ModoDeJuego modo = new Supervivencia();
 			controladorVistas.configuracionPanelNivel();
 			controladorVistas.setModoJuego(modo);
+			controladorVistas.desactivarJefes();
 			controladorVistas.iniciarJuego();
 			
 		}

@@ -122,6 +122,7 @@ public class Nivel {
 	        synchronized (misPowerUps) {
 	            misPowerUps.remove(e);
 	        }
+	        miJuego.eliminarme(e);
 	    }
 	}
 	

@@ -1,117 +1,126 @@
 package Estrategias;
 
-import Personajes.Disparador;
+import java.util.Random;
 
-public class EstadoPatrullaAleatoria extends EstadoSaltoAleatorio{
-	private enum EstadoIA{
-		CAMINANDO_ADELANTE,
-		CAMINANDO_ATRAS,
-		DETENIDO_DISPARANDO,
-		MOVIENDO_ARRIBA,
-	    MOVIENDO_ABAJO,
-	    CAYENDO_NORMAL
+import Personajes.Bro;
+import Personajes.Disparador;
+public class EstadoPatrullaAleatoria extends EstadoBasico{
+	protected int DISTANCIA_SALTO = 250; 
+    protected static final int LIMITE_SUPERIOR_PANTALLA = 0; 
+    protected static final int LIMITE_INFERIOR_PANTALLA = 600;
+	protected int tiempoEstrategia=200;
+	protected int yDestino;
+	protected int posicionMin=400;
+	protected int posicionMax = 700;
+	protected Disparador enemigo;
+	protected boolean saltando=false;
+	protected int direccionY;
+	protected Random random = new Random();
+    protected int ciclosParaDecision = 100;
+
+	public EstadoPatrullaAleatoria(Disparador d) {
+		enemigo=d;
 	}
-	
-	
-	private static final float gravedad=0.02f;
-	
-	private Disparador disparador;
-	
-	private int maxVelocidadCaida=5;
-	
-	private EstadoIA estadoActual = EstadoIA.CAMINANDO_ADELANTE;
-	
-	private int tiempoCaminar=180;
-	private int tiempoRestanteEstado= tiempoCaminar;
-	private boolean haDisparado=false;
-	
-	public EstadoPatrullaAleatoria(Disparador e, int velocidadSalto, int distanciaSalto) {
-		super(e, velocidadSalto, distanciaSalto);
-		disparador=e;
-	}
-	
+
+	@Override
 	public void mover() {
-		if(tiempoRestanteEstado<0) {
-			tiempoRestanteEstado--;
-		}
-		switch(estadoActual) {
-			case CAMINANDO_ADELANTE:
-				enemigo.setVelocidadX(enemigo.getVelocidadInicial());
-				enemigo.setX(enemigo.getX() - enemigo.getVelocidadX());
-				if(tiempoRestanteEstado==0) {
-					estadoActual= EstadoIA.CAMINANDO_ATRAS;
-					tiempoRestanteEstado = tiempoCaminar;
-				}
-				break;
-			case CAMINANDO_ATRAS:
-				enemigo.setVelocidadX(enemigo.getVelocidadInicial());
-				enemigo.setX(enemigo.getX() + enemigo.getVelocidadX());
-				if(tiempoRestanteEstado ==0) {
-					tomarDecision();
-				}
-				break;
-			case DETENIDO_DISPARANDO:
-				enemigo.setVelocidadX(0);
-                enemigo.setVelocidadY(0);
-				if(!haDisparado) {
-					disparador.disparar();
-					haDisparado=true;
-				}
-				if(tiempoRestanteEstado==0) {
-					estadoActual = EstadoIA.CAMINANDO_ADELANTE;
-					tiempoRestanteEstado = tiempoCaminar;
-				}
-				break;
-			case MOVIENDO_ARRIBA:
-				enemigo.setVelocidadX(0);
-				int nuevaYSubida = enemigo.getY()-VELOCIDAD_SALTO;
-				
-				if(nuevaYSubida<=yDestino) {
-					enemigo.setY(yDestino);
-				}
-				else {
-					enemigo.setY(nuevaYSubida);
-				}
-				break;
-			case MOVIENDO_ABAJO:
-				enemigo.setVelocidadX(0);
-				int nuevaYBajada = enemigo.getY() + VELOCIDAD_SALTO;
-				
-				if(nuevaYBajada>=yDestino) {
-					enemigo.setY(yDestino);
-				}
-				else {
-					enemigo.setY(nuevaYBajada);
-				}
-				break;
-			case CAYENDO_NORMAL:
-				if(enemigo.getVelocidadY()>maxVelocidadCaida) {
-					enemigo.setVelocidadY(maxVelocidadCaida);
-				}
-				enemigo.setY(enemigo.getY()+enemigo.getVelocidadY());
-				if(enemigo.estaEnSuelo()) {
-					enemigo.setVelocidadY(0);
-					estadoActual = EstadoIA.CAMINANDO_ADELANTE;
-				}
-				break;
-		}
-	}
+		if (saltando) {
+            
+            
+            // Moverse Hacia Abajo
+            if (direccionY == 1 && enemigo.getY() < yDestino) {
+                enemigo.setY(enemigo.getY() + enemigo.getVelocidadY());
+                if (enemigo.getY() >= yDestino) finalizarSalto();
+            }
+            // Moverse Hacia Arriba
+            else if (direccionY == -1 && enemigo.getY() > yDestino) {
+                enemigo.setY(enemigo.getY() - enemigo.getVelocidadY());
+                if (enemigo.getY() <= yDestino) finalizarSalto();
+            }
+            // Si el destino es inválido o se alcanzó
+            else {
+                finalizarSalto();
+            }
+
+        } else {
+           
+            
+            //  Lógica de Patrulla Horizontal
+            int nuevaX = enemigo.getX() + (enemigo.getVelocidadX() * enemigo.getDireccion());
+            
+            if (nuevaX >= posicionMax) {
+                nuevaX = posicionMax;
+                enemigo.cambiarDireccion();
+            } else if (nuevaX <= posicionMin) {
+                nuevaX = posicionMin;
+                enemigo.cambiarDireccion();
+            }
+            enemigo.setX(nuevaX);
+            
+            
+            if (!enemigo.estaEnSuelo()) {
+                enemigo.setY(enemigo.getY() + 20);
+            }
+
+            
+            ciclosParaDecision--;
+            if (ciclosParaDecision <= 0) {
+                decidirSiguienteAccion();
+                ciclosParaDecision = 100 + random.nextInt(100); 
+            }
+        }
+    }
 	
-	private void tomarDecision() {
-		int decision = random.nextInt(100);
-		if(decision <20) {
-			estadoActual = EstadoIA.MOVIENDO_ARRIBA;
-	        yDestino = enemigo.getY() - DISTANCIA_SALTO;
-		}
-		else if(decision<40) {
-			estadoActual = EstadoIA.MOVIENDO_ABAJO;
-	        yDestino = enemigo.getY() + DISTANCIA_SALTO;
-		}
-		else {
-			estadoActual = EstadoIA.CAMINANDO_ADELANTE;
-	        tiempoRestanteEstado = tiempoCaminar;
-		}
-		haDisparado=false;
-	}
+
+	public void decidirSiguienteAccion() {
+        if (random.nextBoolean()) { 
+            enemigo.disparar();
+        } else {
+            saltar();
+        }
+    }
+
+    private void saltar() {
+        int direccionY = random.nextBoolean() ? 1 : -1; // 1=Abajo, -1=Arriba
+        int proxYDestino = enemigo.getY() + (direccionY * DISTANCIA_SALTO);
+        
+        
+        if (proxYDestino < LIMITE_INFERIOR_PANTALLA && proxYDestino > LIMITE_SUPERIOR_PANTALLA) { 
+            this.yDestino = proxYDestino;
+            this.direccionY = direccionY;
+            saltando = true;
+            enemigo.setEnSuelo(false);
+        }
+        
+    }
+    
+    private void finalizarSalto() {
+        saltando = false;
+    }
 	
+	@Override
+	public int getClaveVisual() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public void recibirColisionConBro(Bro bro) {
+		bro.disminuirVida();
+		bro.setX(0);
+		bro.setY(0);
+		
+	}
+
+	@Override
+	public void chocarConPlataforma() {
+		if(!saltando){
+			enemigo.setY(enemigo.getY()-20);
+            enemigo.setEnSuelo(true);
+        }
+		
+	}
+	public void recibirGolpePared() {
+        enemigo.cambiarDireccion();
+	}
 }
