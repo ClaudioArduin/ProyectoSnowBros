@@ -5,35 +5,48 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.LinkedList;
+import java.util.Random;
 
 import Fabricas.FabricaElementosJuego;
 import Personajes.Enemigo;
 
 public class Supervivencia extends ModoDeJuego {
 	protected float tiempoAcumulado;
-	protected float segEntreAparicion;
-	protected FabricaElementosJuego miFabrica;
-	protected Nivel miNivel;
+	protected int segEntreAparicion;
+	protected int oleadaActual = 1;
+	protected Random random;
 	public Supervivencia() {
 		tiempoAcumulado=0;
-		segEntreAparicion=3.0f;
+		segEntreAparicion=3;
+		random= new Random();
 		
 	}
+	/*public void generarOleada() {
+	    for (int i = 0; i < oleadaActual + 2; i++) {
+	        generarEnemigo(); // reutilizás tu método actual
+	    }
+	    oleadaActual++;
+	}*/
 	@Override
 	public void generarEnemigo() {
-		int tipo = (int)(Math.random() * 5); // suponiendo 5 tipos
-	    Enemigo nuevo = switch (tipo) {
-	        case 0 -> miFabrica.crearTrollRojo(100, 100);
-	        case 1 -> miFabrica.crearTrollAmarillo(200, 100);
-	        case 2 -> miFabrica.crearRanaDeFuego(150, 120);
-	        case 3 -> miFabrica.crearCalabaza(180, 90);
-	        case 4 -> miFabrica.crearFantasma(220, 110);
-	        default -> null;
-	    };
-
-	    if (nuevo != null)
-	        miNivel.agregarEnemigo(nuevo);
+	    Enemigo nuevo = generarEnemigoRandom();
+	    miNivel.agregarEnemigo(nuevo);
+	    miNivel.agregarElemento(nuevo);
+	    miNivel.agregarMovible(nuevo);
+        nuevo.setNivel(miNivel);
+        nuevo.setJuego(miJuego);
+		
 	}
+	public Enemigo generarEnemigoRandom() {
+		int tipo= random.nextInt(3);
+		switch (tipo){
+			case 0: return miFabrica.crearTrollRojo(100, 200);
+			case 1: return miFabrica.crearTrollAmarillo(500, 300);
+			case 2: return miFabrica.crearRanaDeFuego(400, 100);
+			default: return miFabrica.crearTrollRojo(100, 200);
+		}
+	}
+	
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
 		
@@ -42,14 +55,16 @@ public class Supervivencia extends ModoDeJuego {
 		}
 	}
 	
-	@Override
-	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
+	//@Override
+	//public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {}
 
 	@Override
 	//sirve para que controlar apariciones de enemigos
 	public void actualizarTiempo(float tiempoTranscurrido) {
+		System.out.println("actualizarTiempo llamado con: " + tiempoTranscurrido);
 		tiempoAcumulado+=tiempoTranscurrido;
 		if(tiempoAcumulado>=segEntreAparicion) {
+			System.out.println("Generando enemigo...");
 			generarEnemigo();
 			tiempoAcumulado=0;
 		}

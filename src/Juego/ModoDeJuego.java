@@ -2,6 +2,7 @@ package Juego;
 
 import java.util.LinkedList;
 
+import Fabricas.FabricaElementosJuego;
 import Personajes.Enemigo;
 
 public abstract class ModoDeJuego {
@@ -12,6 +13,8 @@ public abstract class ModoDeJuego {
 	protected Ranking rankingContrareloj;
 	protected Ranking rankingSupervivencia;
 	
+	protected FabricaElementosJuego miFabrica;
+	protected Nivel miNivel;
 	 
 	public ModoDeJuego() {}
 	
@@ -26,7 +29,12 @@ public abstract class ModoDeJuego {
 	public void setJuego(Juego j) {
 		miJuego=j;
 	}
-	
+	public void setFabrica(FabricaElementosJuego f) {
+		miFabrica=f;
+	}
+	public void setNivel(Nivel n) {
+		miNivel=n;
+	}
 	public void setRankings() {
 		rankingClasico = miJuego.getRankingClasico();
 		rankingContrareloj= miJuego.getRankingContrareloj();

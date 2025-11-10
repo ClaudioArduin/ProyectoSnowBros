@@ -136,6 +136,8 @@ public class Juego implements ControladorJuego{
 	
 	public void setModoJuego(ModoDeJuego modo) {
 		modoActual=modo;
+		modoActual.setNivel(nivelActual);
+		modoActual.setFabrica(miFabrica);
 	}
 
 	public void setMoviendoDerecha(boolean b) {
