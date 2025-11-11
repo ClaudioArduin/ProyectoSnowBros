@@ -1,5 +1,6 @@
 package Personajes;
 
+
 import Estrategias.EstadoBasico;
 import Estrategias.EstadoDetenido;
 import Fabricas.Ropero;
@@ -57,11 +58,13 @@ public abstract class Enemigo extends Personaje{
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
 	            setEstado(estadoOriginal); 
-	            detenido = false;
-	            tiempoCongeladoRestante = 0;
+	            //detenido = false;
+	            //tiempoCongeladoRestante = 0;
 	        }
-	        return; 
-	    }
+	        detenido = false;
+            tiempoCongeladoRestante = 0;
+	        return;     
+	     }
 	}
 
 	public void eliminarme(){
