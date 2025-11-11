@@ -1,6 +1,8 @@
 package Personajes;
 
+
 import Estrategias.EstadoBasico;
+import Estrategias.EstadoCongelado;
 import Estrategias.EstadoDetenido;
 import Fabricas.Ropero;
 import Juego.Sonido;
@@ -10,6 +12,7 @@ import Juego.Sonido;
 public abstract class Enemigo extends Personaje{
 	protected EstadoBasico estadoActual;
 	protected EstadoBasico estadoOriginal;
+	protected EstadoBasico estadoAux;
 	protected boolean eliminado;
 	protected int velocidadInicial;
 
@@ -45,9 +48,16 @@ public abstract class Enemigo extends Personaje{
 	} 
 	
 	public void detenerTemporalmente(int milisegundos) {
+		
 		if (!detenido) {
+<<<<<<< HEAD
+			estadoAux = estadoActual;
+=======
+			
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
+	        
 	    }
 		tiempoCongeladoRestante = milisegundos / 1000.0f;
     }
@@ -56,16 +66,21 @@ public abstract class Enemigo extends Personaje{
 	    if (detenido) {
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
-	            setEstado(estadoOriginal); 
+	        	if(congelado) {
+	        		setEstado(new EstadoCongelado(this));
+	        	}else {
+	        		 setEstado(estadoAux);
+	        	}
 	            detenido = false;
 	            tiempoCongeladoRestante = 0;
 	        }
-	        return; 
-	    }
+	        
+	        return;     
+	     }
 	}
 
 	public void eliminarme(){
-		miNivel.getGeneradorDePowerUpConEnemigo().intentarGenerarPowerUp(x, y);
+		miNivel.getGeneradorRandomPowerUp().intentarGenerarPowerUpConEnemigo(x, y);
 		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 

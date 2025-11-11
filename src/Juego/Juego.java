@@ -57,7 +57,7 @@ public class Juego implements ControladorJuego{
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
-
+		miFabrica.setNivel(nivelActual);
 	}
 
 	public void generarNivelDos() {
@@ -76,6 +76,7 @@ public class Juego implements ControladorJuego{
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
+		miFabrica.setNivel(nivelActual);
 		nivelActual.iniciarHilos();
 	}
 	
@@ -139,9 +140,9 @@ public class Juego implements ControladorJuego{
 	
 	public void setDominio(int dominio){
 		if(dominio == 1){
-			miFabrica = new FabricaElementosJuego(new RoperoOriginal());
+			miFabrica = new FabricaElementosJuego(new RoperoOriginal(), this);
 		}else{
-			miFabrica = new FabricaElementosJuego(new RoperoAlternativo());
+			miFabrica = new FabricaElementosJuego(new RoperoAlternativo(), this);
 		}
 	}
 	
@@ -207,10 +208,6 @@ public class Juego implements ControladorJuego{
 		disparo.setNivel(nivelActual);
 		nivelActual.disparaBro(disparo);
 	}
-	
-	public void generarPowerUpRandom() {
-		new GeneradorRandomPowerUp(this, nivelActual, miFabrica);
-	}
 
 	public void disparar(Enemigo e) {
 		DisparoFuego disparo = miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
@@ -221,11 +218,7 @@ public class Juego implements ControladorJuego{
 	}
 	
 	public void disparoKamakichi(Kamakichi k) {
-	    float[][] direcciones = {
-	            { -4f, -7f }, // arriba izquierda
-	            {  0f, -8f }, // arriba recta
-	            {  4f, -7f }  // arriba derecha
-	        };
+	    float[][] direcciones = { { -4f, -7f }, {  0f, -8f }, {  4f, -7f } };
 
 	        for (float[] dir : direcciones) {
 	            float vx = dir[0];
@@ -236,6 +229,14 @@ public class Juego implements ControladorJuego{
 				disparo.setJuego(this);
 				disparo.setNivel(nivelActual);
 	        }
+	}
+	
+	public void dispararMoghera(Moghera m) {
+		DisparoFuego disparo = miFabrica.crearDisparoFuego(m.getX()-m.getAncho(), m.getY()+100, -1);
+		nivelActual.agregarMovible(disparo);
+		nivelActual.agregarElemento(disparo);
+		disparo.setJuego(this);
+		disparo.setNivel(nivelActual);
 	}
 	
 	private Ranking leerRanking(String nombreArchivo) {
@@ -293,6 +294,7 @@ public class Juego implements ControladorJuego{
 		k.setNivel(nivelActual);
 	}
 	public void generarMoghera(int x, int y) {
+		prepararNivelMoghera();
 		Moghera m = miFabrica.crearMoghera(x, y);
 		nivelActual.agregarElemento(m);
 		nivelActual.agregarMovible(m);

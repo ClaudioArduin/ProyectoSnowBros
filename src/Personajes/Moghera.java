@@ -55,7 +55,7 @@ public class Moghera extends Jefe{
 
 	@Override
 	public void disparar() {
-		// TODO Auto-generated method stub
+		miJuego.dispararMoghera(this);
 	}
 
 	public void setChoqueConPared() {

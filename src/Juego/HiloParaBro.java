@@ -53,7 +53,7 @@ public class HiloParaBro extends Thread {
             		nivel.actualizar(tiempoTranscurrido);
             		nivel.eliminarPendientes();
 
-            		if((contParaGenerarPowerUpRandom % 10) == 0)	nivel.generarPowerUpRandom();
+            		if((contParaGenerarPowerUpRandom % 100) == 0)	nivel.generarPowerUpRandom();
             		
         		}
         		

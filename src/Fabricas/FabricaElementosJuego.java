@@ -5,19 +5,30 @@ import Plataforma.*;
 import PowerUps.*;
 import Estrategias.EstadoCayendo;
 import Estrategias.EstadoFlotante;
+import Juego.Juego;
+import Juego.Nivel;
 import Obstaculos.*;
 import Proyectil.*;
 
 public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQUE LA FABRICA SE TIENE QUE ENCARGAR DE DECIDIR CON QUE ANVHO Y ALTO CREARLOS
 	
 	protected FabricaRopero fabricaDeRoperos;
-	public FabricaElementosJuego(FabricaRopero fabricaDeRoperos) {
+	protected Juego miJuego;
+	protected Nivel miNivel;
+	public FabricaElementosJuego(FabricaRopero fabricaDeRoperos, Juego j) {
 		this.fabricaDeRoperos = fabricaDeRoperos;
+		miJuego = j;
 	} 
+	
+	public void setNivel(Nivel n) {
+		miNivel = n;
+	}
 
 	public Bro crearBro(int x,int y) {
 		Ropero roperoParaEsteBro = fabricaDeRoperos.crearRoperoBro();
 		Bro nuevoBro = new Bro(x, y, 64, 64, roperoParaEsteBro); 
+		nuevoBro.setNivel(miNivel);
+		nuevoBro.setJuego(miJuego);
 		return nuevoBro;
 	}  
 	
@@ -26,6 +37,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Ropero roperoParaTrollRojo = fabricaDeRoperos.crearRoperoTrollRojo();
 		TrollRojo nuevoTrollRojo = new TrollRojo(x, y, 64, 64, 3, roperoParaTrollRojo,estado);
 		estado.setEnemigo(nuevoTrollRojo);
+		nuevoTrollRojo.setNivel(miNivel);
+		nuevoTrollRojo.setJuego(miJuego);
 		return nuevoTrollRojo;
 	}
 	
@@ -34,6 +47,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Ropero roperoParaTrollAmarillo = fabricaDeRoperos.crearRoperoTrollAmarillo();
 		TrollAmarillo nuevoTrollAmarillo = new TrollAmarillo(x, y, 64, 64, 4, roperoParaTrollAmarillo,estado);
 		estado.setEnemigo(nuevoTrollAmarillo);
+		nuevoTrollAmarillo.setNivel(miNivel);
+		nuevoTrollAmarillo.setJuego(miJuego);
 		return nuevoTrollAmarillo;
 	}
 	
@@ -42,6 +57,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Ropero roperoParaRanaDeFuego = fabricaDeRoperos.crearRoperoRanaDeFuego();
 		RanaDeFuego nuevoRanaDeFuego = new RanaDeFuego(x, y, 64, 64, 3, roperoParaRanaDeFuego ,estado);
 		estado.setEnemigo(nuevoRanaDeFuego);
+		nuevoRanaDeFuego.setNivel(miNivel);
+		nuevoRanaDeFuego.setJuego(miJuego);
 		return nuevoRanaDeFuego;
 	}
 	
@@ -49,6 +66,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		EstadoFlotante estado = new EstadoFlotante();
 		Calabaza nuevoCalabaza = new Calabaza(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoCalabaza(),estado);
 		estado.setEnemigo(nuevoCalabaza);
+		nuevoCalabaza.setNivel(miNivel);
+		nuevoCalabaza.setJuego(miJuego);
 		return nuevoCalabaza;
 	}
 	
@@ -56,106 +75,148 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		EstadoFlotante estado = new EstadoFlotante();
 		Fantasma nuevoFantasma = new Fantasma(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoFantasma(),estado);
 		estado.setEnemigo(nuevoFantasma);
+		nuevoFantasma.setNivel(miNivel);
+		nuevoFantasma.setJuego(miJuego);
 		return nuevoFantasma;
 	}
 	
 	public PlataformaMovil crearPlataformaMovil(int x, int y) {
 		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 140, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
+		nuevoMovil.setNivel(miNivel);
+		nuevoMovil.setJuego(miJuego);
 		return nuevoMovil;
 	}
 	
 	public PlataformaEstatica crearPlataformaEstatica(int x, int y) {
 		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
+		nuevaEstatica.setNivel(miNivel);
+		nuevaEstatica.setJuego(miJuego);
 		return nuevaEstatica;
 	}
 	
 	public PlataformaQuebradiza crearPlataformaQuebradiza(int x, int y) {
 		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
+		nuevaQuebradiza.setNivel(miNivel);
+		nuevaQuebradiza.setJuego(miJuego);
 		return nuevaQuebradiza;
 	}
 	
 	public Escalera crearEscalera(int x, int y) {
 	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscalera());
+	    escaleraCorta.setNivel(miNivel);
+	    escaleraCorta.setJuego(miJuego);
 	    return escaleraCorta;
 	}
 	
 	public Trampa crearTrampa(int x, int y) {
 		Trampa nuevaTrampa = new Trampa(x, y, 30, 60, fabricaDeRoperos.crearRoperoTrampa());
+		nuevaTrampa.setNivel(miNivel);
+		nuevaTrampa.setJuego(miJuego);
 		return nuevaTrampa;
 	}
 	
 	public SueloResbaladizo crearSueloResbaladizo(int x, int y) {
 		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 240, 40, fabricaDeRoperos.crearRoperoSueloResbaladizo());
+		nuevoSueloResbaladizo.setNivel(miNivel);
+		nuevoSueloResbaladizo.setJuego(miJuego);
 		return nuevoSueloResbaladizo;
 	} 
 	
 	public Pared crearPared(int x, int y) {
 		Pared nuevaPared = new Pared(x, y, 20, 700, fabricaDeRoperos.crearRoperoPared());
+		nuevaPared.setNivel(miNivel);
+		nuevaPared.setJuego(miJuego);
 		return nuevaPared;
 	}
 	
 	public Pared crearParedDePlataforma(int x, int y) {
 		Pared nuevaPared = new Pared(x, y, 1, 1, fabricaDeRoperos.crearRoperoParedPlataforma());
+		nuevaPared.setNivel(miNivel);
+		nuevaPared.setJuego(miJuego);
 		return nuevaPared;
 	}
 
 	public SensorBordePlataforma crearSensorBordePlataforma(int x, int y) {
 		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		nuevoSensor.setNivel(miNivel);
+		nuevoSensor.setJuego(miJuego);
 		return nuevoSensor;
 	}
 
 	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
 		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		nuevoSensor.setNivel(miNivel);
+		nuevoSensor.setJuego(miJuego);
 		return nuevoSensor;
 	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
 		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 90, fabricaDeRoperos.crearRoperoParedDestructible());
+		nuevaParedDestructible.setNivel(miNivel);
+		nuevaParedDestructible.setJuego(miJuego);
 		return nuevaParedDestructible;
 	}
 	
 	public DisparoBomba crearDisparoBomba(int x, int y, int direccion, float vx, float vy) {
 		DisparoBomba disparo = new DisparoBomba(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion, vx, vy );
+		disparo.setNivel(miNivel);
+		disparo.setJuego(miJuego);
 		return disparo;
 	}
 	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) { 
 		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
+		disparo.setNivel(miNivel);
+		disparo.setJuego(miJuego);
 		return disparo;
 	}
 	
 	public Azul crearPowerUpAzul(int x, int y,String archivoSonido) {
 		Azul azul = new Azul(x, y, 16, 16, fabricaDeRoperos.crearRoperoAzul(), archivoSonido, 300);
+		azul.setNivel(miNivel);
+		azul.setJuego(miJuego);
 		return azul;
 	}
 	
 	public Rojo crearPowerUpRojo(int x, int y,String archivoSonido) {
 		Rojo rojo = new Rojo(x, y, 16, 16, fabricaDeRoperos.crearRoperoRojo(), archivoSonido, 300);
+		rojo.setNivel(miNivel);
+		rojo.setJuego(miJuego);
 		return rojo;
 	}
 	
 	public Fruta crearPowerUpFruta(int x, int y,String archivoSonido) {
 		Fruta fruta = new Fruta(x, y, 16, 16, fabricaDeRoperos.crearRoperoFruta(), archivoSonido, 500);
+		fruta.setNivel(miNivel);
+		fruta.setJuego(miJuego);
 		return fruta;
 	}
 
 	public Verde crearPowerUpVerde(int x, int y,String archivoSonido) {
 		Verde verde = new Verde(x, y, 16, 16, fabricaDeRoperos.crearRoperoVerde(), archivoSonido, 300);
+		verde.setNivel(miNivel);
+		verde.setJuego(miJuego);
 		return verde;
 	}
 
 	public VidaExtra crearPowerUpVidaExtra(int x, int y,String archivoSonido) {
 		VidaExtra vidaExtra= new VidaExtra(x, y,16, 16,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido, 0);
+		vidaExtra.setNivel(miNivel);
+		vidaExtra.setJuego(miJuego);
 		return vidaExtra;
 	}
 
 	public DisparoNieve crearDisparoNieve(int x, int y, int direccion, int danio) {
 		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion, danio);
+		disparo.setNivel(miNivel);
+		disparo.setJuego(miJuego);
 		return disparo;
 	}
 	
 	public Kamakichi crearKamakichi(int x, int y) {
 		EstadoCayendo estado = new EstadoCayendo();
 		Kamakichi k = new Kamakichi(x, y, 150, 150, 2, fabricaDeRoperos.crearRoperoKamakichi(), 50, 500, 20);
+		k.setNivel(miNivel);
+		k.setJuego(miJuego);
 		estado.setEnemigo(k);
 		return k;
 	}
@@ -163,6 +224,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	public Moghera crearMoghera(int x, int y) {
 		EstadoCayendo estado = new EstadoCayendo();
 		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), estado, 20);
+		m.setNivel(miNivel);
+		m.setJuego(miJuego);
 		estado.setEnemigo(m);
 		
 		return m;

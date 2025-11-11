@@ -12,9 +12,9 @@ public class EstrategiaKamakichi extends EstadoBasico {
 	private enum Estado { SUBIENDO, BAJANDO, ESPERANDO }
     private Estado estado = Estado.SUBIENDO; 
 
-    private int topY;      // límite superior
-    private int bottomY;   // límite inferior
-
+    private int topY;     
+    private int bottomY;  
+    
     private boolean disparoHecho = false;
     private int contadorEspera = 0;
     private final int TIEMPO_ESPERA = 40;
@@ -51,7 +51,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
                 disparoHecho = true;
             }
             if (contadorEspera >= TIEMPO_ESPERA) {
-                terminarEspera(); // vuelve a moverse
+                terminarEspera(); 
             }
             break;
     	}
@@ -61,11 +61,10 @@ public class EstrategiaKamakichi extends EstadoBasico {
         estado = Estado.ESPERANDO;
         contadorEspera = 0;
         disparoHecho = false;
-        // podés poner una animación de "detenido" o sonido acá
+       
     }
 
     private void terminarEspera() {
-        // Cambiar dirección después de esperar
         if (enemigo.getY() <= topY) {
             estado = Estado.BAJANDO;
         } else {
