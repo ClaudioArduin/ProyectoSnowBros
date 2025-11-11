@@ -58,12 +58,6 @@ public class TrollRojo extends Enemigo {
 			estadoActual.chocarConEscalera(escalera); 
 		}
 	}
-	public void setImpactosDeNieve() {
-		estadoActual.recibirImpactoDeNieve();
-		if(!congelado) {
-			congelado=true;
-		}
-	}
 	
 	public void darPuntaje() {
 		miNivel.darPuntaje(150);
@@ -110,5 +104,13 @@ public class TrollRojo extends Enemigo {
 	public void visitar(Kamakichi kamakichi) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+		if(!congelado) {
+			congelado=true;
+		}
 	}
 }

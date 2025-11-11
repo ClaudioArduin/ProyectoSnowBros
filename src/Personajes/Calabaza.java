@@ -29,10 +29,6 @@ public class Calabaza extends Enemigo{
 	public void setChoqueConPared() {
 		estadoActual.recibirGolpePared();
 	}
-	
-	public void setImpactosDeNieve() {
-		estadoActual.recibirImpactoDeNieve();
-	}
 	@Override
 	public void aceptar(Visitor c) {
 		c.visitar(this);
@@ -65,6 +61,11 @@ public class Calabaza extends Enemigo{
 	public void visitar(Kamakichi b) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
 	}
 
 }

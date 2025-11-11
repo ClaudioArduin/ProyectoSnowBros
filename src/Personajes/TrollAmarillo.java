@@ -4,7 +4,6 @@ import java.util.Random;
 
 import Estrategias.EstadoBasico;
 import Estrategias.EstadoSaltoAleatorio;
-import Estrategias.EstadoSemiCongelado;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Escalera;
@@ -53,15 +52,6 @@ public class TrollAmarillo extends Enemigo {
 	public void setChoqueConTrampa() {
 		estadoActual.recibirGolpeConTrampa();
 	}
-
-	public void setImpactosDeNieve() {
-		estadoActual.recibirImpactoDeNieve();
-		if(!congelado) {
-			setEstado(new EstadoSemiCongelado(this));
-			congelado=true;
-		}
-	}
-	
 	public void darPuntaje() {
 		miNivel.darPuntaje(300);
 	}
@@ -105,5 +95,11 @@ public class TrollAmarillo extends Enemigo {
 		
 	}
 
-
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+		if(!congelado) {
+			congelado=true;
+		}
+	}
 }

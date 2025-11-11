@@ -10,7 +10,7 @@ import Juego.Sonido;
 public class Bro extends Personaje {
 	
     protected InfoJugador miInformacion;
-    protected int danio = 200;
+    protected int danio = 1;
 
     protected boolean movimientoDerecha;
     protected boolean movimientoIzquierda;
@@ -90,14 +90,14 @@ public class Bro extends Personaje {
         miJuego.setVelocidad(VELOCIDAD_MOV); 
     }
     //metodo para power up rojo
-    public void aplicarEfectoDanioTemporal(int aumento, int duracionMiliSegundos) {
+    public void aplicarEfectoDanioTemporal(int duracionMiliSegundos) {
         float duracionSegundos = duracionMiliSegundos / 1000.0f;
-
+        
         if (efectoDanioActivo) {
             tiempoRestanteEfectoDanio = duracionSegundos;
         } else {
-            aumentarDanio(aumento);
-            danioTemporalAgregado = aumento;
+            aumentarDanio();
+            danioTemporalAgregado = 1;
             efectoDanioActivo = true;
             tiempoRestanteEfectoDanio = duracionSegundos;
         }
@@ -130,9 +130,9 @@ public class Bro extends Personaje {
     
     public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
-    public void aumentarDanio(int d) {danio += d;}
+    public void aumentarDanio() {danio++;}
     
-    public void disminuirDanio(int d) {danio -= d;}
+    public void disminuirDanio(int d) {danio--;}
     
     public void setNombre(String nombre) {miInformacion.setNombre(nombre);}
     

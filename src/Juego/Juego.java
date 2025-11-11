@@ -200,7 +200,7 @@ public class Juego implements ControladorJuego{
 
 	@Override
 	public void dispararNieve() {
-		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
+		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion(), nivelActual.getBro().getDanio());
 		nivelActual.agregarMovible(disparo);
 		nivelActual.agregarElemento(disparo);
 		disparo.setJuego(this);

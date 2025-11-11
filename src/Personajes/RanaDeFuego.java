@@ -61,13 +61,6 @@ public class RanaDeFuego extends Disparador{
 	public void setChoqueConParedDestructible(ParedDestructible pared) {estadoActual.recibirGolpeParedDestructible(pared);}
 	
 	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
-
-	public void setImpactosDeNieve() {
-		estadoActual.recibirImpactoDeNieve();
-		if(!congelado) {	
-			congelado=true;
-		}
-	}
 	
 	public void darPuntaje() {
 		miNivel.darPuntaje(150);
@@ -118,5 +111,12 @@ public class RanaDeFuego extends Disparador{
 		// TODO Auto-generated method stub
 		
 	}
-	
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+		if(!congelado) {	
+			congelado=true;
+		}
+	}
 }
