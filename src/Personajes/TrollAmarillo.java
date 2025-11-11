@@ -3,11 +3,8 @@ package Personajes;
 import java.util.Random;
 
 import Estrategias.EstadoBasico;
-import Estrategias.EstadoSaltando;
-import Estrategias.EstadoSaltandoAbajo;
 import Estrategias.EstadoSaltoAleatorio;
 import Estrategias.EstadoSemiCongelado;
-import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Escalera;
@@ -17,7 +14,7 @@ public class TrollAmarillo extends Enemigo {
 	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100	
 	public TrollAmarillo(int x, int y, int ancho, int alto, int velocidadInicial, Ropero roperoParaTrollAmarillo,EstadoBasico estadoActual) {
 		super(x,y,alto,ancho, velocidadInicial, roperoParaTrollAmarillo, estadoActual);
-		estadoOriginal = new EstadoSaltoAleatorio(this);
+		estadoOriginal = new EstadoSaltoAleatorio(this, 5, 90);
 	}
 	
 	public void mover() {
@@ -94,8 +91,18 @@ public class TrollAmarillo extends Enemigo {
 	}
 	@Override
 	public void visitar(Fantasma b) {}
+
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 
 
 }

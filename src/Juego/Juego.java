@@ -13,12 +13,14 @@ import javax.swing.SwingUtilities;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
+import Obstaculos.Pared;
 import Personajes.Calabaza;
 import Personajes.Enemigo;
 import Personajes.Fantasma;
 import Personajes.InfoJugador;
 import Personajes.Kamakichi;
 import Personajes.Moghera;
+import Plataforma.PlataformaEstatica;
 import PowerUps.GeneradorRandomPowerUp;
 import Proyectil.*;
 
@@ -277,5 +279,45 @@ public class Juego implements ControladorJuego{
 		nivelActual.agregarEnemigo(m);
 		m.setJuego(this);
 		m.setNivel(nivelActual);
+	}
+
+	public void prepararNivelMoghera() {
+		PlataformaEstatica p = miFabrica.crearPlataformaEstatica(0, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(230, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(460, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(690, 620);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(630, 370);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(0,  500);
+		setearAPlataforma(p);
+		p= miFabrica.crearPlataformaEstatica(200, 380);
+		setearAPlataforma(p);
+		p=miFabrica.crearPlataformaEstatica(0, 260);
+		setearAPlataforma(p);
+		Pared pa = miFabrica.crearPared(0, 40);
+		setearAPared(pa);
+		pa= miFabrica.crearPared(767, 40);
+		setearAPared(pa);
+		
+	}
+	
+	public void setearAPlataforma(PlataformaEstatica p) {
+		nivelActual.agregarElemento(p);
+		p.setJuego(this);
+		p.setNivel(nivelActual);
+	}
+	public void setearAPared(Pared p) {
+		nivelActual.agregarElemento(p);
+		p.setJuego(this);
+		p.setNivel(nivelActual);
+	}
+
+	@Override
+	public void desactivarJefes() {
+		nivelActual.setdeboGenerarJefe(false);
 	}
 }

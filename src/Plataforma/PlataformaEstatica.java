@@ -1,12 +1,11 @@
 package Plataforma;
 
-import Estrategias.EstadoMoviendoLateral;
-import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
-import Personajes.Jefe;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
@@ -44,9 +43,16 @@ public class PlataformaEstatica  extends Plataforma  {
 	}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
 
-	
+	@Override
+	public void visitar(Moghera moghera) {
+		moghera.setChocarConPlataforma();
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 
 }

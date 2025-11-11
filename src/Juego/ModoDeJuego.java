@@ -1,9 +1,6 @@
 package Juego;
 
-import java.util.LinkedList;
-
 import Fabricas.FabricaElementosJuego;
-import Personajes.Enemigo;
 
 public abstract class ModoDeJuego {
 	protected Juego miJuego;

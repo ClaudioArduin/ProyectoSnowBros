@@ -4,7 +4,7 @@ import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class Kamakichi extends Jefe{
+public class Kamakichi extends Enemigo{
 
 	public Kamakichi(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
@@ -41,12 +41,24 @@ public class Kamakichi extends Jefe{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
-	@Override
-	public void visitar(Jefe b) {}
 	
 	@Override
 	public void setEstadoVisual(int i) {
 		// TODO Auto-generated method stub
 		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+	}
+
+
+	@Override
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
 	}
 }

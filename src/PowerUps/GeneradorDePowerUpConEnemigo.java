@@ -5,7 +5,6 @@ import java.util.Random;
 import Fabricas.FabricaElementosJuego;
 import Juego.Juego;
 import Juego.Nivel;
-import Personajes.Enemigo;
 
 public class GeneradorDePowerUpConEnemigo {
 	protected Nivel miNivel;

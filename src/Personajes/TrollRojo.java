@@ -3,7 +3,6 @@ package Personajes;
 import Estrategias.EstadoMoviendoLateral;
 import Estrategias.EstadoBasico;
 import java.util.Random;
-import Estrategias.EstadoEscalera;
 import Fabricas.Ropero;
 import Juego.Visitor;
 import Obstaculos.Escalera;
@@ -99,6 +98,16 @@ public class TrollRojo extends Enemigo {
 	public void visitar(Fantasma b) {
 		
 	}
+
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 }

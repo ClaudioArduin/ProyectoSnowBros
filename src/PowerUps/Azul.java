@@ -4,7 +4,8 @@ import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
-import Personajes.Jefe;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
@@ -36,5 +37,13 @@ public class Azul extends PowerUp {
 	@Override
 	public void visitar(Fantasma b) {}
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Moghera moghera) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 }

@@ -4,7 +4,8 @@ import Fabricas.Ropero;
 import Personajes.Bro;
 import Personajes.Calabaza;
 import Personajes.Fantasma;
-import Personajes.Jefe;
+import Personajes.Kamakichi;
+import Personajes.Moghera;
 import Personajes.RanaDeFuego;
 import Personajes.TrollAmarillo;
 import Personajes.TrollRojo;
@@ -43,7 +44,18 @@ public class Pared extends Obstaculo {
 	public void visitar(Fantasma b) {
 		b.setChoqueConPared();	
 	}
+
+
 	@Override
-	public void visitar(Jefe b) {}
+	public void visitar(Moghera moghera) {
+		moghera.setChoqueConPared();
+	}
+
+
+	@Override
+	public void visitar(Kamakichi kamakichi) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }

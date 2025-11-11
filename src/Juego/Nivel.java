@@ -121,6 +121,7 @@ public class Nivel {
 	        synchronized (misPowerUps) {
 	            misPowerUps.remove(e);
 	        }
+	        miJuego.eliminarme(e);
 	    }
 	}
 	
@@ -247,21 +248,25 @@ public class Nivel {
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
-		if(deboGenerarJefe) {
+		if(!deboGenerarJefe) {
 			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		}
 		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){
+			prepararNivelParaMoghera();
 			miJuego.generarMoghera(500, 400);
 			deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
+			for(Enemigo e: misEnemigos) {
+				marcarParaEliminar(e);
+			}
 			miJuego.generarKamakichi(500, 450);
 			deboGenerarJefe=false;
 		}
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
 		}
-		if(tiempoHastaCalabaza==0) {
+		if(tiempoHastaCalabaza==0 && deboGenerarJefe) {
 			miJuego.generarCalabaza();
 			tiempoHastaCalabaza=-1;
 			cantIntangibles++;
@@ -278,6 +283,14 @@ public class Nivel {
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
 
+	}
+	
+	public void prepararNivelParaMoghera() {
+		for(ElementoJuego e : elementosDeJuego) {
+			marcarParaEliminar(e);
+			miJuego.eliminarme(e);
+		}
+		miJuego.prepararNivelMoghera();
 	}
 	
 	public void aumentarCantIntangibles() {

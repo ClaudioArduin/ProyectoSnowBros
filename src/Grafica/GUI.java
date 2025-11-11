@@ -305,5 +305,9 @@ public class GUI implements ControladorGrafica, ControladorVistas{
             e.printStackTrace();
         }
     }
+	@Override
+	public void desactivarJefes() {
+		miControladorJuego.desactivarJefes();
+	}
 	
 }
