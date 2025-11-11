@@ -1,5 +1,6 @@
 package Personajes;
 
+
 import Estrategias.EstadoBasico;
 import Estrategias.EstadoCongelado;
 import Estrategias.EstadoDetenido;
@@ -47,10 +48,16 @@ public abstract class Enemigo extends Personaje{
 	} 
 	
 	public void detenerTemporalmente(int milisegundos) {
+		
 		if (!detenido) {
+<<<<<<< HEAD
 			estadoAux = estadoActual;
+=======
+			
+>>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
+	        
 	    }
 		tiempoCongeladoRestante = milisegundos / 1000.0f;
     }
@@ -67,8 +74,9 @@ public abstract class Enemigo extends Personaje{
 	            detenido = false;
 	            tiempoCongeladoRestante = 0;
 	        }
-	        return; 
-	    }
+	        
+	        return;     
+	     }
 	}
 
 	public void eliminarme(){

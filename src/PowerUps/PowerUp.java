@@ -4,7 +4,7 @@ import Fabricas.Ropero;
 import Juego.ElementoJuego;
 import Juego.*;
 public abstract class PowerUp extends ElementoJuego {
-	protected int puntaje;
+	protected int puntaje=300;
 	protected float tiempoEnMapa=4f;
 	protected int tiempoEfecto=5000;
 	protected Sonido sonido;
@@ -22,7 +22,7 @@ public abstract class PowerUp extends ElementoJuego {
 		}
 	}
 	
-	public int getPuntaje() {return puntaje;} 
+	public int getPuntaje() {return puntaje;}
 	
     public void reproducirSonido() {
         if (sonido != null) {
