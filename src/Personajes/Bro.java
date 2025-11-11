@@ -290,6 +290,7 @@ public class Bro extends Personaje {
     @Override
     public void setEstadoVisual(int i) {}
 
+
 	public void disparar() {
 		miEstilo.setEstadoActual(13);	
 	}

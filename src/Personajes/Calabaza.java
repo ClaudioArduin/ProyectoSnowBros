@@ -54,6 +54,7 @@ public class Calabaza extends Enemigo{
 	@Override
 	public void visitar(Fantasma b) {}
 
+
 	@Override
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
@@ -61,8 +62,9 @@ public class Calabaza extends Enemigo{
 	}
 
 	@Override
-	public void visitar(Kamakichi kamakichi) {
+	public void visitar(Kamakichi b) {
 		// TODO Auto-generated method stub
 		
 	}
+
 }

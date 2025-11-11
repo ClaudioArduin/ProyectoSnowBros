@@ -92,7 +92,8 @@ public class TrollAmarillo extends Enemigo {
 	@Override
 	public void visitar(Fantasma b) {}
 
-	@Override
+
+
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		

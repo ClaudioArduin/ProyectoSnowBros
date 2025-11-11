@@ -20,15 +20,17 @@ public class GeneradorRandomPowerUp {
 	}
 	
     public void intentarGenerarPowerUp() {
-        float probabilidad = 1f;
+        float probabilidad = 0.05f;
  
         if (random.nextDouble() < probabilidad) {
         	int x = random.nextInt(800); 
             int y = random.nextInt(600);
+            System.out.println("aaa");
         	PowerUp powerUp = generarPowerUpRandom(x, y);
         	powerUp.setJuego(juego);
         	powerUp.setNivel(miNivel);
             miNivel.agregarPowerUp(powerUp);
+            juego.registrarElemento(powerUp);
         }
     }
 

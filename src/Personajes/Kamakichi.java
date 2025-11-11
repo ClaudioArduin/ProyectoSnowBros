@@ -1,34 +1,49 @@
 package Personajes;
 
 import Estrategias.EstadoBasico;
+import Estrategias.EstrategiaKamakichi;
 import Fabricas.Ropero;
 import Juego.Visitor;
+import Proyectil.DisparoBomba;
 
-public class Kamakichi extends Enemigo{
+public class Kamakichi extends Jefe{
 
-	public Kamakichi(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
-		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
-		// TODO Auto-generated constructor stub
-	}
+    public Kamakichi(int x, int y, int ancho, int alto, int velocidad, Ropero ropero, int topY, int bottomY, int vida) {
+        super(x, y, alto, ancho, velocidad, ropero, null, vida);
+        estadoOriginal = new EstrategiaKamakichi(this, topY, bottomY, vida);
+        estadoActual = estadoOriginal;
+        velocidadY=velocidad;
+    }
 
-
+    
 	@Override
 	public void mover() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mover'");
+		estadoActual.mover();
+	} 
+	
+	public void disparar() {
+		 miJuego.disparoKamakichi(this);
+	}
+	
+	public void recibirDisparoNieve() {
+		estadoActual.recibirImpactoDeNieve();
+	}
+	
+	public void chocarConPlataforma() {
+		estadoActual.chocarConPlataforma();
+	}
+	
+	public void darPuntaje() {
+		miNivel.darPuntaje(5000);
 	}
 
-	@Override
-	public void aceptar(Visitor c) {
+	public void aceptar(Visitor c) { 
 		c.visitar(this);
 	}
 	
 	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
-		miJuego.setVida(b.getVida());
+		estadoActual.recibirColisionConBro(b);
 	}
 
 	@Override
@@ -41,24 +56,14 @@ public class Kamakichi extends Enemigo{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
+
 	
 	@Override
 	public void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+		miEstilo.setEstadoActual(i);
 	}
-
-
 	@Override
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
-
-
+	public void visitar(Moghera moghera) {}
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
 }

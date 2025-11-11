@@ -36,7 +36,6 @@ public class PlataformaQuebradiza extends Plataforma {
 	@Override
 	public void visitar(Fantasma b) {}
 
-	@Override
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		

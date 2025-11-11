@@ -35,17 +35,10 @@ public class SueloResbaladizo extends Obstaculo{
 	public void visitar(RanaDeFuego b) {b.setChocarConPlataforma();}
 	@Override
 	public void visitar(Fantasma b) {}
+	
+	public void visitar(Moghera moghera) {}
 
 	@Override
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
 
 }

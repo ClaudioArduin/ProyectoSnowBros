@@ -264,7 +264,7 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/Jefes/disparo_bomba.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
-			Image im = imagen.getScaledInstance(20, 100, Image.SCALE_SMOOTH);
+			Image im = imagen.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
 			cache.put(entry.getKey(), im);
 		}
 		return new Ropero(cache, 0);
@@ -391,6 +391,7 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/Jefes/Gamakichi.png");
+		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(150, 150, Image.SCALE_SMOOTH);

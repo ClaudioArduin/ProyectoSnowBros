@@ -44,7 +44,7 @@ public class Juego implements ControladorJuego{
 		generador = new GeneradorDeNivel();	
 	}
 	
-	public void generarNivelUno() {
+	public void generarNivelUno() { 
 		controladorGrafica.limpiarPanelNivel();
 		nivelActual = generador.generarNivel1(miFabrica, this);
 		registrarBro();
@@ -52,7 +52,7 @@ public class Juego implements ControladorJuego{
 		miInfo = new InfoJugador();
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
-		nivelActual.setModoJuego(modoActual);
+		nivelActual.setModoJuego(modoActual); 
 		modoActual.setJuego(this);
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
@@ -219,6 +219,25 @@ public class Juego implements ControladorJuego{
 		disparo.setJuego(this);
 		disparo.setNivel(nivelActual);
 	}
+	
+	public void disparoKamakichi(Kamakichi k) {
+	    float[][] direcciones = {
+	            { -4f, -7f }, // arriba izquierda
+	            {  0f, -8f }, // arriba recta
+	            {  4f, -7f }  // arriba derecha
+	        };
+
+	        for (float[] dir : direcciones) {
+	            float vx = dir[0];
+	            float vy = dir[1];
+	            DisparoBomba disparo = miFabrica.crearDisparoBomba(k.getX(), k.getY(), 0, vx, vy);
+				nivelActual.agregarMovible(disparo);
+				nivelActual.agregarElemento(disparo);
+				disparo.setJuego(this);
+				disparo.setNivel(nivelActual);
+	        }
+	}
+	
 	private Ranking leerRanking(String nombreArchivo) {
 		Ranking rankingCargado = new Ranking();
 	    try {
@@ -269,6 +288,7 @@ public class Juego implements ControladorJuego{
 		Kamakichi k = miFabrica.crearKamakichi(x, y);
 		nivelActual.agregarElemento(k);
 		nivelActual.agregarMovible(k);
+		nivelActual.agregarEnemigo(k);
 		k.setJuego(this);
 		k.setNivel(nivelActual);
 	}

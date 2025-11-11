@@ -69,12 +69,13 @@ public class Nivel {
 	}
 
 	public void agregarElemento(ElementoJuego e) {
-		elementosDeJuego.addLast(e);
+		elementosPendientes.addLast(e);
 		miJuego.registrarElemento(e);	
 	}
 	
 	public void agregarPowerUp(PowerUp p) {
 		PowerUpPendiente.addLast(p);
+		elementosPendientes.addLast(p);
 	}
 
 	public void agregarMovible(Movible m) {
@@ -179,7 +180,7 @@ public class Nivel {
 		return miJuego.getModoJuego();
 	}
 	
-	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUp() {
+	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUpConEnemigo() {
 		return generadorDePowerUp;
 	}
 	
@@ -198,7 +199,7 @@ public class Nivel {
 	
 	public void setdeboGenerarJefe(boolean b) {
 		deboGenerarJefe = b;
-	}
+	} 
 	
 	public void setNumeroDeNivel(int n) {
 		numeroDeNivel = n;
@@ -244,7 +245,7 @@ public class Nivel {
 	public void actualizar(float tiempoTranscurrido) {
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
-		for (Enemigo e : misEnemigos) {
+		for (Enemigo e : misEnemigos) { 
 	        e.actualizar(tiempoTranscurrido);
 	    }
 		int puntaje = bro.getPuntaje();
@@ -252,16 +253,12 @@ public class Nivel {
 			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
 		}
 		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0){
-			prepararNivelParaMoghera();
-			miJuego.generarMoghera(500, 400);
+			miJuego.generarKamakichi(350, 550);
 			deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
-			for(Enemigo e: misEnemigos) {
-				marcarParaEliminar(e);
-			}
-			miJuego.generarKamakichi(500, 450);
-			deboGenerarJefe=false;
+			miJuego.generarMoghera(500, 400);
+			deboGenerarJefe=false; 
 		}
 		for (PowerUp p :misPowerUps) {
 			p.actualizar(tiempoTranscurrido);
@@ -282,16 +279,8 @@ public class Nivel {
 		moviblesPendientes.clear();
 		misPowerUps.addAll(PowerUpPendiente);
 		PowerUpPendiente.clear();
-
 	}
 	
-	public void prepararNivelParaMoghera() {
-		for(ElementoJuego e : elementosDeJuego) {
-			marcarParaEliminar(e);
-			miJuego.eliminarme(e);
-		}
-		miJuego.prepararNivelMoghera();
-	}
 	
 	public void aumentarCantIntangibles() {
 		cantIntangibles++;

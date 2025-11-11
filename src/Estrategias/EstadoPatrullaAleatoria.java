@@ -4,6 +4,7 @@ import java.util.Random;
 
 import Personajes.Bro;
 import Personajes.Disparador;
+import Personajes.Jefe;
 public class EstadoPatrullaAleatoria extends EstadoBasico{
 	protected int DISTANCIA_SALTO = 250; 
     protected static final int LIMITE_SUPERIOR_PANTALLA = 0; 
@@ -12,13 +13,13 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	protected int yDestino;
 	protected int posicionMin=400;
 	protected int posicionMax = 700;
-	protected Disparador enemigo;
+	protected Jefe enemigo;
 	protected boolean saltando=false;
 	protected int direccionY;
 	protected Random random = new Random();
     protected int ciclosParaDecision = 100;
 
-	public EstadoPatrullaAleatoria(Disparador d) {
+	public EstadoPatrullaAleatoria(Jefe d) {
 		enemigo=d;
 	}
 

@@ -40,14 +40,14 @@ public class SensorFinDeMapa extends Obstaculo {
 
 	public void visitar(Fantasma b) {}
 
+
 	@Override
-	public void visitar(Moghera moghera) {
+	public void visitar(Kamakichi kamakichi) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
-	public void visitar(Kamakichi kamakichi) {
+	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		
 	}

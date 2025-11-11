@@ -114,11 +114,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return nuevaParedDestructible;
 	}
 	
-	public DisparoBomba crearDisparoBomba(int x, int y, int direccion) {
-		DisparoBomba disparo = new DisparoBomba(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion);
+	public DisparoBomba crearDisparoBomba(int x, int y, int direccion, float vx, float vy) {
+		DisparoBomba disparo = new DisparoBomba(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion, vx, vy );
 		return disparo;
 	}
-	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) {
+	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) { 
 		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
 		return disparo;
 	}
@@ -155,14 +155,14 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	
 	public Kamakichi crearKamakichi(int x, int y) {
 		EstadoCayendo estado = new EstadoCayendo();
-		Kamakichi k = new Kamakichi(x, y, 150, 130, 2, fabricaDeRoperos.crearRoperoKamakichi(), estado);
+		Kamakichi k = new Kamakichi(x, y, 150, 150, 2, fabricaDeRoperos.crearRoperoKamakichi(), 50, 500, 20);
 		estado.setEnemigo(k);
 		return k;
 	}
 	
 	public Moghera crearMoghera(int x, int y) {
 		EstadoCayendo estado = new EstadoCayendo();
-		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), estado);
+		Moghera m = new Moghera(x, y, 200 , 200, 2, fabricaDeRoperos.crearRoperoMoghera(), estado, 20);
 		estado.setEnemigo(m);
 		
 		return m;

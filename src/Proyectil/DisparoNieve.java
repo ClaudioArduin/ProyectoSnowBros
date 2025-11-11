@@ -70,20 +70,16 @@ public class DisparoNieve extends Proyectil{
 		miJuego.eliminarme(this);
 		
 	}
-
-
-
 	@Override
-	public void visitar(Moghera moghera) {
+	public void visitar(Moghera b) {
 		// TODO Auto-generated method stub
 		
 	}
 
-
-
-	@Override
 	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
+		kamakichi.recibirDisparoNieve();
+		miNivel.marcarParaEliminar(this);
+		miJuego.eliminarme(this);
 		
 	}
 

@@ -99,7 +99,8 @@ public class TrollRojo extends Enemigo {
 		
 	}
 
-	@Override
+
+
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		

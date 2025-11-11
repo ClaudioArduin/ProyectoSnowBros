@@ -19,14 +19,14 @@ public class GeneradorDePowerUpConEnemigo {
 	}
 	
     public void intentarGenerarPowerUp(int x, int y) {
-        float probabilidad = 1f;
- 
+        float probabilidad = 0.3f;
         if (random.nextFloat() < probabilidad) {
         	System.out.print("holis");
         	PowerUp powerUp = generarPowerUpRandom(x, y);
         	powerUp.setJuego(juego);
         	powerUp.setNivel(miNivel);
             miNivel.agregarPowerUp(powerUp);
+            juego.registrarElemento(powerUp);
         }
     }
 

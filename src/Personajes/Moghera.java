@@ -5,10 +5,10 @@ import Estrategias.EstadoPatrullaAleatoria;
 import Fabricas.Ropero;
 import Juego.Visitor;
 
-public class Moghera extends Disparador{
+public class Moghera extends Jefe{
 
-	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia) {
-		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
+	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia, int vida) {
+		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia, vida);
 		// TODO Auto-generated constructor stub
 		estadoOriginal = new EstadoPatrullaAleatoria(this);
 	}
@@ -26,8 +26,6 @@ public class Moghera extends Disparador{
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		b.setX(0);
-		b.setY(0);
 		miJuego.setVida(b.getVida());
 	}
 
@@ -47,7 +45,6 @@ public class Moghera extends Disparador{
 		
 	}
 
-	@Override
 	public void visitar(Moghera moghera) {
 		
 	}
@@ -64,4 +61,5 @@ public class Moghera extends Disparador{
 	public void setChoqueConPared() {
 		estadoActual.recibirGolpePared();
 	}
+
 }

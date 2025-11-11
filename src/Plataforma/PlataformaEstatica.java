@@ -51,8 +51,7 @@ public class PlataformaEstatica  extends Plataforma  {
 
 	@Override
 	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
+		kamakichi.chocarConPlataforma();
 	}
 
 }

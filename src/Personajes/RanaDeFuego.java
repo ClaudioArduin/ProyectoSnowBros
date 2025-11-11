@@ -106,6 +106,7 @@ public class RanaDeFuego extends Disparador{
 		miJuego.disparar(this);
 	}
 
+
 	@Override
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub

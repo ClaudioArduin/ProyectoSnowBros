@@ -50,17 +50,13 @@ public class DisparoFuego extends Proyectil{
 	public void visitar(RanaDeFuego b) {}
 	@Override
 	public void visitar(Fantasma b) {}
-
+	public void visitar(Kamakichi kamakichi) {}
 	@Override
 	public void visitar(Moghera moghera) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+
 	
 }
