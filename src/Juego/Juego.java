@@ -46,10 +46,11 @@ public class Juego implements ControladorJuego{
 	
 	public void generarNivelUno() { 
 		controladorGrafica.limpiarPanelNivel();
-		nivelActual = generador.generarNivel1(miFabrica, this);
-		registrarBro();
+		nivelActual = new Nivel(this);
+		miFabrica.setNivel(nivelActual);
+		generador.generarNivel1(miFabrica, nivelActual);
 		nivelActual.iniciarHilos();
-		miInfo = new InfoJugador();
+		miInfo = new InfoJugador(); 
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual); 
@@ -57,16 +58,15 @@ public class Juego implements ControladorJuego{
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
-		miFabrica.setNivel(nivelActual);
 	}
 
 	public void generarNivelDos() {
 		nivelActual.pararHilo();
 		nivelActual=null;
 		controladorGrafica.limpiarPanelNivel();
-		nivelActual = generador.generarNivel2(miFabrica, this);
-		registrarObservers();
-		registrarBro();
+		nivelActual = new Nivel(this);
+		miFabrica.setNivel(nivelActual);
+		generador.generarNivel2(miFabrica, nivelActual);
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
 		nivelActual.setModoJuego(modoActual);
@@ -76,7 +76,6 @@ public class Juego implements ControladorJuego{
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
-		miFabrica.setNivel(nivelActual);
 		nivelActual.iniciarHilos();
 	}
 	
@@ -86,10 +85,6 @@ public class Juego implements ControladorJuego{
 		for(ElementoJuego elem:elementosDeJuego) {
 			controladorGrafica.registrarElemento(elem);
 		}
-	}
-
-	public void registrarBro() {
-		controladorGrafica.registrarElemento(nivelActual.getBro());
 	}
 	
 	public void registrarElemento(ElementoJuego elem){
@@ -202,41 +197,25 @@ public class Juego implements ControladorJuego{
 	@Override
 	public void dispararNieve() {
 		DisparoNieve disparo = miFabrica.crearDisparoNieve(nivelActual.getBro().getX(), nivelActual.getBro().getY(), nivelActual.getBro().getDireccion());
-		nivelActual.agregarMovible(disparo);
-		nivelActual.agregarElemento(disparo);
-		disparo.setJuego(this);
-		disparo.setNivel(nivelActual);
 		nivelActual.disparaBro(disparo);
 	}
 
 	public void disparar(Enemigo e) {
-		DisparoFuego disparo = miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
-		nivelActual.agregarMovible(disparo);
-		nivelActual.agregarElemento(disparo);
-		disparo.setJuego(this);
-		disparo.setNivel(nivelActual);
+		miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
 	}
 	
 	public void disparoKamakichi(Kamakichi k) {
-	    float[][] direcciones = { { -4f, -7f }, {  0f, -8f }, {  4f, -7f } };
+	    float[][] direcciones = {{ -5f, -10f }, { -2f, -11f }, {  2f, -11f }, {  5f, -10f }};
 
 	        for (float[] dir : direcciones) {
 	            float vx = dir[0];
 	            float vy = dir[1];
-	            DisparoBomba disparo = miFabrica.crearDisparoBomba(k.getX(), k.getY(), 0, vx, vy);
-				nivelActual.agregarMovible(disparo);
-				nivelActual.agregarElemento(disparo);
-				disparo.setJuego(this);
-				disparo.setNivel(nivelActual);
+	            miFabrica.crearDisparoBomba(k.getX() + 70, k.getY(), 0, vx, vy);
 	        }
 	}
 	
 	public void dispararMoghera(Moghera m) {
-		DisparoFuego disparo = miFabrica.crearDisparoFuego(m.getX()-m.getAncho(), m.getY()+100, -1);
-		nivelActual.agregarMovible(disparo);
-		nivelActual.agregarElemento(disparo);
-		disparo.setJuego(this);
-		disparo.setNivel(nivelActual);
+		miFabrica.crearDisparoFuego(m.getX()-m.getAncho(), m.getY()+100, -1);
 	}
 	
 	private Ranking leerRanking(String nombreArchivo) {
@@ -267,76 +246,34 @@ public class Juego implements ControladorJuego{
 
 	public void generarCalabaza() {
 		Random random = new Random();
-		Calabaza  c = miFabrica.crearCalabaza(random.nextInt(100, 700), random.nextInt(100, 600));
-		nivelActual.agregarMovible(c);
-		nivelActual.agregarElemento(c);
-		nivelActual.agregarEnemigo(c);
-		c.setJuego(this);
-		c.setNivel(nivelActual);
+		miFabrica.crearCalabaza(random.nextInt(100, 700), random.nextInt(100, 600));
 	}
 	
 	public void generarFantasma(int x, int y) {
-		Fantasma f = miFabrica.crearFantasma(x, y);
-		nivelActual.agregarMovible(f);
-		nivelActual.agregarElemento(f);
-		nivelActual.agregarEnemigo(f);
-		f.setJuego(this);
-		f.setNivel(nivelActual);
+		miFabrica.crearFantasma(x, y);
 		nivelActual.aumentarCantIntangibles();
 	}
 	
 	public void generarKamakichi(int x, int y) {
-		Kamakichi k = miFabrica.crearKamakichi(x, y);
-		nivelActual.agregarElemento(k);
-		nivelActual.agregarMovible(k);
-		nivelActual.agregarEnemigo(k);
-		k.setJuego(this);
-		k.setNivel(nivelActual);
+		miFabrica.crearKamakichi(x, y);
 	}
 	public void generarMoghera(int x, int y) {
 		prepararNivelMoghera();
-		Moghera m = miFabrica.crearMoghera(x, y);
-		nivelActual.agregarElemento(m);
-		nivelActual.agregarMovible(m);
-		nivelActual.agregarEnemigo(m);
-		m.setJuego(this);
-		m.setNivel(nivelActual);
+		miFabrica.crearMoghera(x, y);
 	}
 
 	public void prepararNivelMoghera() {
-		PlataformaEstatica p = miFabrica.crearPlataformaEstatica(0, 620);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(230, 620);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(460, 620);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(690, 620);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(630, 370);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(0,  500);
-		setearAPlataforma(p);
-		p= miFabrica.crearPlataformaEstatica(200, 380);
-		setearAPlataforma(p);
-		p=miFabrica.crearPlataformaEstatica(0, 260);
-		setearAPlataforma(p);
-		Pared pa = miFabrica.crearPared(0, 40);
-		setearAPared(pa);
-		pa= miFabrica.crearPared(767, 40);
-		setearAPared(pa);
-		
-	}
-	
-	public void setearAPlataforma(PlataformaEstatica p) {
-		nivelActual.agregarElemento(p);
-		p.setJuego(this);
-		p.setNivel(nivelActual);
-	}
-	public void setearAPared(Pared p) {
-		nivelActual.agregarElemento(p);
-		p.setJuego(this);
-		p.setNivel(nivelActual);
-	}
+		miFabrica.crearPlataformaEstatica(0, 620);
+		miFabrica.crearPlataformaEstatica(230, 620);
+		miFabrica.crearPlataformaEstatica(460, 620);
+		miFabrica.crearPlataformaEstatica(690, 620);
+		miFabrica.crearPlataformaEstatica(630, 370);
+		miFabrica.crearPlataformaEstatica(0,  500);
+		miFabrica.crearPlataformaEstatica(200, 380);
+		miFabrica.crearPlataformaEstatica(0, 260);
+		miFabrica.crearPared(0, 40);
+		miFabrica.crearPared(767, 40);
+		}
 
 	@Override
 	public void desactivarJefes() {

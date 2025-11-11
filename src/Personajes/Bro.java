@@ -143,6 +143,7 @@ public class Bro extends Personaje {
     
     public void setVelocidad (int velocidad) {
     	VELOCIDAD_MOV = velocidad;
+    	miJuego.setVelocidad(velocidad);
     }
     
     public void setEnSueloResbaladizo(boolean b) {
@@ -183,9 +184,15 @@ public class Bro extends Personaje {
     	restablecerPos();
     }
     
-    public void aumentarVelocidad(int velocidad) {VELOCIDAD_MOV += velocidad;}
+    public void aumentarVelocidad(int velocidad) {
+    	VELOCIDAD_MOV += velocidad;
+    	miJuego.setVelocidad(VELOCIDAD_MOV);
+    }
     
-    public void disminuirVelocidad(int velocidad) {VELOCIDAD_MOV -= velocidad;}
+    public void disminuirVelocidad(int velocidad) {
+    	VELOCIDAD_MOV -= velocidad;
+    	miJuego.setVelocidad(VELOCIDAD_MOV);
+    }
     
     //movimientos
     public void moverDerecha(boolean b) {movimientoDerecha = b;}

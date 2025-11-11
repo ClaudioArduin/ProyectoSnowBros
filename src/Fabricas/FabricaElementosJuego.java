@@ -29,6 +29,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Bro nuevoBro = new Bro(x, y, 64, 64, roperoParaEsteBro); 
 		nuevoBro.setNivel(miNivel);
 		nuevoBro.setJuego(miJuego);
+		miNivel.agregarBro(nuevoBro);
+        miJuego.registrarElemento(nuevoBro);
 		return nuevoBro;
 	}  
 	
@@ -39,6 +41,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		estado.setEnemigo(nuevoTrollRojo);
 		nuevoTrollRojo.setNivel(miNivel);
 		nuevoTrollRojo.setJuego(miJuego);
+        miNivel.agregarEnemigo(nuevoTrollRojo);
+        miNivel.agregarElemento(nuevoTrollRojo);
+        miNivel.agregarMovible(nuevoTrollRojo);
+        miJuego.registrarElemento(nuevoTrollRojo);
 		return nuevoTrollRojo;
 	}
 	
@@ -49,6 +55,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		estado.setEnemigo(nuevoTrollAmarillo);
 		nuevoTrollAmarillo.setNivel(miNivel);
 		nuevoTrollAmarillo.setJuego(miJuego);
+        miNivel.agregarEnemigo(nuevoTrollAmarillo);
+        miNivel.agregarElemento(nuevoTrollAmarillo);
+        miNivel.agregarMovible(nuevoTrollAmarillo);
+        miJuego.registrarElemento(nuevoTrollAmarillo);
 		return nuevoTrollAmarillo;
 	}
 	
@@ -59,6 +69,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		estado.setEnemigo(nuevoRanaDeFuego);
 		nuevoRanaDeFuego.setNivel(miNivel);
 		nuevoRanaDeFuego.setJuego(miJuego);
+        miNivel.agregarEnemigo(nuevoRanaDeFuego); 
+        miNivel.agregarElemento(nuevoRanaDeFuego);
+        miNivel.agregarMovible(nuevoRanaDeFuego);
+        miJuego.registrarElemento(nuevoRanaDeFuego);
 		return nuevoRanaDeFuego;
 	}
 	
@@ -68,6 +82,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		estado.setEnemigo(nuevoCalabaza);
 		nuevoCalabaza.setNivel(miNivel);
 		nuevoCalabaza.setJuego(miJuego);
+        miNivel.agregarEnemigo(nuevoCalabaza);
+        miNivel.agregarElemento(nuevoCalabaza);
+        miNivel.agregarMovible(nuevoCalabaza);
+        miJuego.registrarElemento(nuevoCalabaza);
 		return nuevoCalabaza;
 	}
 	
@@ -76,7 +94,11 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Fantasma nuevoFantasma = new Fantasma(x, y, 64, 64, 3, fabricaDeRoperos.crearRoperoFantasma(),estado);
 		estado.setEnemigo(nuevoFantasma);
 		nuevoFantasma.setNivel(miNivel);
-		nuevoFantasma.setJuego(miJuego);
+		nuevoFantasma.setJuego(miJuego); 
+        miNivel.agregarEnemigo(nuevoFantasma);
+        miNivel.agregarElemento(nuevoFantasma);
+        miNivel.agregarMovible(nuevoFantasma);
+        miJuego.registrarElemento(nuevoFantasma);
 		return nuevoFantasma;
 	}
 	
@@ -84,6 +106,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		PlataformaMovil nuevoMovil = new PlataformaMovil(x, y, 140, 1, fabricaDeRoperos.crearRoperoPlataformaMovil(), 230, 550);
 		nuevoMovil.setNivel(miNivel);
 		nuevoMovil.setJuego(miJuego);
+        miNivel.agregarElemento(nuevoMovil);
+        miNivel.agregarMovible(nuevoMovil);
+        miJuego.registrarElemento(nuevoMovil);
 		return nuevoMovil;
 	}
 	
@@ -91,6 +116,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		PlataformaEstatica nuevaEstatica = new PlataformaEstatica(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaEstatica());
 		nuevaEstatica.setNivel(miNivel);
 		nuevaEstatica.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaEstatica);
+        miJuego.registrarElemento(nuevaEstatica);
 		return nuevaEstatica;
 	}
 	
@@ -98,6 +125,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
 		nuevaQuebradiza.setNivel(miNivel);
 		nuevaQuebradiza.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaQuebradiza);
+        miJuego.registrarElemento(nuevaQuebradiza);
 		return nuevaQuebradiza;
 	}
 	
@@ -105,6 +134,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	    Escalera escaleraCorta = new Escalera(x, y, 50, 130, fabricaDeRoperos.crearRoperoEscalera());
 	    escaleraCorta.setNivel(miNivel);
 	    escaleraCorta.setJuego(miJuego);
+	    miNivel.agregarElemento(escaleraCorta);
+        miJuego.registrarElemento(escaleraCorta);
 	    return escaleraCorta;
 	}
 	
@@ -112,6 +143,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Trampa nuevaTrampa = new Trampa(x, y, 30, 60, fabricaDeRoperos.crearRoperoTrampa());
 		nuevaTrampa.setNivel(miNivel);
 		nuevaTrampa.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaTrampa);
+        miJuego.registrarElemento(nuevaTrampa);
 		return nuevaTrampa;
 	}
 	
@@ -119,6 +152,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		SueloResbaladizo nuevoSueloResbaladizo = new SueloResbaladizo(x, y, 240, 40, fabricaDeRoperos.crearRoperoSueloResbaladizo());
 		nuevoSueloResbaladizo.setNivel(miNivel);
 		nuevoSueloResbaladizo.setJuego(miJuego);
+		miNivel.agregarElemento(nuevoSueloResbaladizo);
+        miJuego.registrarElemento(nuevoSueloResbaladizo);
 		return nuevoSueloResbaladizo;
 	} 
 	
@@ -126,6 +161,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Pared nuevaPared = new Pared(x, y, 20, 700, fabricaDeRoperos.crearRoperoPared());
 		nuevaPared.setNivel(miNivel);
 		nuevaPared.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaPared);
+        miJuego.registrarElemento(nuevaPared);
 		return nuevaPared;
 	}
 	
@@ -133,6 +170,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Pared nuevaPared = new Pared(x, y, 1, 1, fabricaDeRoperos.crearRoperoParedPlataforma());
 		nuevaPared.setNivel(miNivel);
 		nuevaPared.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaPared);
+        miJuego.registrarElemento(nuevaPared);
 		return nuevaPared;
 	}
 
@@ -140,6 +179,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		SensorBordePlataforma nuevoSensor = new SensorBordePlataforma(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
 		nuevoSensor.setNivel(miNivel);
 		nuevoSensor.setJuego(miJuego);
+		miNivel.agregarElemento(nuevoSensor);
+        miJuego.registrarElemento(nuevoSensor);
 		return nuevoSensor;
 	}
 
@@ -147,6 +188,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
 		nuevoSensor.setNivel(miNivel);
 		nuevoSensor.setJuego(miJuego);
+		miNivel.agregarElemento(nuevoSensor);
+        miJuego.registrarElemento(nuevoSensor);
+        miNivel.agregarElemento(nuevoSensor);
+        miJuego.registrarElemento(nuevoSensor);
 		return nuevoSensor;
 	}
 	
@@ -154,19 +199,27 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 90, fabricaDeRoperos.crearRoperoParedDestructible());
 		nuevaParedDestructible.setNivel(miNivel);
 		nuevaParedDestructible.setJuego(miJuego);
+		miNivel.agregarElemento(nuevaParedDestructible);
+        miJuego.registrarElemento(nuevaParedDestructible);
 		return nuevaParedDestructible;
 	}
-	
+	 
 	public DisparoBomba crearDisparoBomba(int x, int y, int direccion, float vx, float vy) {
 		DisparoBomba disparo = new DisparoBomba(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoBomba(), direccion, vx, vy );
 		disparo.setNivel(miNivel);
 		disparo.setJuego(miJuego);
+        miNivel.agregarElemento(disparo);
+        miNivel.agregarMovible(disparo);
+        miJuego.registrarElemento(disparo);
 		return disparo;
 	}
 	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) { 
 		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
 		disparo.setNivel(miNivel);
 		disparo.setJuego(miJuego);
+        miNivel.agregarElemento(disparo);
+        miNivel.agregarMovible(disparo);
+        miJuego.registrarElemento(disparo);
 		return disparo;
 	}
 	
@@ -174,6 +227,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Azul azul = new Azul(x, y, 16, 16, fabricaDeRoperos.crearRoperoAzul(), archivoSonido, 300);
 		azul.setNivel(miNivel);
 		azul.setJuego(miJuego);
+        miNivel.agregarElemento(azul);
+        miNivel.agregarPowerUp(azul);
+        miJuego.registrarElemento(azul);
 		return azul;
 	}
 	
@@ -181,6 +237,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Rojo rojo = new Rojo(x, y, 16, 16, fabricaDeRoperos.crearRoperoRojo(), archivoSonido, 300);
 		rojo.setNivel(miNivel);
 		rojo.setJuego(miJuego);
+		miNivel.agregarPowerUp(rojo);
+        miNivel.agregarElemento(rojo);
+        miJuego.registrarElemento(rojo);
 		return rojo;
 	}
 	
@@ -188,6 +247,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Fruta fruta = new Fruta(x, y, 16, 16, fabricaDeRoperos.crearRoperoFruta(), archivoSonido, 500);
 		fruta.setNivel(miNivel);
 		fruta.setJuego(miJuego);
+        miNivel.agregarElemento(fruta);
+        miNivel.agregarPowerUp(fruta);
+        miJuego.registrarElemento(fruta);
 		return fruta;
 	}
 
@@ -195,6 +257,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		Verde verde = new Verde(x, y, 16, 16, fabricaDeRoperos.crearRoperoVerde(), archivoSonido, 300);
 		verde.setNivel(miNivel);
 		verde.setJuego(miJuego);
+        miNivel.agregarElemento(verde);
+        miNivel.agregarPowerUp(verde);
+        miJuego.registrarElemento(verde);
 		return verde;
 	}
 
@@ -202,6 +267,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		VidaExtra vidaExtra= new VidaExtra(x, y,16, 16,fabricaDeRoperos.crearRoperoVidaExtra(), archivoSonido, 0);
 		vidaExtra.setNivel(miNivel);
 		vidaExtra.setJuego(miJuego);
+        miNivel.agregarElemento(vidaExtra);
+        miNivel.agregarPowerUp(vidaExtra);
+        miJuego.registrarElemento(vidaExtra);
 		return vidaExtra;
 	}
 
@@ -209,6 +277,9 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
 		disparo.setNivel(miNivel);
 		disparo.setJuego(miJuego);
+        miNivel.agregarMovible(disparo);
+        miNivel.agregarElemento(disparo);
+        miJuego.registrarElemento(disparo);
 		return disparo;
 	}
 	
@@ -218,6 +289,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		k.setNivel(miNivel);
 		k.setJuego(miJuego);
 		estado.setEnemigo(k);
+        miNivel.agregarEnemigo(k);
+        miNivel.agregarElemento(k);
+        miNivel.agregarMovible(k);
+        miJuego.registrarElemento(k);
 		return k;
 	}
 	
@@ -227,7 +302,10 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		m.setNivel(miNivel);
 		m.setJuego(miJuego);
 		estado.setEnemigo(m);
-		
+        miNivel.agregarEnemigo(m);
+        miNivel.agregarElemento(m); 
+        miNivel.agregarMovible(m);
+        miJuego.registrarElemento(m); 
 		return m;
 	}
 }

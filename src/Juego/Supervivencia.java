@@ -20,13 +20,7 @@ public class Supervivencia extends ModoDeJuego {
 	}
 	
 	public void generarEnemigo() {
-	    Enemigo nuevo = generarEnemigoRandom();
-	    miNivel.agregarEnemigo(nuevo);
-	    miNivel.agregarElemento(nuevo);
-	    miNivel.agregarMovible(nuevo);
-        nuevo.setNivel(miNivel);
-        nuevo.setJuego(miJuego);
-		
+	    generarEnemigoRandom();
 	}
 	public Enemigo generarEnemigoRandom() {
 		int tipo= random.nextInt(3);

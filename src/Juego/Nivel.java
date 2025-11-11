@@ -69,18 +69,16 @@ public class Nivel {
 	}
 
 	public void agregarElemento(ElementoJuego e) {
-		elementosPendientes.addLast(e);
-		miJuego.registrarElemento(e);	
+		elementosPendientes.addLast(e);	 
 	}
 	
 	public void agregarPowerUp(PowerUp p) {
 		PowerUpPendiente.addLast(p);
-		elementosPendientes.addLast(p);
 	}
 
 	public void agregarMovible(Movible m) {
 		moviblesPendientes.add(m);
-	}
+	} 
 	
 	public void eliminarElemento(ElementoJuego e) {
 	    synchronized (elementosDeJuego) {

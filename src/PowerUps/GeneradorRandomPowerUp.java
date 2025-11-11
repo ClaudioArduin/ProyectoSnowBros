@@ -24,22 +24,14 @@ public class GeneradorRandomPowerUp {
         if (random.nextDouble() < probabilidad) {
         	int x = random.nextInt(800); 
             int y = random.nextInt(600);
-        	PowerUp powerUp = generarPowerUpRandom(x, y);
-        	powerUp.setJuego(juego);
-        	powerUp.setNivel(miNivel);
-            miNivel.agregarPowerUp(powerUp);
-            juego.registrarElemento(powerUp);
+        	generarPowerUpRandom(x, y);
         }
     }
     
     public void intentarGenerarPowerUpConEnemigo(int x, int y) {
     	float probabilidad = 0.3f;
         if (random.nextFloat() < probabilidad) {
-        	PowerUp powerUp = generarPowerUpRandomEnemigo(x, y);
-        	powerUp.setJuego(juego);
-        	powerUp.setNivel(miNivel);
-            miNivel.agregarPowerUp(powerUp);
-            juego.registrarElemento(powerUp);
+        	generarPowerUpRandomEnemigo(x, y);
         }
     }
 
