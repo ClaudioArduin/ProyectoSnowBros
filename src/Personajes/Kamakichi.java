@@ -1,10 +1,8 @@
 package Personajes;
 
-import Estrategias.EstadoBasico;
 import Estrategias.EstrategiaKamakichi;
 import Fabricas.Ropero;
 import Juego.Visitor;
-import Proyectil.DisparoBomba;
 
 public class Kamakichi extends Jefe{
 

@@ -81,8 +81,8 @@ public class EstrategiaKamakichi extends EstadoBasico {
         }
     }
 
-    public void recibirImpactoDeNieve() {
-        vida--;
+    public void recibirImpactoDeNieve(int danio) {
+        vida-=danio;
         if (vida <= 0) {
             enemigo.setEstadoVisual(3);
             enemigo.setEstado(new EstadoCongelado(enemigo));

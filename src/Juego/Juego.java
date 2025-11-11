@@ -13,16 +13,10 @@ import javax.swing.SwingUtilities;
 import Fabricas.*;
 import Grafica.ControladorGrafica;
 import Grafica.ControladorJuego;
-import Obstaculos.Pared;
-import Personajes.Calabaza;
 import Personajes.Enemigo;
-import Personajes.Fantasma;
 import Personajes.InfoJugador;
 import Personajes.Kamakichi;
 import Personajes.Moghera;
-import Plataforma.PlataformaEstatica;
-import PowerUps.GeneradorRandomPowerUp;
-import Proyectil.*;
 
 public class Juego implements ControladorJuego{
 	
