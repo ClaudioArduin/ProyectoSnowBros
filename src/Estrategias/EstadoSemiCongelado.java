@@ -10,7 +10,7 @@ public class EstadoSemiCongelado extends EstadoBasico {
     private int tiempoCongelado=1000;
     private int PRIMER_ESTADO_CONGELACION = 4;
     private int BOLA_DE_NIEVE_ENEMIGO = 3;
-    protected Enemigo enemigo;
+   
     
     public EstadoSemiCongelado(Enemigo e) {
 		enemigo=e;
@@ -47,10 +47,7 @@ public class EstadoSemiCongelado extends EstadoBasico {
         }
     }
 
-    @Override
-    public int getClaveVisual() {
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
+    
 
     public void recibirImpactoDeNieve() {
         impactosRecibidos++;
@@ -60,9 +57,7 @@ public class EstadoSemiCongelado extends EstadoBasico {
     @Override
     public void recibirColisionConBro(Bro bro) {}
     
-    public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
+    
     
     public void chocarConPlataforma() {
     	enemigo.setY(enemigo.getY()-5);

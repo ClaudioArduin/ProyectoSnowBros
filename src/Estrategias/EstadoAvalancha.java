@@ -9,7 +9,7 @@ public class EstadoAvalancha extends EstadoBasico {
     private static final int VELOCIDAD = 5;
     private static final int BOLA_DE_NIEVE_ENEMIGO = 3;
     private int direccion = 1; // 1 para derecha, -1 para izquierda 
-    protected Enemigo enemigo;
+  
     
     public EstadoAvalancha(Enemigo e) {
     	enemigo=e;
@@ -27,11 +27,6 @@ public class EstadoAvalancha extends EstadoBasico {
         this.direccion = direccion;
     }
     
-    @Override
-    public int getClaveVisual() {
-        // Retornar la clave visual correspondiente a la estrategia avalancha
-        return 0; // Cambiar esto según la implementación
-    }
     
     public void recibirGolpePared() {
         direccion=direccion*-1;
@@ -53,16 +48,14 @@ public class EstadoAvalancha extends EstadoBasico {
         // No hacer nada, la avalancha no se ve afectada por Bros
     }
     
-    public void recibirChoqueEnemigo(Enemigo enemigo, Enemigo bola) {
+    public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {
     	if(bola!=enemigo){
             bola.eliminarme();
             enemigo.eliminarme();
 
         }
     }
-    public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
+    
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);

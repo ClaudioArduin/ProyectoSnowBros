@@ -19,9 +19,7 @@ public class EstadoDisparando extends EstadoBasico {
         enemigo=e;
 	}
     
-    public void setEnemigo(Disparador e) {
-        enemigo= e;
-    }
+    
 
     public void mover() {
         contadorCiclos++; // El temporizador avanza
@@ -79,12 +77,6 @@ public class EstadoDisparando extends EstadoBasico {
         enemigo.cambiarDireccion();
     }
 
-
-    @Override
-    public int getClaveVisual() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
 
     public void chocarConEscalera(Escalera escalera){
         int distanciaASubir=enemigo.getY()-escalera.getY()+enemigo.getAlto();

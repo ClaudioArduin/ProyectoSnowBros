@@ -9,7 +9,6 @@ import Personajes.Enemigo;
 
 public class EstadoMoviendoLateral extends EstadoBasico {
     
-	protected Enemigo enemigo;
 	
 	public EstadoMoviendoLateral(Enemigo e) {
 		enemigo=e;
@@ -31,15 +30,12 @@ public class EstadoMoviendoLateral extends EstadoBasico {
         enemigo.cambiarDireccion();
     }
     
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+    public void recibirColisionConBro( Bro bro) {
         bro.disminuirVida();
     }
 
 
-    @Override
-    public int getClaveVisual() {
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
+  
 
     public void recibirImpactoDeNieve() {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
@@ -86,16 +82,10 @@ public class EstadoMoviendoLateral extends EstadoBasico {
         }
 	}
     
-    public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
     
 	public void recibirGolpeParedDestructible(ParedDestructible pared) {
 		enemigo.cambiarDireccion();
 	}
 
-	@Override
-	public void recibirColisionConBro(Bro bro) {
-		bro.disminuirVida();
-	}
+	
 }

@@ -6,8 +6,8 @@ import Personajes.Jefe;
 import Personajes.Kamakichi;
 
 public class EstrategiaKamakichi extends EstadoBasico {
-	Jefe enemigo;
-	int vida;
+	protected Jefe enemigo;
+	protected int vida;
 
 	private enum Estado { SUBIENDO, BAJANDO, ESPERANDO }
     private Estado estado = Estado.SUBIENDO; 
@@ -80,10 +80,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
     	}else vida--;
     }
  
-	@Override
-	public int getClaveVisual() {
-		return 0;
-	}
+	
 
 	@Override
 	public void recibirColisionConBro(Bro bro) {

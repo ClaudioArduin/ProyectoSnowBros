@@ -4,11 +4,13 @@ import Personajes.Bro;
 import Personajes.Enemigo;
 public class EstadoEscalera extends EstadoBasico {
     private static final int VELOCIDAD=5;
-    protected Enemigo enemigo;
     protected int contadorCiclos;
     
     public EstadoEscalera(Enemigo e) {
     	enemigo=e;
+    }
+    public void setCiclos(int distanciaASubir){
+    	contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD);
     }
     @Override
     public void mover() {
@@ -19,17 +21,6 @@ public class EstadoEscalera extends EstadoBasico {
             enemigo.setEstado(enemigo.getEstadoOriginal());
         }
     }
-
-    public void setCiclos(int distanciaASubir){
-        contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD);
-    }
-
-    @Override
-    public int getClaveVisual() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
-
     @Override
     public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
@@ -48,7 +39,6 @@ public class EstadoEscalera extends EstadoBasico {
 
 	@Override
 	public void chocarConPlataforma() {
-		// TODO Auto-generated method stub
 		
 	}
 }

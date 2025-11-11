@@ -15,7 +15,6 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
     protected boolean estaMoviendoVertical = false;
     protected int yDestino;
     
-    protected Enemigo enemigo;
 
     protected Random random = new Random();
     protected int contadorCambio = 0; // Para evitar cambios en cada frame
@@ -76,7 +75,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         enemigo.cambiarDireccion();
         contadorCambio = 0;
     }
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
+    public void recibirColisionConBro( Bro bro) {
         bro.disminuirVida();
     }
 
@@ -98,18 +97,6 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         }
     }
     
-    @Override
-    public int getClaveVisual() {
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
-    
-    public void setEnemigo(Enemigo e) {
-    	enemigo = e;
-    }
-	@Override
-	public void recibirColisionConBro(Bro bro) {
-		bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
-	}
+   
+
 }

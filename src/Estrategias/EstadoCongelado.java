@@ -5,7 +5,7 @@ import Personajes.Enemigo;
 
 public class EstadoCongelado extends EstadoBasico {
 	
-	protected Enemigo enemigo;
+	
 	
 	public EstadoCongelado(Enemigo e) {
 		enemigo=e;
@@ -14,11 +14,6 @@ public class EstadoCongelado extends EstadoBasico {
 
     public void mover() {
     	enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
-    }
-
-    @Override
-    public int getClaveVisual() {
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
     
     public void recibirColisionConBro(Bro bro) {
@@ -36,9 +31,5 @@ public class EstadoCongelado extends EstadoBasico {
 	public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
-    }
-	
-	public void setEnemigo(Enemigo e) {
-    	enemigo= e;
     }
 }

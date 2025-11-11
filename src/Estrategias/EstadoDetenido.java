@@ -5,18 +5,13 @@ import Personajes.Enemigo;
 
 public class EstadoDetenido extends EstadoBasico{
 	
-	protected Enemigo enemigo;
+	
 	
 	public EstadoDetenido(Enemigo e) {
 		enemigo=e;
 	}
 
 	public void mover() {
-	}
-
-	@Override
-	public int getClaveVisual() {
-		return 0;
 	}
 	
 	public void recibirColisionConBro(Bro bro) {
@@ -33,7 +28,5 @@ public class EstadoDetenido extends EstadoBasico{
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-	public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
+	
 }

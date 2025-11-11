@@ -13,8 +13,6 @@ public class EstadoFlotante extends EstadoBasico {
     private static final int LIMITE_INFERIOR_PANTALLA = 600;
 	private static final int CAMINANDO_IZQUIERDA = 1;
     private static final int CAMINANDO_DERECHA = 2;
-    protected Enemigo enemigo;
-
     private int dirX = 0;
     private int dirY = 0;
     
@@ -46,10 +44,6 @@ public class EstadoFlotante extends EstadoBasico {
         bro.disminuirVida();
     }
 
-    @Override
-    public int getClaveVisual() {
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
     
     public void recibirGolpePared() {
         enemigo.cambiarDireccion();
@@ -59,7 +53,5 @@ public class EstadoFlotante extends EstadoBasico {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);
     }
-    public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
+
 }
