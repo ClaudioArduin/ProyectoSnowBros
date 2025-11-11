@@ -28,7 +28,7 @@ public class Nivel {
 	protected GeneradorRandomPowerUp generadorDePowerUp;
 	protected boolean deboGenerarJefe;
 	
-	public Nivel(Juego j) {
+	public Nivel(Juego j, boolean deboGenerar) {
 		miJuego = j;
 		elementosDeJuego = new LinkedList<ElementoJuego>();
 		misMovibles = new LinkedList<Movible>();
@@ -42,7 +42,7 @@ public class Nivel {
 		hiloBro = new HiloParaBro();
 		tiempoHastaCalabaza=1000;
 		cantIntangibles=0;
-		deboGenerarJefe=true;
+		deboGenerarJefe=deboGenerar;
 		generadorDePowerUp= new GeneradorRandomPowerUp(miJuego, this, miJuego.getFabrica());
 	}
 	

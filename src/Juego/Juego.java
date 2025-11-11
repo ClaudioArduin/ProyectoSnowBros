@@ -36,6 +36,7 @@ public class Juego implements ControladorJuego{
 	protected ControladorGrafica controladorGrafica;
 	protected FabricaElementosJuego miFabrica;
 	protected InfoJugador miInfo;
+	protected boolean deboGenerarJefe = true;
 	
 	public Juego() {
 		rankingClasico = leerRanking("ranking_clasico.txt");
@@ -46,7 +47,7 @@ public class Juego implements ControladorJuego{
 	
 	public void generarNivelUno() { 
 		controladorGrafica.limpiarPanelNivel();
-		nivelActual = new Nivel(this);
+		nivelActual = new Nivel(this, deboGenerarJefe);
 		miFabrica.setNivel(nivelActual);
 		generador.generarNivel1(miFabrica, nivelActual);
 		nivelActual.iniciarHilos();
@@ -64,18 +65,14 @@ public class Juego implements ControladorJuego{
 		nivelActual.pararHilo();
 		nivelActual=null;
 		controladorGrafica.limpiarPanelNivel();
-		nivelActual = new Nivel(this);
+		nivelActual = new Nivel(this, deboGenerarJefe);
 		miFabrica.setNivel(nivelActual);
 		generador.generarNivel2(miFabrica, nivelActual);
 		setInformacionABro(miInfo);
 		controladorGrafica.mostrarPanelNivel();
-		nivelActual.setModoJuego(modoActual);
-		modoActual.setJuego(this);
-		modoActual.setJuego(this);
-		modoActual.activarJuego();
-		modoActual.setRankings();
-		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
+		nivelActual.setModoJuego(modoActual);
+		modoActual.activarJuego();
 		nivelActual.iniciarHilos();
 	}
 	
@@ -279,5 +276,6 @@ public class Juego implements ControladorJuego{
 	@Override
 	public void desactivarJefes() {
 		nivelActual.setdeboGenerarJefe(false);
+		deboGenerarJefe = false;
 	}
 }
