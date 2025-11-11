@@ -63,6 +63,7 @@ public class PanelDominio extends PanelVista {
 		public void actionPerformed(ActionEvent e) {
 			PanelDominio.this.reproducirSonidoPanel();
 			controladorVistas.setDominio(2);
+			controladorVistas.mostrarPanelModoJuego();
 		}
 	}
 

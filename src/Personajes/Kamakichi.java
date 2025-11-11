@@ -1,10 +1,8 @@
 package Personajes;
 
-import Estrategias.EstadoBasico;
 import Estrategias.EstrategiaKamakichi;
 import Fabricas.Ropero;
 import Juego.Visitor;
-import Proyectil.DisparoBomba;
 
 public class Kamakichi extends Jefe{
 
@@ -23,10 +21,6 @@ public class Kamakichi extends Jefe{
 	
 	public void disparar() {
 		 miJuego.disparoKamakichi(this);
-	}
-	
-	public void recibirDisparoNieve() {
-		estadoActual.recibirImpactoDeNieve();
 	}
 	
 	public void chocarConPlataforma() {
@@ -66,4 +60,10 @@ public class Kamakichi extends Jefe{
 	public void visitar(Moghera moghera) {}
 	@Override
 	public void visitar(Kamakichi kamakichi) {}
+
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+	}
 }

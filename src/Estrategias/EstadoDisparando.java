@@ -85,7 +85,7 @@ public class EstadoDisparando extends EstadoBasico {
 		enemigo.setEstado(estadoEscalera);
     }
 
-    public void recibirImpactoDeNieve() {
+    public void recibirImpactoDeNieve(int danio) {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
     public void chocarConPlataforma() {

@@ -13,10 +13,11 @@ public class EstadoCongelado extends EstadoBasico {
 	}
 
     public void mover() {
-    	enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
+    	//enemigo.setY(enemigo.getY() + (1 * enemigo.getVelocidadY()));
     }
     
     public void recibirColisionConBro(Bro bro) {
+    	System.out.println("aasasasasas");
         final int DERECHA = 1;
         final int IZQUIERDA = -1;
         EstadoAvalancha estrategiaAvalancha= new EstadoAvalancha(enemigo);

@@ -308,8 +308,9 @@ public class FabricaRopero {
 	public Ropero crearRoperoDisparoNieve() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
-		retornar.put(0, rutaCarpeta+"/Bro/disparo_nieve_der.png");
-		retornar.put(1, rutaCarpeta+"/Bro/disparo_nieve_izq.png");
+		retornar.put(0, rutaCarpeta+"/Bro/disparo_nieve_izq.png");
+		retornar.put(1, rutaCarpeta+"/Bro/disparo_nieve_der.png");
+		retornar.put(2, rutaCarpeta+"/Bro/disparo_nieve_grande.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(40, 40, Image.SCALE_SMOOTH);

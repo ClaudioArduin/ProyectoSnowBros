@@ -16,31 +16,42 @@ public class GeneradorRandomPowerUp {
 		miNivel = nivel;
 		miFabrica = fabrica;
 		juego= j;
-		intentarGenerarPowerUp();
 	}
 	
     public void intentarGenerarPowerUp() {
-        float probabilidad = 0.05f;
+        float probabilidad = 0.1f;
  
         if (random.nextDouble() < probabilidad) {
         	int x = random.nextInt(800); 
             int y = random.nextInt(600);
-            System.out.println("aaa");
-        	PowerUp powerUp = generarPowerUpRandom(x, y);
-        	powerUp.setJuego(juego);
-        	powerUp.setNivel(miNivel);
-            miNivel.agregarPowerUp(powerUp);
-            juego.registrarElemento(powerUp);
+        	generarPowerUpRandom(x, y);
+        }
+    }
+    
+    public void intentarGenerarPowerUpConEnemigo(int x, int y) {
+    	float probabilidad = 0.3f;
+        if (random.nextFloat() < probabilidad) {
+        	generarPowerUpRandomEnemigo(x, y);
         }
     }
 
     private PowerUp generarPowerUpRandom(int x, int y) {
-        int tipo = random.nextInt(2);
+        int tipo = random.nextInt(1);
         switch (tipo) {  
             case 0: return miFabrica.crearPowerUpVidaExtra(x, y, null);
-            case 1: return miFabrica.crearPowerUpVerde(x, y, null); 
-             
+            case 1: return miFabrica.crearPowerUpVerde(x, y, null);   
             default : return miFabrica.crearPowerUpVidaExtra(x, y, null);
         } 
+    }
+    
+    private PowerUp generarPowerUpRandomEnemigo(int x, int y) {
+    	int tipo = random.nextInt(3);
+        switch (tipo) { 
+            case 0: return miFabrica.crearPowerUpAzul(x, y, null); 
+            case 1: return miFabrica.crearPowerUpRojo(x, y, null);             
+            case 2: return miFabrica.crearPowerUpFruta(x, y, null);
+            case 3: return miFabrica.crearPowerUpVerde(x, y, null);
+            default : return miFabrica.crearPowerUpRojo(x, y, null);
+        }  
     }
 }

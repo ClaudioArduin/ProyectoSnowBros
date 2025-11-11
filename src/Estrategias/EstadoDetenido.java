@@ -19,7 +19,7 @@ public class EstadoDetenido extends EstadoBasico{
 		
     }
 	@Override
-	public void recibirImpactoDeNieve() {
+	public void recibirImpactoDeNieve(int dano) {
 	    enemigo.setEstado(new EstadoSemiCongelado(enemigo));
 	    enemigo.setCongelado(true);
 	    enemigo.reproducirSonidoChoque();

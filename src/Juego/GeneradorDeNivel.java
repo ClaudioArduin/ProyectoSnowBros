@@ -5,31 +5,25 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 import Fabricas.FabricaElementosJuego;
-import Obstaculos.*;
-import Personajes.*;
-import Plataforma.*;
-import PowerUps.*;
 
 public class GeneradorDeNivel {
 	public GeneradorDeNivel() {
 	}
-	public Nivel generarNivel1(FabricaElementosJuego fabricaDeElementos, Juego j) { 
-	        Nivel nuevoNivel = new Nivel(j);
+	public void generarNivel1(FabricaElementosJuego fabricaDeElementos, Nivel nuevoNivel) { 
 	        nuevoNivel.setNumeroDeNivel(1);
-	        return leerArchivoTXT("/Recursos/Niveles/Nivel_Uno.txt", fabricaDeElementos, j, nuevoNivel);
+	        leerArchivoTXT("/Recursos/Niveles/Nivel_Uno.txt", fabricaDeElementos);
 	    }
 
-	public Nivel generarNivel2(FabricaElementosJuego fabricaDeElementos, Juego j){
-		Nivel nuevoNivel = new Nivel(j);
-        nuevoNivel.setNumeroDeNivel(2);
-        return leerArchivoTXT("/Recursos/Niveles/Nivel_Dos.txt", fabricaDeElementos, j, nuevoNivel);	
+	public void generarNivel2(FabricaElementosJuego fabricaDeElementos, Nivel nuevoNivel){
+        nuevoNivel.setNumeroDeNivel(2); 
+        leerArchivoTXT("/Recursos/Niveles/Nivel_Dos.txt", fabricaDeElementos);	
 	} 
 	
-	public Nivel leerArchivoTXT(String ruta, FabricaElementosJuego fabricaDeElementos, Juego j, Nivel nuevoNivel) {
+	public void leerArchivoTXT(String ruta, FabricaElementosJuego fabricaDeElementos) {
 		InputStream inputStream = getClass().getResourceAsStream(ruta);
         if (inputStream == null) {
             System.err.println("❌ No se encontró el archivo del nivel");
-            return null; 
+            return;
         }
         Scanner sc = new Scanner(inputStream);
 
@@ -47,182 +41,99 @@ public class GeneradorDeNivel {
                 switch (nombre) { 
                 case "TROLL_ROJO":
                     // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
-                	TrollRojo trollRojo=fabricaDeElementos.crearTrollRojo(x, y);
-                    nuevoNivel.agregarEnemigo(trollRojo);
-                    nuevoNivel.agregarElemento(trollRojo);
-                    nuevoNivel.agregarMovible(trollRojo);
-                    trollRojo.setNivel(nuevoNivel);
-                    trollRojo.setJuego(j);
+                	fabricaDeElementos.crearTrollRojo(x, y);
                     //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
                     break;
                 
                 case "TROLL_AMARILLO":
-                	TrollAmarillo trollAmarillo= fabricaDeElementos.crearTrollAmarillo(x, y);
-                    nuevoNivel.agregarEnemigo(trollAmarillo);
-                    nuevoNivel.agregarElemento(trollAmarillo);
-                    nuevoNivel.agregarMovible(trollAmarillo);
-                    trollAmarillo.setNivel(nuevoNivel);
-                    trollAmarillo.setJuego(j);
+                	fabricaDeElementos.crearTrollAmarillo(x, y);
                     break;
                 case "FANTASMA":
-                	Fantasma fantasma= fabricaDeElementos.crearFantasma(x, y);
-                    nuevoNivel.agregarEnemigo(fantasma);
-                    nuevoNivel.agregarElemento(fantasma);
-                    nuevoNivel.agregarMovible(fantasma);
-                    fantasma.setNivel(nuevoNivel);
-                    fantasma.setJuego(j);
+                	fabricaDeElementos.crearFantasma(x, y);
                     break;
 				case "CALABAZA":
-                	Calabaza calabaza= fabricaDeElementos.crearCalabaza(x, y);
-                    nuevoNivel.agregarEnemigo(calabaza);
-                    nuevoNivel.agregarElemento(calabaza);
-                    nuevoNivel.agregarMovible(calabaza);
-                    calabaza.setNivel(nuevoNivel);
-                    calabaza.setJuego(j);
+                	fabricaDeElementos.crearCalabaza(x, y);
                     break;
                 
                 case "RANA_DE_FUEGO":
                     // Le dice a la fábrica que cree un enemigo y lo añade al nivel
-                	RanaDeFuego ranaDeFuego= fabricaDeElementos.crearRanaDeFuego(x, y);
-                    nuevoNivel.agregarEnemigo(ranaDeFuego);
-                    nuevoNivel.agregarElemento(ranaDeFuego);
-                    nuevoNivel.agregarMovible(ranaDeFuego);
-                    ranaDeFuego.setNivel(nuevoNivel);
-                    ranaDeFuego.setJuego(j);
+                	fabricaDeElementos.crearRanaDeFuego(x, y);
                     break;
                     
                 case "MOVIL":
-                	PlataformaMovil movil= fabricaDeElementos.crearPlataformaMovil(x, y);
-                    nuevoNivel.agregarElemento(movil);
-                    nuevoNivel.agregarMovible(movil);
-                    movil.setNivel(nuevoNivel);
-                    movil.setJuego(j);
+                	fabricaDeElementos.crearPlataformaMovil(x, y);
                     //nuevoNivel.agregarPlataformaMovilHilo(movil); Para tener un Hilo
                     break;
                     
                 case "QUEBRADIZA":
-                	PlataformaQuebradiza quebradiza= fabricaDeElementos.crearPlataformaQuebradiza(x, y);
-                    nuevoNivel.agregarElemento(quebradiza);
-                    quebradiza.setNivel(nuevoNivel);
-                    quebradiza.setJuego(j);
+                	fabricaDeElementos.crearPlataformaQuebradiza(x, y);
                     break;
                     
                 case "ESTATICA":
-                	PlataformaEstatica estatica= fabricaDeElementos.crearPlataformaEstatica(x, y);
-                    nuevoNivel.agregarElemento(estatica);
-                    estatica.setNivel(nuevoNivel);
-                    estatica.setJuego(j);
+                	fabricaDeElementos.crearPlataformaEstatica(x, y);
 					break;
 				
                 case "ESCALERA": 
-                	Escalera escaleraC = fabricaDeElementos.crearEscalera(x, y);
-                	nuevoNivel.agregarElemento(escaleraC);
-                	escaleraC.setNivel(nuevoNivel);
-                	escaleraC.setJuego(j);
+                	fabricaDeElementos.crearEscalera(x, y);
                 	break;
                  
                 case "PARED": 
-                	Pared pared= fabricaDeElementos.crearPared(x, y);
-                	nuevoNivel.agregarElemento(pared);
-                	pared.setNivel(nuevoNivel);
-                	pared.setJuego(j);
+                	fabricaDeElementos.crearPared(x, y);
                 	break;
 
                 case "PARED_PLATAFORMA": 
-                	Pared paredPlataforna= fabricaDeElementos.crearParedDePlataforma(x, y);
-                	nuevoNivel.agregarElemento(paredPlataforna);
-                	paredPlataforna.setNivel(nuevoNivel);
-                	paredPlataforna.setJuego(j);
+                	fabricaDeElementos.crearParedDePlataforma(x, y);
                 	break;
                 	
                 case "PARED_DESTRUCTIBLE": 
-                	ParedDestructible paredDestructible = fabricaDeElementos.crearParedDestructible(x, y);
-                	nuevoNivel.agregarElemento(paredDestructible);
-                	paredDestructible.setNivel(nuevoNivel);
-                	paredDestructible.setJuego(j);
+                	fabricaDeElementos.crearParedDestructible(x, y);;
                 	break;
 
                 case "SENSOR_BORDE_PLATAFORMA": 
-                	SensorBordePlataforma sensorBordePlataforma = fabricaDeElementos.crearSensorBordePlataforma(x, y);
-                	nuevoNivel.agregarElemento(sensorBordePlataforma);
-                	sensorBordePlataforma.setNivel(nuevoNivel);
-                	sensorBordePlataforma.setJuego(j);
+                	fabricaDeElementos.crearSensorBordePlataforma(x, y);
                 	break;
 
                 case "SENSOR_FIN_MAPA": 
-                	SensorFinDeMapa sensorFinDeMapa = fabricaDeElementos.crearSensorFinDeMapa(x, y);
-                	nuevoNivel.agregarElemento(sensorFinDeMapa);
-                	sensorFinDeMapa.setNivel(nuevoNivel);
-                	sensorFinDeMapa.setJuego(j);
+                	fabricaDeElementos.crearSensorFinDeMapa(x, y);
                 	break;
             
                 case "TRAMPA": 
-                	Trampa trampa = fabricaDeElementos.crearTrampa(x, y);
-                	nuevoNivel.agregarElemento(trampa);
-                	trampa.setNivel(nuevoNivel);
-                	trampa.setJuego(j);
+                	fabricaDeElementos.crearTrampa(x, y);
                 	break;	
                 	
                 case "SUELO_RESBALADIZO": 
-                	SueloResbaladizo sueloResbaladizo = fabricaDeElementos.crearSueloResbaladizo(x, y);
-                	nuevoNivel.agregarElemento(sueloResbaladizo);
-                	sueloResbaladizo.setNivel(nuevoNivel);
-                	sueloResbaladizo.setJuego(j);
+                	fabricaDeElementos.crearSueloResbaladizo(x, y);
                 	break;
             
                 case "BRO":
                     // Crea a Bro y le dice al nivel dónde empieza
-                    Bro bro = fabricaDeElementos.crearBro(x, y);
-                    nuevoNivel.agregarBro(bro);
-                    bro.setNivel(nuevoNivel);
-                    bro.setJuego(j);
+                    fabricaDeElementos.crearBro(x, y);
                     //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
                     break;
                     
                 case "AZUL" : 
-                	Azul azul = fabricaDeElementos.crearPowerUpAzul(x, y, nombre);
-                	nuevoNivel.agregarPowerUp(azul);
-                	nuevoNivel.agregarElemento(azul);
-                	azul.setNivel(nuevoNivel);
-                	azul.setJuego(j);
+                	fabricaDeElementos.crearPowerUpAzul(x, y, nombre);
                 	break;
                 	
                 case "ROJO" : 
-                	Rojo rojo = fabricaDeElementos.crearPowerUpRojo(x, y,nombre);
-                	nuevoNivel.agregarPowerUp(rojo);
-                	nuevoNivel.agregarElemento(rojo);
-                	rojo.setNivel(nuevoNivel);
-                	rojo.setJuego(j);
+                	fabricaDeElementos.crearPowerUpRojo(x, y,nombre);
                 	break;
                 	
                 case "VERDE":
-                	Verde verde= fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
-                	nuevoNivel.agregarPowerUp(verde);
-                	nuevoNivel.agregarElemento(verde);
-                	verde.setNivel(nuevoNivel);
-                	verde.setJuego(j);
+                	fabricaDeElementos.crearPowerUpVerde(x,y,nombre);
                 	break;
                 	
                 case "FRUTA":
-                	Fruta fruta= fabricaDeElementos.crearPowerUpFruta(x,y,nombre);
-                	nuevoNivel.agregarPowerUp(fruta);
-                	nuevoNivel.agregarElemento(fruta);
-                	fruta.setNivel(nuevoNivel);
-                	fruta.setJuego(j);
+                	fabricaDeElementos.crearPowerUpFruta(x,y,nombre);
                 	break;
                 	
                 case "VIDA_EXTRA":
-                	VidaExtra vidaExtra= fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
-                	nuevoNivel.agregarPowerUp(vidaExtra);
-                	nuevoNivel.agregarElemento(vidaExtra);
-                	vidaExtra.setNivel(nuevoNivel);
-                	vidaExtra.setJuego(j);
+                	fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
                 	break;
                 	
                }//switch 
             }//while
             sc.close();
-            return nuevoNivel;
 	}
 	
 }

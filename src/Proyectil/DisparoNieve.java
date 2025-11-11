@@ -12,11 +12,14 @@ import Personajes.TrollRojo;
 
 public class DisparoNieve extends Proyectil{
 	
-	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
+	protected int danio=1;
+	
+	public DisparoNieve(int x, int y, int ancho, int alto, Ropero ropero, int direccion, int d) {
 		super(x, y, ancho, alto, ropero, direccion);
+		danio=d;
 		tiempoDeVida=500;
 		velocidad = 10*direccion;
-		
+		ropero.setEstadoActual(danio);
 	}
 	
 	
@@ -34,53 +37,55 @@ public class DisparoNieve extends Proyectil{
 	@Override
 	public void notificarObserver() {}
 	
+	public void setDano(int d) {
+		danio=d;
+	}
+	
 	@Override
 	public void visitar(Bro b) {}
 	@Override
 	public void visitar(TrollAmarillo b) {
-		b.setImpactosDeNieve();
+		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 		
 	}
 	@Override
 	public void visitar(TrollRojo b) {
-		b.setImpactosDeNieve();
+		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 	}
 	@Override
 	public void visitar(Calabaza b) {
-		b.setImpactosDeNieve();
+		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 		
 	}
 	@Override
 	public void visitar(RanaDeFuego b) {
-		b.setImpactosDeNieve();
+		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 		
 	}
 	@Override
 	public void visitar(Fantasma b) {
-		b.setImpactosDeNieve();
+		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
-		
 	}
 	@Override
 	public void visitar(Moghera b) {
-		// TODO Auto-generated method stub
-		
+		b.setImpactosNieve(danio);
+		miNivel.marcarParaEliminar(this);
+		miJuego.eliminarme(this);
 	}
 
 	public void visitar(Kamakichi kamakichi) {
-		kamakichi.recibirDisparoNieve();
+		kamakichi.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
-		
 	}
-
 }

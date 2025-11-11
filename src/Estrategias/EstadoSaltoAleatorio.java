@@ -79,7 +79,7 @@ public class EstadoSaltoAleatorio extends EstadoBasico {
         bro.disminuirVida();
     }
 
-    public void recibirImpactoDeNieve() {
+    public void recibirImpactoDeNieve(int danio) {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
 

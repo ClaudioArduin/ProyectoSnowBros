@@ -32,7 +32,7 @@ public class EstadoFlotante extends EstadoBasico {
     }
 
     @Override
-    public void recibirImpactoDeNieve() {
+    public void recibirImpactoDeNieve(int dano) {
         /*int contadorTiempoStunt=60;
         if (contadorTiempoStunt>0){
             contadorTiempoStunt--;

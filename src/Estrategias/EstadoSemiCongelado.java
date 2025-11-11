@@ -40,7 +40,7 @@ public class EstadoSemiCongelado extends EstadoBasico {
         }
         tiempoCongelado-=16;
         if(tiempoCongelado<=0){
-        		enemigo.setEstado(enemigo.getEstadoOriginal());
+        	enemigo.setEstado(enemigo.getEstadoOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
             
@@ -49,8 +49,8 @@ public class EstadoSemiCongelado extends EstadoBasico {
 
     
 
-    public void recibirImpactoDeNieve() {
-        impactosRecibidos++;
+    public void recibirImpactoDeNieve(int dano) {
+        impactosRecibidos+=dano;
         tiempoCongelado=+2000;
     }
 

@@ -17,8 +17,6 @@ public class Fantasma extends Enemigo {
 	@Override
 	public  void setEstadoVisual(int estadoVisual) {miEstilo.setEstadoActual(estadoVisual);}
 	
-	public void setImpactosDeNieve() {estadoActual.recibirImpactoDeNieve();}
-	
 	public void mover() {
 		estadoActual.mover();
 	}
@@ -61,6 +59,11 @@ public class Fantasma extends Enemigo {
 	public void visitar(Kamakichi kamakichi) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
 	}
 
 }
