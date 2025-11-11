@@ -46,9 +46,12 @@ public abstract class Enemigo extends Personaje{
 	} 
 	
 	public void detenerTemporalmente(int milisegundos) {
+		
 		if (!detenido) {
+			
 	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
+	        
 	    }
 		tiempoCongeladoRestante = milisegundos / 1000.0f;
     }
@@ -58,11 +61,10 @@ public abstract class Enemigo extends Personaje{
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
 	            setEstado(estadoOriginal); 
-	            //detenido = false;
-	            //tiempoCongeladoRestante = 0;
+	            detenido = false;
+	            tiempoCongeladoRestante = 0;
 	        }
-	        detenido = false;
-            tiempoCongeladoRestante = 0;
+	        
 	        return;     
 	     }
 	}

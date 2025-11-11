@@ -12,14 +12,13 @@ import Personajes.TrollRojo;
 
 
 public class VidaExtra extends PowerUp{
-	public VidaExtra(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido, int p) {
-		super(x, y, alto, ancho, ropero,"powerUp.wav", p);
+	public VidaExtra(int x, int y, int alto, int ancho, Ropero ropero,String archivoSonido,int p) {
+		super(x, y, alto, ancho, ropero,"powerUp.wav",p);
 	}
 	@Override
 	public void visitar(Bro b) {
 			reproducirSonido();
 			b.setVida(b.getVida()+1);
-			b.aumentarPuntaje(this.getPuntaje());
 			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);
 			miJuego.setVida(b.getVida());

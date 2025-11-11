@@ -12,8 +12,8 @@ import Personajes.TrollRojo;
 
 public class Azul extends PowerUp {
 	protected int velocidadAgregado = 2;
-	public Azul(int x, int y, int alto, int ancho, Ropero crearRoperoAzul, String archivoSonido, int p) {
-		super(x, y, alto, ancho, crearRoperoAzul, "powerUp.wav", p);
+	public Azul(int x, int y, int alto, int ancho, Ropero crearRoperoAzul, String archivoSonido,int p) {
+		super(x, y, alto, ancho, crearRoperoAzul, "powerUp.wav",p);
 	}
 	@Override
 	public void visitar(Bro b) {
