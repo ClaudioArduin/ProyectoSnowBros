@@ -21,7 +21,7 @@ public class Rojo extends PowerUp{
 	@Override
 	public void visitar(Bro b) {
 			reproducirSonido();
-	        b.aplicarEfectoDanioTemporal(100, tiempoEfecto);
+	        b.aplicarEfectoDanioTemporal(tiempoEfecto);
 	        b.aumentarPuntaje(this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
 	        miNivel.marcarParaEliminar(this);

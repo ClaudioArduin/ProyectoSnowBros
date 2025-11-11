@@ -41,7 +41,7 @@ public class EstadoMoviendoLateral extends EstadoBasico {
         throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
     }
 
-    public void recibirImpactoDeNieve() {
+    public void recibirImpactoDeNieve(int danio) {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
 			enemigo.setEstadoVisual(4);

@@ -273,8 +273,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 		return vidaExtra;
 	}
 
-	public DisparoNieve crearDisparoNieve(int x, int y, int direccion) {
-		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion);
+	public DisparoNieve crearDisparoNieve(int x, int y, int direccion, int danio) {
+		DisparoNieve disparo = new DisparoNieve(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoNieve(), direccion, danio);
 		disparo.setNivel(miNivel);
 		disparo.setJuego(miJuego);
         miNivel.agregarMovible(disparo);

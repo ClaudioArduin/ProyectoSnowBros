@@ -13,7 +13,7 @@ public abstract class EstadoBasico {
     public  void recibirGolpePared(){}
     public void recibirGolpeParedDestructible(ParedDestructible pared){}
     public void recibirGolpeConTrampa() {}
-    public void recibirImpactoDeNieve() {}
+    public void recibirImpactoDeNieve(int dano) {}
     public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {}
     public void chocarConSensor(){}
     public void chocarConEscalera(Escalera escalera){}

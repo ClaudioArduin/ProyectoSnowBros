@@ -91,6 +91,5 @@ public class PanelModoJuego extends PanelVista{
 			controladorVistas.iniciarJuego();
 			controladorVistas.desactivarJefes();
 		}
-}
-
+	}
 }

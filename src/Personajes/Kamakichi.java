@@ -25,10 +25,6 @@ public class Kamakichi extends Jefe{
 		 miJuego.disparoKamakichi(this);
 	}
 	
-	public void recibirDisparoNieve() {
-		estadoActual.recibirImpactoDeNieve();
-	}
-	
 	public void chocarConPlataforma() {
 		estadoActual.chocarConPlataforma();
 	}
@@ -66,4 +62,10 @@ public class Kamakichi extends Jefe{
 	public void visitar(Moghera moghera) {}
 	@Override
 	public void visitar(Kamakichi kamakichi) {}
+
+
+	@Override
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+	}
 }

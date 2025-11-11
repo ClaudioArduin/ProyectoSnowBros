@@ -93,5 +93,5 @@ public abstract class Enemigo extends Personaje{
 	
 	public void darPuntaje() {}
 	
-
+	public abstract void setImpactosNieve(int dano);
 }

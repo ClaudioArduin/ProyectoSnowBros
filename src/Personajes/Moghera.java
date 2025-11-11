@@ -62,4 +62,8 @@ public class Moghera extends Jefe{
 		estadoActual.recibirGolpePared();
 	}
 
+	public void setImpactosNieve(int dano) {
+		estadoActual.recibirImpactoDeNieve(dano);
+	}
+
 }
