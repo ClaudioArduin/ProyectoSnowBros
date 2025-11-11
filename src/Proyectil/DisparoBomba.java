@@ -12,12 +12,33 @@ import Personajes.TrollRojo;
 
 public class DisparoBomba extends Proyectil{
 	
-	public DisparoBomba(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
+    private float vx = 3;
+    private float vy = 3;
+    private static final float GRAVEDAD = 0.4f;
+    private boolean enSuelo = false;
+	
+	public DisparoBomba(int x, int y, int ancho, int alto, Ropero ropero, int direccion, float vx, float vy) {
 		super(x, y, ancho, alto, ropero, direccion);
+		this.vx = vx;
+		this.vy = vy;
 	}
 
 	@Override
-	public void mover() {}
+	public void mover() {
+		 if (!enSuelo) {
+	            // Movimiento parabólico
+	            x += vx;
+	            y += vy;
+	            vy += GRAVEDAD;
+
+	            // Si toca el suelo, se detiene o explota
+	            if (y >= 700) { // ejemplo: el piso está en y = 700
+	                y = 700;
+	                enSuelo = true;
+	                miJuego.eliminarme(this);;
+	            }
+	        }
+	}
 
 	@Override
 	public void notificarObserver() {}
@@ -42,7 +63,6 @@ public class DisparoBomba extends Proyectil{
 
 	@Override
 	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
 		
 	}
 	public void visitar(Kamakichi kamakichi) {

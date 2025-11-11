@@ -6,11 +6,12 @@ import Fabricas.Ropero;
 import Juego.Visitor;
 import Proyectil.DisparoBomba;
 
-public class Kamakichi extends Disparador{
+public class Kamakichi extends Jefe{
 
-    public Kamakichi(int x, int y, int ancho, int alto, int velocidad, Ropero ropero, int topY, int bottomY) {
-        super(x, y, ancho, alto, velocidad, ropero, null);
-        estadoActual = new EstrategiaKamakichi(this, topY, bottomY);
+    public Kamakichi(int x, int y, int ancho, int alto, int velocidad, Ropero ropero, int topY, int bottomY, int vida) {
+        super(x, y, alto, ancho, velocidad, ropero, null, vida);
+        estadoOriginal = new EstrategiaKamakichi(this, topY, bottomY, vida);
+        estadoActual = estadoOriginal;
         velocidadY=velocidad;
     }
 
@@ -18,11 +19,22 @@ public class Kamakichi extends Disparador{
 	@Override
 	public void mover() {
 		estadoActual.mover();
-		
-	}
+	} 
 	
 	public void disparar() {
 		 miJuego.disparoKamakichi(this);
+	}
+	
+	public void recibirDisparoNieve() {
+		estadoActual.recibirImpactoDeNieve();
+	}
+	
+	public void chocarConPlataforma() {
+		estadoActual.chocarConPlataforma();
+	}
+	
+	public void darPuntaje() {
+		miNivel.darPuntaje(5000);
 	}
 
 	public void aceptar(Visitor c) { 
@@ -31,8 +43,7 @@ public class Kamakichi extends Disparador{
 	
 	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		miJuego.setVida(b.getVida());
+		estadoActual.recibirColisionConBro(b);
 	}
 
 	@Override
@@ -49,17 +60,10 @@ public class Kamakichi extends Disparador{
 	
 	@Override
 	public void setEstadoVisual(int i) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setEstadoVisual'");
+		miEstilo.setEstadoActual(i);
 	}
 	@Override
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Moghera moghera) {}
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
 }

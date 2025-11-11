@@ -77,7 +77,9 @@ public class DisparoNieve extends Proyectil{
 	}
 
 	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
+		kamakichi.recibirDisparoNieve();
+		miNivel.marcarParaEliminar(this);
+		miJuego.eliminarme(this);
 		
 	}
 

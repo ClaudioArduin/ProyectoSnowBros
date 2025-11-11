@@ -221,11 +221,21 @@ public class Juego implements ControladorJuego{
 	}
 	
 	public void disparoKamakichi(Kamakichi k) {
-		DisparoBomba disparo = miFabrica.crearDisparoBomba(k.getX()-k.getAncho(), k.getY(), k.getDireccion());
-		nivelActual.agregarMovible(disparo);
-		nivelActual.agregarElemento(disparo);
-		disparo.setJuego(this);
-		disparo.setNivel(nivelActual);
+	    float[][] direcciones = {
+	            { -4f, -7f }, // arriba izquierda
+	            {  0f, -8f }, // arriba recta
+	            {  4f, -7f }  // arriba derecha
+	        };
+
+	        for (float[] dir : direcciones) {
+	            float vx = dir[0];
+	            float vy = dir[1];
+	            DisparoBomba disparo = miFabrica.crearDisparoBomba(k.getX(), k.getY(), 0, vx, vy);
+				nivelActual.agregarMovible(disparo);
+				nivelActual.agregarElemento(disparo);
+				disparo.setJuego(this);
+				disparo.setNivel(nivelActual);
+	        }
 	}
 	
 	private Ranking leerRanking(String nombreArchivo) {

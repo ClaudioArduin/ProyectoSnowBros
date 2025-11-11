@@ -2,10 +2,12 @@ package Estrategias;
 
 import Personajes.Bro;
 import Personajes.Disparador;
+import Personajes.Jefe;
 import Personajes.Kamakichi;
 
 public class EstrategiaKamakichi extends EstadoBasico {
-	Disparador enemigo;
+	Jefe enemigo;
+	int vida;
 
 	private enum Estado { SUBIENDO, BAJANDO, ESPERANDO }
     private Estado estado = Estado.SUBIENDO; 
@@ -15,12 +17,13 @@ public class EstrategiaKamakichi extends EstadoBasico {
 
     private boolean disparoHecho = false;
     private int contadorEspera = 0;
-    private final int TIEMPO_ESPERA = 60;
+    private final int TIEMPO_ESPERA = 40;
     
-	public EstrategiaKamakichi(Kamakichi k, int topY, int bottomY) {
+	public EstrategiaKamakichi(Kamakichi k, int topY, int bottomY, int vida) {
 		enemigo = k;
         this.topY = topY;
         this.bottomY = bottomY;
+        this.vida = vida;
 	}
 	
     public void mover() {
@@ -29,7 +32,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
         	enemigo.setY(enemigo.getY() - enemigo.getVelocidadY());
             if (enemigo.getY() <= topY) { 
             	enemigo.setY(topY);
-                iniciarEspera(); // pausa y dispara
+                iniciarEspera();
             }
             break;
 
@@ -37,14 +40,14 @@ public class EstrategiaKamakichi extends EstadoBasico {
         	enemigo.setY(enemigo.getY() + enemigo.getVelocidadY());
             if (enemigo.getY() >= bottomY) {
             	enemigo.setY(bottomY);
-                iniciarEspera(); // pausa y dispara
+                iniciarEspera(); 
             }
             break;
 
         case ESPERANDO:
             contadorEspera++;
             if (!disparoHecho) {
-            	enemigo.disparar();       // dispara una vez al comenzar la espera
+            	enemigo.disparar();       
                 disparoHecho = true;
             }
             if (contadorEspera >= TIEMPO_ESPERA) {
@@ -69,7 +72,14 @@ public class EstrategiaKamakichi extends EstadoBasico {
             estado = Estado.SUBIENDO;
         }
     }
-
+    
+    public void recibirImpactoDeNieve() {
+    	if(vida<=0) {
+    		enemigo.setEstadoVisual(3);
+    		enemigo.setEstado(new EstadoCongelado(enemigo));
+    	}else vida--;
+    }
+ 
 	@Override
 	public int getClaveVisual() {
 		return 0;

@@ -4,9 +4,18 @@ import Estrategias.EstadoBasico;
 import Fabricas.Ropero;
 
 public abstract class Jefe extends Enemigo{
-
-	public Jefe(int x, int y, int alto, int velocidadInicial, int ancho, Ropero ropero, EstadoBasico estrategia) {
-		super(x, y, alto, ancho, ancho, ropero, estrategia);
-		// TODO Auto-generated constructor stub
+	
+	int vida;
+	
+	public Jefe(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia, int v) {
+		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia);
+		vida = v;
 	}
+	
+	public abstract void disparar();
+	
+	public void disminuirVida() {vida--;} 
+	
+	public int getVida() {return vida;}
+	
 }

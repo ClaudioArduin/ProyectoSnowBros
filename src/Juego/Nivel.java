@@ -199,7 +199,7 @@ public class Nivel {
 	
 	public void setdeboGenerarJefe(boolean b) {
 		deboGenerarJefe = b;
-	}
+	} 
 	
 	public void setNumeroDeNivel(int n) {
 		numeroDeNivel = n;
