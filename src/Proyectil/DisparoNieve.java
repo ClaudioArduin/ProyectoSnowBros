@@ -75,7 +75,6 @@ public class DisparoNieve extends Proyectil{
 		b.setImpactosNieve(danio);
 		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
-		
 	}
 	@Override
 	public void visitar(Moghera b) {
