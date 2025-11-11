@@ -5,13 +5,11 @@ import Personajes.Jefe;
 import Personajes.Kamakichi;
 
 public class EstrategiaKamakichi extends EstadoBasico {
-<<<<<<< HEAD
+
 	protected Jefe enemigo;
 	protected int vida;
-=======
-    private Jefe enemigo;
-    private int vida;
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
+
+    
 
     private enum Estado { SUBIENDO, BAJANDO, ESPERANDO }
     private Estado estado = Estado.SUBIENDO;
@@ -93,16 +91,7 @@ public class EstrategiaKamakichi extends EstadoBasico {
             enemigo.setEstado(new EstadoCongelado(enemigo));
         }
     }
-<<<<<<< HEAD
- 
-	
-=======
->>>>>>> branch 'main3' of https://github.com/2025-Proyectos-TdP-2C/p-comision-08.git
 
-    @Override
-    public int getClaveVisual() {
-        return 0;
-    }
 
     @Override
     public void recibirColisionConBro(Bro bro) {
