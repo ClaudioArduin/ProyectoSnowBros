@@ -4,10 +4,10 @@ import java.util.Iterator;
 import java.util.LinkedList;
 
 import Personajes.*;
-import PowerUps.GeneradorDePowerUpConEnemigo;
+import PowerUps.GeneradorRandomPowerUp;
 import PowerUps.PowerUp;
 import Proyectil.*;
-
+ 
 public class Nivel {
 	 
 	protected Bro bro;
@@ -25,7 +25,7 @@ public class Nivel {
 	protected int numeroDeNivel;
 	protected int cantIntangibles;
 	protected int tiempoHastaCalabaza;
-	protected GeneradorDePowerUpConEnemigo generadorDePowerUp;
+	protected GeneradorRandomPowerUp generadorDePowerUp;
 	protected boolean deboGenerarJefe;
 	
 	public Nivel(Juego j) {
@@ -43,7 +43,7 @@ public class Nivel {
 		tiempoHastaCalabaza=1000;
 		cantIntangibles=0;
 		deboGenerarJefe=true;
-		generadorDePowerUp= new GeneradorDePowerUpConEnemigo(miJuego, this, miJuego.getFabrica());
+		generadorDePowerUp= new GeneradorRandomPowerUp(miJuego, this, miJuego.getFabrica());
 	}
 	
 	public void repintarPanel() { 
@@ -61,7 +61,7 @@ public class Nivel {
 	}
 	
 	public void generarPowerUpRandom() {
-		miJuego.generarPowerUpRandom();
+		generadorDePowerUp.intentarGenerarPowerUp();
 	}
 	
 	public void agregarEnemigo(Enemigo e) {
@@ -180,9 +180,9 @@ public class Nivel {
 		return miJuego.getModoJuego();
 	}
 	
-	public GeneradorDePowerUpConEnemigo getGeneradorDePowerUpConEnemigo() {
+	public GeneradorRandomPowerUp getGeneradorRandomPowerUp() {
 		return generadorDePowerUp;
-	}
+	}  
 	
 	public void verificarColisiones() {
         verificarColisionBro();
@@ -257,6 +257,7 @@ public class Nivel {
 			deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0) {
+			limpiarListas();
 			miJuego.generarMoghera(500, 400);
 			deboGenerarJefe=false; 
 		}
@@ -267,6 +268,13 @@ public class Nivel {
 			miJuego.generarCalabaza();
 			tiempoHastaCalabaza=-1;
 			cantIntangibles++;
+		}
+	}
+	
+	public void limpiarListas() {
+		for (ElementoJuego e : elementosDeJuego) {
+			marcarParaEliminar(e);
+			
 		}
 	}
 

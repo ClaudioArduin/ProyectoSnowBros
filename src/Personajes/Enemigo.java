@@ -1,6 +1,7 @@
 package Personajes;
 
 import Estrategias.EstadoBasico;
+import Estrategias.EstadoCongelado;
 import Estrategias.EstadoDetenido;
 import Fabricas.Ropero;
 import Juego.Sonido;
@@ -10,6 +11,7 @@ import Juego.Sonido;
 public abstract class Enemigo extends Personaje{
 	protected EstadoBasico estadoActual;
 	protected EstadoBasico estadoOriginal;
+	protected EstadoBasico estadoAux;
 	protected boolean eliminado;
 	protected int velocidadInicial;
 
@@ -46,6 +48,7 @@ public abstract class Enemigo extends Personaje{
 	
 	public void detenerTemporalmente(int milisegundos) {
 		if (!detenido) {
+			estadoAux = estadoActual;
 	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
 	    }
@@ -56,7 +59,11 @@ public abstract class Enemigo extends Personaje{
 	    if (detenido) {
 	        tiempoCongeladoRestante -= tiempoTranscurrido;
 	        if (tiempoCongeladoRestante <= 0) {
-	            setEstado(estadoOriginal); 
+	        	if(congelado) {
+	        		setEstado(new EstadoCongelado(this));
+	        	}else {
+	        		 setEstado(estadoAux);
+	        	}
 	            detenido = false;
 	            tiempoCongeladoRestante = 0;
 	        }
@@ -65,7 +72,7 @@ public abstract class Enemigo extends Personaje{
 	}
 
 	public void eliminarme(){
-		miNivel.getGeneradorDePowerUpConEnemigo().intentarGenerarPowerUp(x, y);
+		miNivel.getGeneradorRandomPowerUp().intentarGenerarPowerUpConEnemigo(x, y);
 		darPuntaje();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 

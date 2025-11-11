@@ -26,13 +26,10 @@ public class DisparoBomba extends Proyectil{
 	@Override
 	public void mover() {
 		 if (!enSuelo) {
-	            // Movimiento parabólico
 	            x += vx;
 	            y += vy;
 	            vy += GRAVEDAD;
-
-	            // Si toca el suelo, se detiene o explota
-	            if (y >= 700) { // ejemplo: el piso está en y = 700
+	            if (y >= 700) { 
 	                y = 700;
 	                enSuelo = true;
 	                miJuego.eliminarme(this);;
@@ -62,12 +59,7 @@ public class DisparoBomba extends Proyectil{
 	public void visitar(Fantasma b) {}
 
 	@Override
-	public void visitar(Moghera moghera) {
-		
-	}
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Moghera moghera) {}
+	public void visitar(Kamakichi kamakichi) {}
 
 }
