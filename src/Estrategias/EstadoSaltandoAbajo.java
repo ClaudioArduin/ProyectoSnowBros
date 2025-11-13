@@ -21,11 +21,7 @@ public class EstadoSaltandoAbajo extends EstadoBasico{
         }
     }
 
-    @Override
-    public int getClaveVisual() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
+  
 
     @Override
     public void recibirColisionConBro(Bro bro) {

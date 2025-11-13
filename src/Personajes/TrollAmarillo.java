@@ -84,16 +84,10 @@ public class TrollAmarillo extends Enemigo {
 
 
 
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Moghera moghera) {}
 
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
 
 	@Override
 	public void setImpactosNieve(int dano) {

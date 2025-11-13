@@ -7,9 +7,11 @@ import Personajes.Enemigo;
 
 public abstract class EstadoBasico {
 	
+	protected Enemigo enemigo;
+	
 	public abstract void mover();
-    public abstract int getClaveVisual();
     public abstract void recibirColisionConBro(Bro bro) ;
+    public void setEnemigo(Enemigo enemigo) {this.enemigo=enemigo;}
     public  void recibirGolpePared(){}
     public void recibirGolpeParedDestructible(ParedDestructible pared){}
     public void recibirGolpeConTrampa() {}

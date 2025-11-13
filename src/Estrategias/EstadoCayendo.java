@@ -5,7 +5,7 @@ import Personajes.Enemigo;
 
 public class EstadoCayendo extends EstadoBasico {
 	
-	protected Enemigo enemigo;
+	
 	
     public void mover() {
         enemigo.setY(enemigo.getY() + 10);
@@ -16,16 +16,6 @@ public class EstadoCayendo extends EstadoBasico {
         	enemigo.setEstadoVisual(7);
         }
     }
-    public void recibirColisionConBro(Enemigo enemigo, Bro bro) {
-        bro.disminuirVida();
-    }
-
-    @Override
-    public int getClaveVisual() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getClaveVisual'");
-    }
-
     public void recibirImpactoDeNieve() {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
 

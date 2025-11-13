@@ -72,7 +72,7 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
     }
 	
 
-	public void decidirSiguienteAccion() {
+	private void decidirSiguienteAccion() {
         if (random.nextBoolean()) { 
             enemigo.disparar();
         } else {
@@ -98,12 +98,6 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
         saltando = false;
     }
 	
-	@Override
-	public int getClaveVisual() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
 	@Override
 	public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
