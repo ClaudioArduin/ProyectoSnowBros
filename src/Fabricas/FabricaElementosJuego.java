@@ -213,8 +213,8 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
         miJuego.registrarElemento(disparo);
 		return disparo;
 	}
-	public DisparoFuego crearDisparoFuego(int x, int y, int direccion) { 
-		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion);
+	public DisparoFuego crearDisparoFuego(int x, int y, int direccion, float vy, int tiempo) { 
+		DisparoFuego disparo = new DisparoFuego(x, y, 32, 32, fabricaDeRoperos.crearRoperoDisparoFuego(), direccion, vy, tiempo);
 		disparo.setNivel(miNivel);
 		disparo.setJuego(miJuego);
         miNivel.agregarElemento(disparo);

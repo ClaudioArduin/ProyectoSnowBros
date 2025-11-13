@@ -13,30 +13,33 @@ import Personajes.TrollRojo;
 
 public class DisparoFuego extends Proyectil{
 	
-	public DisparoFuego(int x, int y, int ancho, int alto, Ropero ropero, int direccion) {
-		super(x, y, ancho, alto, ropero, direccion);
-		tiempoDeVida=800;
-		velocidad= 8*direccion;
-		miEstilo.setEstadoActual((direccion==1) ? 0 : 1);
-	}
+	protected float velocidadY;
+    public DisparoFuego(int x, int y, int ancho, int alto, Ropero ropero, int direccion, float velocidadY, int t) {
+        super(x, y, ancho, alto, ropero, direccion);
+        this.velocidadY = velocidadY;
+        this.tiempoDeVida = t;
+        this.velocidad = 8 * direccion; // velocidad horizontal
+        miEstilo.setEstadoActual((direccion == 1) ? 0 : 1);
+    }
 
-	@Override
-	public void mover() {
-		x += velocidad;
-		tiempoDeVida-=20;
-		if(tiempoDeVida<=0) {
-			miNivel.marcarParaEliminar(this);
-			miJuego.eliminarme(this);
-		}
-	}
+    public void mover() {
+        // Movimiento diagonal o recto
+        x += velocidad;
+        y += velocidadY;
+
+        tiempoDeVida -= 20;
+        if (tiempoDeVida <= 0) {
+            miNivel.marcarParaEliminar(this);
+            miJuego.eliminarme(this);
+        }
+    }
 
 	@Override
 	public void notificarObserver() {}
 	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
-		miJuego.setVida(b.getVida());
-		miNivel.marcarParaEliminar((ElementoJuego) this);
+		miNivel.marcarParaEliminar(this);
 		miJuego.eliminarme(this);
 	}
 

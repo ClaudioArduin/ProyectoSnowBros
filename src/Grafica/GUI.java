@@ -33,7 +33,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		panelPuntaje = new PanelPuntaje(this);
 		panelPrincipal = new PanelPrincipal(this);
 		panelNivel = new PanelNivel(this);
-		panelDominio = new PanelDominio(this);
+		panelDominio = new PanelDominio(this); 
 		panelModoJuego = new PanelModoJuego(this);
 		panelGameOver= new PanelGameOver(this);
 		panelGanar = new PanelGanar(this);

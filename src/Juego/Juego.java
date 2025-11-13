@@ -192,7 +192,7 @@ public class Juego implements ControladorJuego{
 	}
 
 	public void disparar(Enemigo e) {
-		miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion());
+		miFabrica.crearDisparoFuego(e.getX()-e.getAncho(), e.getY(), e.getDireccion(), 0, 800);
 	}
 	
 	public void disparoKamakichi(Kamakichi k) {
@@ -206,7 +206,13 @@ public class Juego implements ControladorJuego{
 	}
 	
 	public void dispararMoghera(Moghera m) {
-		miFabrica.crearDisparoFuego(m.getX()-m.getAncho(), m.getY()+100, -1);
+		int startX = m.getX();
+	    int startY = m.getY() + 100;
+
+	    // tres variaciones solo en velocidad Y
+	    float[] velocidadesY = { -3f, 0f, 3f };
+
+	    for (float vy : velocidadesY) miFabrica.crearDisparoFuego(startX, startY, -1, vy, 1500);
 	}
 	
 	private Ranking leerRanking(String nombreArchivo) {
@@ -238,7 +244,6 @@ public class Juego implements ControladorJuego{
 	public void generarCalabaza() {
 		Random random = new Random();
 		miFabrica.crearCalabaza(random.nextInt(100, 700), random.nextInt(100, 600));
-		nivelActual.aumentarCantIntangibles();
 	}
 	
 	public void generarFantasma(int x, int y) {
