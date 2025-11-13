@@ -47,7 +47,6 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		panelInfo.setBackground(Color.black);
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
-		//controladorVistas.getControlador().
 		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
 		labelVida.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
@@ -77,10 +76,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	    if (key == KeyEvent.VK_W) getControladorJuego().setSaltando(false);
 	}
 	@Override
-	public void keyTyped(KeyEvent e) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void keyTyped(KeyEvent e) {}
 	
 	public void setVida(int v) {
 		vidas = v;
@@ -146,23 +142,18 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 
 	    public static Font loadPixelFont(float size){
 	    	try {
-	            // 1. Obtener el InputStream del recurso (misma técnica que la imagen)
 	            InputStream is = FontLoader.class.getResourceAsStream("/Recursos/ARCADECLASSIC.TTF");
 	            
 	            if (is == null) {
 	                System.err.println("Error: Archivo de fuente no encontrado en /Recursos/ARCADECLASSIC.TTF");
-	                return new Font("Monospaced", Font.PLAIN, (int) size); // Fuente de respaldo
+	                return new Font("Monospaced", Font.PLAIN, (int) size); 
 	            }
 
-	            // 2. Crear la fuente a partir del InputStream
 	            Font baseFont = Font.createFont(Font.TRUETYPE_FONT, is);
-	            
-	            // 3. Crear una nueva fuente a un tamaño específico
 	            return baseFont.deriveFont(Font.PLAIN, size);
 
 	        } catch (IOException | FontFormatException e) {
 	            e.printStackTrace();
-	            // Retornar una fuente de respaldo en caso de error
 	            return new Font("Monospaced", Font.PLAIN, (int) size);
 	        }
 	    }
@@ -170,7 +161,6 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	public void limpiarElementos() {
 		synchronized (elementosADibujar) {
-			System.out.println("aaaaaaaa");
 			elementosADibujar.clear();
 		}
 		primerCiclo=true;

@@ -16,7 +16,6 @@ public class PanelVista extends JPanel{
     	sonido= new Sonido(nombreArchivo);
     }
 	public void reproducirSonidoPanel() {
-		// TODO Auto-generated method stub
 		if(sonido!=null) {
 			sonido.reproducir();
 		}

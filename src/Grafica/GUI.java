@@ -40,7 +40,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 		ventana = new JFrame("Snow Bros");
 		registrarOyenteVentana();
 	}
-	//metodos
+
 	public void configurarVentana() {
 		ventana.addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e) {
@@ -48,41 +48,66 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 			}
 		});
 		
-		
 		ventana.setSize(800,700);
 		ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		ventana.setLocationRelativeTo(null);
 		ventana.setLayout(null);
-
-	    
-	    panelPuntaje.setBounds(0, 0, 800, 700);
-	    panelPrincipal.setBounds(0, 0, 800, 700);
-	    panelNivel.setBounds(0, 0, 800, 700);
-	    panelDominio.setBounds(0, 0, 800, 700);
-	    panelModoJuego.setBounds(0, 0, 800, 700);
-	    panelGameOver.setBounds(0,0,800,700);
-	    panelGanar.setBounds(0,0,800,700);
-	    
-	    ventana.add(panelGameOver);
-		ventana.add(panelModoJuego);
-		ventana.add(panelPrincipal);
-		ventana.add(panelPuntaje);
-		ventana.add(panelDominio);
-		ventana.add(panelNivel);
-		ventana.add(panelGanar);
 		
-		panelPuntaje.setVisible(false);
-	    panelNivel.setVisible(false);
-	    panelDominio.setVisible(false);
-	    panelModoJuego.setVisible(false);
-	    panelGameOver.setVisible(false);
-	    panelGanar.setVisible(false);
-	    
+		configurarPanelNivel();
+		configurarPanelPrincipal();
+		configurarPanelPuntaje();
+		configurarPanelDominio();
+		configurarPanelModoJuego();
+		configurarPanelGameOver();
+		configurarPanelGanar();
+	   
 		ventana.setVisible(true);
 		mostrarPanelPrincipal();
 		refrescar();
 	}
-	//mostrar paneles
+	public void configurarPanelNivel() {
+		 panelNivel.setBounds(0, 0, 800, 700);
+		 ventana.add(panelNivel);
+		 panelNivel.setVisible(false);
+    }
+
+	
+	public void configurarPanelPrincipal() {
+		 panelPrincipal.setBounds(0, 0, 800, 700);
+		 ventana.add(panelPrincipal);
+	}
+
+	public void configurarPanelPuntaje() {
+		panelPuntaje.setBounds(0, 0, 800, 700);
+		ventana.add(panelPuntaje);
+		panelPuntaje.setVisible(false);
+	}
+ 
+	public void configurarPanelDominio() {
+		panelDominio.setBounds(0, 0, 800, 700);
+		ventana.add(panelDominio);
+		panelDominio.setVisible(false);
+	}
+
+	public void configurarPanelModoJuego() {
+		panelModoJuego.setBounds(0, 0, 800, 700);
+		ventana.add(panelModoJuego);
+		panelModoJuego.setVisible(false);
+	}
+
+	public void configurarPanelGameOver() {
+		 panelGameOver.setBounds(0,0,800,700);
+		 ventana.add(panelGameOver);
+		 panelGameOver.setVisible(false);
+	}
+
+	public void configurarPanelGanar() {
+		 panelGanar.setBounds(0,0,800,700);
+		 ventana.add(panelGanar);
+		 panelGanar.setVisible(false);
+	}
+
+
 	public void mostrarPanelNivel() {
 		panelPuntaje.setVisible(false);
 	    panelDominio.setVisible(false);
@@ -143,7 +168,6 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	@Override
 	public void mostrarPanelGameOver() {
-		// TODO Auto-generated method stub
 		panelPuntaje.setVisible(false);
 	    panelDominio.setVisible(false);
 	    panelPrincipal.setVisible(false);
@@ -169,7 +193,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
         refrescar();
 		
 	}
-	//setters
+
 	@Override
 	public void setDominio(int dominio) {
 		miControladorJuego.setDominio(dominio);
@@ -207,7 +231,7 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public Ranking getArchivoRanking() {
 		return getModoJuego().obtenerRanking();
 	}
-	//registrar
+
 	@Override
 	public void registrarControladorJuego() {
 		refrescar();
@@ -221,8 +245,8 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	}
 	
 	public void registrarOyenteVentana() {
-		panelNivel.setFocusable(true); // muy importante para que reciba teclas
-		panelNivel.requestFocusInWindow(); // enfoca el panel
+		panelNivel.setFocusable(true);
+		panelNivel.requestFocusInWindow();
 	}
 	
 	public void iniciarJuego() {
