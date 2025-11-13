@@ -379,6 +379,8 @@ public class FabricaRopero {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<>();
 		retornar.put(0, rutaCarpeta+"/Jefes/Moghera.png");
+		retornar.put(1, rutaCarpeta+"/Jefes/Moghera.png");
+		retornar.put(2, rutaCarpeta+"/Jefes/Moghera.png");
 		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		//llenar el mapeo
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {

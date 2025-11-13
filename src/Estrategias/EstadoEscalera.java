@@ -9,9 +9,11 @@ public class EstadoEscalera extends EstadoBasico {
     public EstadoEscalera(Enemigo e) {
     	enemigo=e;
     }
+    
     public void setCiclos(int distanciaASubir){
     	contadorCiclos=(int) Math.ceil((double) distanciaASubir / VELOCIDAD);
     }
+    
     @Override
     public void mover() {
         if(contadorCiclos>0){
@@ -21,10 +23,12 @@ public class EstadoEscalera extends EstadoBasico {
             enemigo.setEstado(enemigo.getEstadoOriginal());
         }
     }
+    
     @Override
     public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
     }
+    
     public void recibirImpactoDeNieve() {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {
@@ -35,10 +39,7 @@ public class EstadoEscalera extends EstadoBasico {
 		}
 
     }
-    
 
 	@Override
-	public void chocarConPlataforma() {
-		
-	}
+	public void chocarConPlataforma() {}
 }

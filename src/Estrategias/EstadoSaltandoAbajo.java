@@ -21,8 +21,6 @@ public class EstadoSaltandoAbajo extends EstadoBasico{
         }
     }
 
-  
-
     @Override
     public void recibirColisionConBro(Bro bro) {
         bro.disminuirVida();  

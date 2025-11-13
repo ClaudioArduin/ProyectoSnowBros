@@ -10,7 +10,7 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	protected int tiempoEstrategia=200;
 	protected int yDestino;
 	protected int posicionMin=400;
-	protected int posicionMax = 700;
+	protected int posicionMax = 600;
 	protected Jefe enemigo;
 	protected boolean saltando=false;
 	protected int direccionY;
@@ -25,27 +25,20 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	@Override
 	public void mover() {
 		if (saltando) {
-            
-            
-            // Moverse Hacia Abajo
             if (direccionY == 1 && enemigo.getY() < yDestino) {
                 enemigo.setY(enemigo.getY() + enemigo.getVelocidadY());
                 if (enemigo.getY() >= yDestino) finalizarSalto();
             }
-            // Moverse Hacia Arriba
             else if (direccionY == -1 && enemigo.getY() > yDestino) {
                 enemigo.setY(enemigo.getY() - enemigo.getVelocidadY());
                 if (enemigo.getY() <= yDestino) finalizarSalto();
             }
-            // Si el destino es inválido o se alcanzó
             else {
                 finalizarSalto();
             }
 
         } else {
            
-            
-            //  Lógica de Patrulla Horizontal
             int nuevaX = enemigo.getX() + (enemigo.getVelocidadX() * enemigo.getDireccion());
             
             if (nuevaX >= posicionMax) {
@@ -119,10 +112,13 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	}
 	
 	public void recibirImpactoDeNieve(int danio) {
+		//System.out.println("llegue"+vida);
 		vida-=danio;
 		if(vida <=0) {
+			//System.out.println("entre");
 			enemigo.setEstadoVisual(3);
 			enemigo.setEstado(new EstadoCongelado(enemigo));
+			//System.out.println("sali");
 		}
 	}
 }
