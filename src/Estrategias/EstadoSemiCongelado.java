@@ -17,16 +17,6 @@ public class EstadoSemiCongelado extends EstadoBasico {
 	}
     
     public void mover() {
-//        int nuevoY = enemigo.getY() ;
-//        enemigo.setY(nuevoY);
-//        int nuevoX = enemigo.getX() ;
-//        enemigo.setX(nuevoX);
-//        if(enemigo.getDireccion()==1) {
-//        	PRIMER_ESTADO_CONGELACION=4;
-//        }
-//        else {
-//        	PRIMER_ESTADO_CONGELACION = 5;
-//        }
         if(impactosRecibidos==1){ 
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
         }if(impactosRecibidos==2){
@@ -47,7 +37,6 @@ public class EstadoSemiCongelado extends EstadoBasico {
         }
     }
 
-    
 
     public void recibirImpactoDeNieve(int dano) {
         impactosRecibidos+=dano;
@@ -56,8 +45,6 @@ public class EstadoSemiCongelado extends EstadoBasico {
 
     @Override
     public void recibirColisionConBro(Bro bro) {}
-    
-    
     
     public void chocarConPlataforma() {
     	enemigo.setY(enemigo.getY()-5);

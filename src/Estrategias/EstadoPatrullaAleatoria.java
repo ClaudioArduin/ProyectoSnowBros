@@ -25,27 +25,20 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	@Override
 	public void mover() {
 		if (saltando) {
-            
-            
-            // Moverse Hacia Abajo
             if (direccionY == 1 && enemigo.getY() < yDestino) {
                 enemigo.setY(enemigo.getY() + enemigo.getVelocidadY());
                 if (enemigo.getY() >= yDestino) finalizarSalto();
             }
-            // Moverse Hacia Arriba
             else if (direccionY == -1 && enemigo.getY() > yDestino) {
                 enemigo.setY(enemigo.getY() - enemigo.getVelocidadY());
                 if (enemigo.getY() <= yDestino) finalizarSalto();
             }
-            // Si el destino es inválido o se alcanzó
             else {
                 finalizarSalto();
             }
 
         } else {
            
-            
-            //  Lógica de Patrulla Horizontal
             int nuevaX = enemigo.getX() + (enemigo.getVelocidadX() * enemigo.getDireccion());
             
             if (nuevaX >= posicionMax) {

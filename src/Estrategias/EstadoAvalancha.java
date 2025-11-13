@@ -44,15 +44,11 @@ public class EstadoAvalancha extends EstadoBasico {
    public void recibirGolpeConTrampa() {
 	   enemigo.eliminarme();}
     
-    public void recibirColisionConBro(Bro bro) {
-        // No hacer nada, la avalancha no se ve afectada por Bros
-    }
+    public void recibirColisionConBro(Bro bro) {}
     
     public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {
     	if(bola!=enemigo){
             bola.eliminarme();
-            //enemigo.eliminarme();
-
         }
     }
     

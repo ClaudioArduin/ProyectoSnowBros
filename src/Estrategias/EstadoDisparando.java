@@ -8,10 +8,7 @@ public class EstadoDisparando extends EstadoBasico {
  
     private boolean estaMoviendo = true;
     private int contadorCiclos = 0;
-    // Constantes del temporizador (basado en un Game Loop de ~50FPS o 20ms/ciclo)
-    // 150 ciclos * 20ms = 3000ms (3 segundos moviéndose)
     private static final int CICLOS_PARA_MOVER = 150; 
-    // 50 ciclos * 20ms = 1000ms (1 segundo detenido para disparar)
     private static final int CICLOS_PARA_DISPARAR = 50;
     protected Disparador enemigo;
     
@@ -22,25 +19,21 @@ public class EstadoDisparando extends EstadoBasico {
     
 
     public void mover() {
-        contadorCiclos++; // El temporizador avanza
+        contadorCiclos++; 
         
         if (estaMoviendo) {
             
-            // --- ESTADO: MOVIENDO ---
             int nuevaX = enemigo.getX() + (enemigo.getDireccion() * enemigo.getVelocidadX());
             int nuevaY = enemigo.getY() + 5;
             enemigo.setY(nuevaY);
             enemigo.setX(nuevaX);
             
-            // Opcional: Actualizar el estado visual (para que la Vista dibuje el sprite correcto)
             if (enemigo.getDireccion() == 1) {
                 enemigo.setEstadoVisual(6);
             } else {
                 enemigo.setEstadoVisual(7);
             }
-            // Verificar si el temporizador de movimiento terminó
             if (contadorCiclos >= CICLOS_PARA_MOVER && enemigo.estaEnSuelo()) {
-                // Cambiar a estado de disparo
                 if(enemigo.getDireccion()==1) {
                     enemigo.setEstadoVisual(8);
                 }
@@ -48,28 +41,20 @@ public class EstadoDisparando extends EstadoBasico {
                 		enemigo.setEstadoVisual(9);
                 	}
                     estaMoviendo = false;
-                    //enemigo.setEstrategiaDeMovimiento(new EstrategiaDetenida());
-                    contadorCiclos = 0; // Reiniciar temporizador
+                    contadorCiclos = 0; 
                 }
                 
             } else {
                 
-                // Estado detenido            
-                
-                
-                // Verificar si el temporizador de disparo terminó
                 if (contadorCiclos >= CICLOS_PARA_DISPARAR) {
                     boolean auxUnDisparo=true;
-                    // Acción de disparar
                     if (auxUnDisparo) {
-                        //dispararFuego(enemigo); // Llama al método de disparo
                     auxUnDisparo=false;
                     enemigo.disparar();
                 }
                 
-                // Volver al estado de movimiento
                 estaMoviendo = true;
-                contadorCiclos = 0; // Reiniciar temporizador
+                contadorCiclos = 0;
             }
         }
     }
@@ -88,6 +73,7 @@ public class EstadoDisparando extends EstadoBasico {
     public void recibirImpactoDeNieve(int danio) {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
     }
+    
     public void chocarConPlataforma() {
         enemigo.setY(enemigo.getY()-5);
         enemigo.setEnSuelo(true);

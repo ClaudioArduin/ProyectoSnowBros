@@ -34,9 +34,6 @@ public class EstadoMoviendoLateral extends EstadoBasico {
         bro.disminuirVida();
     }
 
-
-  
-
     public void recibirImpactoDeNieve(int danio) {
         enemigo.setEstado(new EstadoSemiCongelado(enemigo));
         if(enemigo.getDireccion()==1) {

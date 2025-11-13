@@ -23,8 +23,6 @@ public class EstadoSaltando extends EstadoBasico {
         }   
     }
 
-  
-
     @Override
     public void recibirColisionConBro(Bro bro) {
          bro.disminuirVida();

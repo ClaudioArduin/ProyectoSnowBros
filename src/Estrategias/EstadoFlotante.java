@@ -32,19 +32,13 @@ public class EstadoFlotante extends EstadoBasico {
     }
 
     @Override
-    public void recibirImpactoDeNieve(int dano) {
-        /*int contadorTiempoStunt=60;
-        if (contadorTiempoStunt>0){
-            contadorTiempoStunt--;
-        }*/
-    }
+    public void recibirImpactoDeNieve(int dano) {}
 
     @Override
     public void recibirColisionConBro(Bro bro) {
         bro.disminuirVida();
     }
 
-    
     public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }

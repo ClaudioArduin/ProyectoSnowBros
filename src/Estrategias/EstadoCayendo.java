@@ -6,7 +6,6 @@ import Personajes.Enemigo;
 public class EstadoCayendo extends EstadoBasico {
 	
 	
-	
     public void mover() {
         enemigo.setY(enemigo.getY() + 10);
         if(enemigo.getDireccion()==1) {
@@ -16,11 +15,14 @@ public class EstadoCayendo extends EstadoBasico {
         	enemigo.setEstadoVisual(7);
         }
     }
-    public void recibirImpactoDeNieve() {
-        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
-
+    
+    public void setEnemigo(Enemigo e) {
+    	enemigo= e;
     }
     
+    public void recibirImpactoDeNieve() {
+        enemigo.setEstado(new EstadoSemiCongelado(enemigo));
+    }
     
     public void chocarConPlataforma() {
         enemigo.setEstado(enemigo.getEstadoOriginal());
@@ -32,7 +34,5 @@ public class EstadoCayendo extends EstadoBasico {
 		bro.disminuirVida();
 
 	}
-	public void setEnemigo(Enemigo e) {
-    	enemigo= e;
-    }
+	
 }
