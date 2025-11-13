@@ -10,7 +10,7 @@ public class Moghera extends Jefe{
 	public Moghera(int x, int y, int alto, int ancho, int velocidadInicial, Ropero ropero, EstadoBasico estrategia, int vida) {
 		super(x, y, alto, ancho, velocidadInicial, ropero, estrategia, vida);
 		// TODO Auto-generated constructor stub
-		estadoOriginal = new EstadoPatrullaAleatoria(this);
+		estadoOriginal = new EstadoPatrullaAleatoria(this, vida);
 	}
 
 	@Override

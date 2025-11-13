@@ -49,7 +49,7 @@ public abstract class Enemigo extends Personaje{
 	
 	public void detenerTemporalmente(int milisegundos) {
 		
-		if (!detenido) {
+		if (!detenido && !congelado) {
 			estadoAux = estadoActual;
 	        setEstado(new EstadoDetenido(this)); 
 	        detenido = true;  
