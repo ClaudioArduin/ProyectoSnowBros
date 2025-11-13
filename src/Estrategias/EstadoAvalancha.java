@@ -50,8 +50,8 @@ public class EstadoAvalancha extends EstadoBasico {
     
     public void recibirChoqueEnemigo(Enemigo bola, Enemigo enemigo) {
     	if(bola!=enemigo){
-            //bola.eliminarme();
-            enemigo.eliminarme();
+            bola.eliminarme();
+            //enemigo.eliminarme();
 
         }
     }
