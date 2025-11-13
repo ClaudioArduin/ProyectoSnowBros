@@ -42,7 +42,7 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.limpiarPanelNivel();
 		nivelActual = new Nivel(this);
 		miFabrica.setNivel(nivelActual);
-		generador.generarNivel1(miFabrica, nivelActual);
+		generador.generarNivel2(miFabrica, nivelActual);
 		nivelActual.iniciarHilos();
 		miInfo = new InfoJugador(); 
 		setInformacionABro(miInfo);

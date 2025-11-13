@@ -167,7 +167,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 	
 	public Pared crearParedDePlataforma(int x, int y) {
-		Pared nuevaPared = new Pared(x, y, 1, 1, fabricaDeRoperos.crearRoperoParedPlataforma());
+		Pared nuevaPared = new Pared(x, y, 3, 3, fabricaDeRoperos.crearRoperoParedPlataforma());
 		nuevaPared.setNivel(miNivel);
 		nuevaPared.setJuego(miJuego);
 		miNivel.agregarElemento(nuevaPared);
@@ -185,7 +185,7 @@ public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQ
 	}
 
 	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
-		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 1, 1, fabricaDeRoperos.crearRoperoSensor());
+		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 10, 10, fabricaDeRoperos.crearRoperoPared());
 		nuevoSensor.setNivel(miNivel);
 		nuevoSensor.setJuego(miJuego);
 		miNivel.agregarElemento(nuevoSensor);
