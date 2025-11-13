@@ -1,25 +1,25 @@
 package Estrategias;
 import java.util.Random;
-
 import Personajes.Bro;
-import Personajes.Disparador;
 import Personajes.Jefe;
 public class EstadoPatrullaAleatoria extends EstadoBasico{
-	protected int DISTANCIA_SALTO = 250; 
+	protected int DISTANCIA_SALTO = 250;
+	protected int vida;
     protected static final int LIMITE_SUPERIOR_PANTALLA = 0; 
     protected static final int LIMITE_INFERIOR_PANTALLA = 600;
 	protected int tiempoEstrategia=200;
 	protected int yDestino;
 	protected int posicionMin=400;
-	protected int posicionMax = 700;
+	protected int posicionMax = 600;
 	protected Jefe enemigo;
 	protected boolean saltando=false;
 	protected int direccionY;
 	protected Random random = new Random();
     protected int ciclosParaDecision = 100;
 
-	public EstadoPatrullaAleatoria(Jefe d) {
+	public EstadoPatrullaAleatoria(Jefe d, int vida) {
 		enemigo=d;
+		this.vida=vida;
 	}
 
 	@Override
@@ -109,5 +109,16 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	}
 	public void recibirGolpePared() {
         enemigo.cambiarDireccion();
+	}
+	
+	public void recibirImpactoDeNieve(int danio) {
+		//System.out.println("llegue"+vida);
+		vida-=danio;
+		if(vida <=0) {
+			//System.out.println("entre");
+			enemigo.setEstadoVisual(3);
+			enemigo.setEstado(new EstadoCongelado(enemigo));
+			//System.out.println("sali");
+		}
 	}
 }

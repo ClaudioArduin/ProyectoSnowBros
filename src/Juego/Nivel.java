@@ -275,6 +275,7 @@ public class Nivel {
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()) {
 			limpiarListas();
+			miJuego.prepararNivelMoghera();
 			miJuego.generarMoghera(500, 400);
 			deboGenerarJefe=false; 
 		}

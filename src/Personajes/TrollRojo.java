@@ -11,7 +11,6 @@ import Obstaculos.ParedDestructible;
 public class TrollRojo extends Enemigo {
 	private static final int CAMINANDO_DERECHA = 2;
 	private static final int CAMINANDO_IZQUIERDA = 1;
-	private static final int VELOCIDAD_ESCALERA= 5;
 	private static final int PROBABILIDAD_DE_SUBIR_ESCALERA=75;// SOBRE 100
 
 	protected boolean enEscalera=false;
@@ -31,6 +30,7 @@ public class TrollRojo extends Enemigo {
 			estadoActual=estadoOriginal;
 		}
   		estadoActual.mover();
+  		System.out.println(this.getY());
 	}
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}

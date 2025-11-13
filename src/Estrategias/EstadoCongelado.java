@@ -8,6 +8,7 @@ public class EstadoCongelado extends EstadoBasico {
 	public EstadoCongelado(Enemigo e) {
 		enemigo=e;
 		e.darPuntaje();
+		enemigo.setEstadoVisual(3);
 	}
 
     public void mover() {}
