@@ -10,7 +10,7 @@ import Juego.Nivel;
 import Obstaculos.*;
 import Proyectil.*;
 
-public class FabricaElementosJuego { // SACAMOS LOS PARAMETROS ANCHO Y ALTO PORQUE LA FABRICA SE TIENE QUE ENCARGAR DE DECIDIR CON QUE ANVHO Y ALTO CREARLOS
+public class FabricaElementosJuego { 
 	
 	protected FabricaRopero fabricaDeRoperos;
 	protected Juego miJuego;
