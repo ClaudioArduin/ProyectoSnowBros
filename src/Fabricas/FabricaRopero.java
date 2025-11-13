@@ -12,15 +12,12 @@ public class FabricaRopero {
 		
 	     rutaCarpeta = ruta;
 	}
-	//en cada uno de estos metodos lo que se debera hacer es generar un
-	// mapeo<estado(int) ; rutaDeLaImagen(String)> donde la imagen se saca de rutaCarpeta
-	//luego los roperos reciven ese mapeo y el estado actual en el que se encuentran (inicia en 0).
 	public Ropero crearRoperoBro() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
 		retornar.put(0, rutaCarpeta+"/Bro/bro_parado_izq.png");
-		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando_izq.png"); // pie derecho adelante
-		retornar.put(2, rutaCarpeta+"/Bro/bro_caminando_2_izq.png"); // pie izquierdo adelante
+		retornar.put(1, rutaCarpeta+"/Bro/bro_caminando_izq.png"); 
+		retornar.put(2, rutaCarpeta+"/Bro/bro_caminando_2_izq.png");
 		retornar.put(3, rutaCarpeta+"/Bro/bro_transicion_izq.png");
 		retornar.put(4, rutaCarpeta+"/Bro/bro_parado_der.png");
 		retornar.put(5, rutaCarpeta+"/Bro/bro_caminando_der.png");
@@ -53,7 +50,6 @@ public class FabricaRopero {
 		retornar.put(5, rutaCarpeta+"/TrollRojo/troll_rojo_congelado_1_izq.png");
 		retornar.put(6, rutaCarpeta+"/TrollRojo/troll_rojo_cayendo_der.png");
 		retornar.put(7, rutaCarpeta+"/TrollRojo/troll_rojo_cayendo_izq.png");
-		//retornar.put(8, rutaCarpeta+"/TrollRojo/troll_rojo_transicion_izquierda.png");
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();
 			Image im = imagen.getScaledInstance(64, 64, Image.SCALE_SMOOTH);
@@ -119,8 +115,8 @@ public class FabricaRopero {
 	public Ropero crearRoperoFantasma() {
 		Map<Integer, Image> cache = new HashMap<Integer, Image>();
 		Map<Integer, String> retornar = new HashMap<Integer, String>();
-		retornar.put(1, rutaCarpeta+"/Calabaza/fantasma_der.png");//derecha
-		retornar.put(2, rutaCarpeta+"/Calabaza/fantasma_izq.png");//izquierda
+		retornar.put(1, rutaCarpeta+"/Calabaza/fantasma_der.png");
+		retornar.put(2, rutaCarpeta+"/Calabaza/fantasma_izq.png");
 	
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {
 			Image imagen = new ImageIcon(getClass().getResource(entry.getValue())).getImage();

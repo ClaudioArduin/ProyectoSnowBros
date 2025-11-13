@@ -13,7 +13,7 @@ public class PanelPrincipal extends PanelVista{
 		protected JButton botonVerPuntajes;
 		protected JLabel imagenFondo;
 		
-	public PanelPrincipal(ControladorVistas controladorVistas) { // 
+	public PanelPrincipal(ControladorVistas controladorVistas) { 
 		super(controladorVistas);
 		
 		setLayout(null); 

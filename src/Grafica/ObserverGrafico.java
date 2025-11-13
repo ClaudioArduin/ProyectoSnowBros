@@ -5,7 +5,7 @@ import Juego.ElementoLogico;
 import java.awt.Image;
 import javax.swing.*; 
 
-public class ObserverGrafico extends JLabel implements Observer {
+public class ObserverGrafico extends JLabel {
 	
 	private static final long serialVersionUID = 1L;
 	protected ElementoLogico elementoObservado;
@@ -15,16 +15,13 @@ public class ObserverGrafico extends JLabel implements Observer {
 		elementoObservado = elem;
 		actualizar();
 	}
-	
-	@Override
+
 	  public void actualizar() {
         Image iconoOriginal = elementoObservado.getRopero().getRutaImagenActual();
 
-        // Escalar según ancho y alto de la entidad
         Image imagenEscalada = iconoOriginal.getScaledInstance(elementoObservado.getAncho(), elementoObservado.getAlto(), Image.SCALE_SMOOTH);
         setIcon(new ImageIcon(imagenEscalada)); 
 
-        // Posicionar el JLabel según coordenadas de la entidad
         int x = elementoObservado.getX();
         int y = elementoObservado.getY();
         setBounds(x, y, elementoObservado.getAncho(), elementoObservado.getAlto());

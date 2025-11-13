@@ -8,7 +8,6 @@ public class Ropero {
 	protected Map<Integer, Image> misSprites;
 	protected int estadoActual;
 
-    // El constructor recibe el mapa de la fábrica
     public Ropero(Map<Integer, Image> sprites, int estado) {
         this.misSprites = sprites;
         estadoActual = estado;
