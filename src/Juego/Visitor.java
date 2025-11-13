@@ -11,8 +11,5 @@ public interface Visitor  {
 	  public void visitar(Fantasma b);
 	  public void visitar(Moghera moghera);
 	  public void visitar(Kamakichi kamakichi);
-
-    
-
 }
   

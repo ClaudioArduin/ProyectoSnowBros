@@ -5,11 +5,9 @@ import Fabricas.FabricaElementosJuego;
 public abstract class ModoDeJuego {
 	protected Juego miJuego;
 	protected boolean juegoActivo = true;
-	
 	protected Ranking rankingClasico;
 	protected Ranking rankingContrareloj;
 	protected Ranking rankingSupervivencia;
-	
 	protected FabricaElementosJuego miFabrica;
 	protected Nivel miNivel;
 	 

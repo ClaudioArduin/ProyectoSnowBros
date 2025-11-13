@@ -18,19 +18,14 @@ public class Bro extends Personaje {
     protected static final int GRAVEDAD = 3;     
     protected static final int IMPULSO_SALTO = -30; 
     protected  int VELOCIDAD_MOV = 8;    
-    
-    //atributos agregados para que ande power up azul
     protected int velocidadOriginal;
     protected boolean efectoVelocidadActivo;
     protected float tiempoRestanteEfectoVelocidad; 
     protected int velocidadTemporalAgregada = 0; 
-    //atributos agregados para que ande power up rojo
     protected boolean efectoDanioActivo = false;
     protected float tiempoRestanteEfectoDanio;
     protected int danioTemporalAgregado;
-    //sonido
     protected Sonido sonidoSalto;
-    //escalera
     protected boolean estaEnEscalera;
     protected boolean enPlataformaResbaladiza;
     
@@ -46,14 +41,11 @@ public class Bro extends Personaje {
         sonidoSalto = new Sonido("saltoBro.wav"); 
         
     }
-    //metodos que sirven en power up
     public void actualizar(float tiempoTranscurrido) {
-        // --- Efecto de Velocidad Temporal (Poción Azul) ---
         if (efectoVelocidadActivo) {
             tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
             if (tiempoRestanteEfectoVelocidad <= 0) {
                 VELOCIDAD_MOV-=velocidadTemporalAgregada;
-                // Limpiar variables de control
                 efectoVelocidadActivo = false;
                 velocidadTemporalAgregada = 0;
                 miJuego.setVelocidad(VELOCIDAD_MOV);
@@ -61,14 +53,11 @@ public class Bro extends Personaje {
            
             }
         
-        
-
-        //  Efecto Temporal de Daño (Poción Roja) 
         if (efectoDanioActivo) {
             tiempoRestanteEfectoDanio -= tiempoTranscurrido;
             
             if (tiempoRestanteEfectoDanio <= 0) {
-                disminuirDanio(danioTemporalAgregado); // restaurar daño original
+                disminuirDanio(danioTemporalAgregado);
                 efectoDanioActivo = false;
                 danioTemporalAgregado = 0;
             }
@@ -89,7 +78,6 @@ public class Bro extends Personaje {
         }
         miJuego.setVelocidad(VELOCIDAD_MOV); 
     }
-    //metodo para power up rojo
     public void aplicarEfectoDanioTemporal(int duracionMiliSegundos) {
         float duracionSegundos = duracionMiliSegundos / 1000.0f;
         
@@ -103,7 +91,6 @@ public class Bro extends Personaje {
         }
     }
 
-    //setters
     public void setEnSuelo(boolean b) {
         enSuelo = b;
         if (b) {
@@ -139,7 +126,6 @@ public class Bro extends Personaje {
     public void setMoviendoDerecha(boolean b) {movimientoDerecha=b;}
     
     public void setMoviendoIzquierda(boolean b) {movimientoDerecha=b;}
-  //metodos para cuando suba la escalera
     
     public void setVelocidad (int velocidad) {
     	VELOCIDAD_MOV = velocidad;
@@ -151,7 +137,7 @@ public class Bro extends Personaje {
     }
     
     public void setChoqueConEscalera(boolean b) {estaEnEscalera=b;}
-  //getters
+    
     public boolean moviendoDerecha() {
     	return movimientoDerecha;
     }
@@ -177,7 +163,7 @@ public class Bro extends Personaje {
 	public boolean getEnSueloResbaladizo() {return enPlataformaResbaladiza;}
 	
 	public String getNombre() {return miInformacion.getNombre();}
-    //velocidades 
+	
     public void disminuirVida() {
     	miInformacion.restarVida();
     	miJuego.setVida(getVida());
@@ -193,8 +179,6 @@ public class Bro extends Personaje {
     	VELOCIDAD_MOV -= velocidad;
     	miJuego.setVelocidad(VELOCIDAD_MOV);
     }
-    
-    //movimientos
     public void moverDerecha(boolean b) {movimientoDerecha = b;}
     
     public void moverIzquierda(boolean b) {movimientoIzquierda = b;}
@@ -202,7 +186,6 @@ public class Bro extends Personaje {
     public void saltar(boolean b) {saltando = b;}
     
     public void mover() {
-        //Movimiento lateral si no esta en escalera
 	        if (movimientoIzquierda) {
 	            velocidadX = -VELOCIDAD_MOV;
 	            miEstilo.setEstadoActual(2); 
@@ -220,7 +203,6 @@ public class Bro extends Personaje {
 	        }
 	
 	        x += velocidadX;
-        //Salto
         if (saltando && enSuelo && !estaEnEscalera) {
             velocidadY = IMPULSO_SALTO;
             enSuelo = false;
@@ -228,7 +210,6 @@ public class Bro extends Personaje {
              
 
         }
-        //escalera
         if(estaEnEscalera){
         	if(saltando) {
         		y-=5;
@@ -240,11 +221,9 @@ public class Bro extends Personaje {
         	}
         }
         
-        //caida por gravedad si no esta en la escalera
         if(!estaEnEscalera) {
         	controlarCaida();
         }
-        //Límites de la pantalla
         if (x < 0) x = 0;
         if (x + ancho > 780) x = 780 - ancho;
         if (y + alto > 700) {
@@ -255,7 +234,6 @@ public class Bro extends Personaje {
         estaEnEscalera=false;
     }
     public void controlarCaida() {
-        // aplica gravedad solo si no está en el suelo
         if (!enSuelo) {
             velocidadY += GRAVEDAD;
             if (velocidadY > 15) velocidadY = 15;
@@ -278,7 +256,6 @@ public class Bro extends Personaje {
         movimientoIzquierda = false;       
     }
     
-    //visitor
     public void aceptar(Visitor c) {
         c.visitar(this);
     }

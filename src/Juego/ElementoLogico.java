@@ -1,7 +1,6 @@
 package Juego;
 
 import Fabricas.Ropero;
-import Grafica.Observer;
 
 public interface ElementoLogico {
 	public Ropero getRopero();
@@ -9,6 +8,5 @@ public interface ElementoLogico {
 	public int getY();
 	public int getAncho();
 	public int getAlto();
-	public void registrarObserver(Observer observer);
 }
  

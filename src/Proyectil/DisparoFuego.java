@@ -35,8 +35,6 @@ public class DisparoFuego extends Proyectil{
     }
 
 	@Override
-	public void notificarObserver() {}
-	@Override
 	public void visitar(Bro b) {
 		b.disminuirVida();
 		miNivel.marcarParaEliminar(this);

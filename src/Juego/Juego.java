@@ -20,7 +20,6 @@ import Personajes.Moghera;
 
 public class Juego implements ControladorJuego{
 	
-
 	protected Ranking rankingClasico;
 	protected Ranking rankingContrareloj;
 	protected Ranking rankingSupervivencia;
@@ -208,8 +207,6 @@ public class Juego implements ControladorJuego{
 	public void dispararMoghera(Moghera m) {
 		int startX = m.getX();
 	    int startY = m.getY() + 100;
-
-	    // tres variaciones solo en velocidad Y
 	    float[] velocidadesY = { -3f, 0f, 3f };
 
 	    for (float vy : velocidadesY) miFabrica.crearDisparoFuego(startX, startY, -1, vy, 1500);

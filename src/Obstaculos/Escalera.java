@@ -17,8 +17,6 @@ public class Escalera extends Obstaculo{
 	}
 	@Override
 	public void visitar(Bro b) {b.setChoqueConEscalera(true);}
-	
-	public void visitar(TrollAmarillo b) {}
 	@Override
 	public void visitar(TrollRojo b) {b.setChoqueConEscalera(this);}
 	@Override
@@ -27,15 +25,11 @@ public class Escalera extends Obstaculo{
 	public void visitar(RanaDeFuego b) {b.setChoqueConEscalera(this);}
 	@Override
 	public void visitar(Fantasma b) {}
-
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Kamakichi kamakichi) {}
+
+	public void visitar(TrollAmarillo b) {}
+
+	public void visitar(Moghera moghera) {}
 
 }

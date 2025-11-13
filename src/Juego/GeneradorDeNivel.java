@@ -7,12 +7,12 @@ import java.util.Scanner;
 import Fabricas.FabricaElementosJuego;
 
 public class GeneradorDeNivel {
-	public GeneradorDeNivel() {
-	}
+	public GeneradorDeNivel() {}
+	
 	public void generarNivel1(FabricaElementosJuego fabricaDeElementos, Nivel nuevoNivel) { 
-	        nuevoNivel.setNumeroDeNivel(1);
-	        leerArchivoTXT("/Recursos/Niveles/Nivel_Uno.txt", fabricaDeElementos);
-	    }
+		nuevoNivel.setNumeroDeNivel(1);
+	    leerArchivoTXT("/Recursos/Niveles/Nivel_Uno.txt", fabricaDeElementos);
+	}
 
 	public void generarNivel2(FabricaElementosJuego fabricaDeElementos, Nivel nuevoNivel){
         nuevoNivel.setNumeroDeNivel(2); 
@@ -29,10 +29,8 @@ public class GeneradorDeNivel {
 
             while (sc.hasNextLine()) {
                 String linea = sc.nextLine().trim();
-                if (linea.isEmpty()) continue; // salta líneas vacías
-
-                // Divide la línea en partes
-                String[] partes = linea.split("\\s+"); // separa por espacios
+                if (linea.isEmpty()) continue;
+                String[] partes = linea.split("\\s+");
 
                 String nombre = partes[0];
                 int x = Integer.parseInt(partes[1]);
@@ -40,29 +38,27 @@ public class GeneradorDeNivel {
                 
                 switch (nombre) { 
                 case "TROLL_ROJO":
-                    // Le dice a la fábrica que cree un Troll Rojo y la añade al nivel
                 	fabricaDeElementos.crearTrollRojo(x, y);
-                    //nuevoNivel.agregarMovibleHilo(trollRojo);Para tener un Hilo
                     break;
                 
                 case "TROLL_AMARILLO":
                 	fabricaDeElementos.crearTrollAmarillo(x, y);
                     break;
+                    
                 case "FANTASMA":
                 	fabricaDeElementos.crearFantasma(x, y);
                     break;
+                    
 				case "CALABAZA":
                 	fabricaDeElementos.crearCalabaza(x, y);
                     break;
                 
                 case "RANA_DE_FUEGO":
-                    // Le dice a la fábrica que cree un enemigo y lo añade al nivel
                 	fabricaDeElementos.crearRanaDeFuego(x, y);
                     break;
                     
                 case "MOVIL":
                 	fabricaDeElementos.crearPlataformaMovil(x, y);
-                    //nuevoNivel.agregarPlataformaMovilHilo(movil); Para tener un Hilo
                     break;
                     
                 case "QUEBRADIZA":
@@ -92,10 +88,6 @@ public class GeneradorDeNivel {
                 case "SENSOR_BORDE_PLATAFORMA": 
                 	fabricaDeElementos.crearSensorBordePlataforma(x, y);
                 	break;
-
-                case "SENSOR_FIN_MAPA": 
-                	fabricaDeElementos.crearSensorFinDeMapa(x, y);
-                	break;
             
                 case "TRAMPA": 
                 	fabricaDeElementos.crearTrampa(x, y);
@@ -106,9 +98,7 @@ public class GeneradorDeNivel {
                 	break;
             
                 case "BRO":
-                    // Crea a Bro y le dice al nivel dónde empieza
                     fabricaDeElementos.crearBro(x, y);
-                    //nuevoNivel.agergarBroHilo(bro);Para tener un Hilo
                     break;
                     
                 case "AZUL" : 
@@ -131,8 +121,8 @@ public class GeneradorDeNivel {
                 	fabricaDeElementos.crearPowerUpVidaExtra(x,y, nombre);
                 	break;
                 	
-               }//switch 
-            }//while
+               }
+            }
             sc.close();
 	}
 	

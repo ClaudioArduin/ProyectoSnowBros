@@ -16,7 +16,6 @@ public class Pared extends Obstaculo {
 		super(x, y, alto, ancho, roperoParaPared);
 	}
 	
-
 	@Override
 	public void visitar(Bro b) {	
 		if(b.getVelocidadY()>=0) b.setChoqueConPared(this);
@@ -25,7 +24,6 @@ public class Pared extends Obstaculo {
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChoqueConPared();
-		
 	}
 	@Override
 	public void visitar(TrollRojo b) {
@@ -34,7 +32,6 @@ public class Pared extends Obstaculo {
 	@Override
 	public void visitar(Calabaza b) {
 		b.setChoqueConPared();
-		
 	}
 	@Override
 	public void visitar(RanaDeFuego b) {
@@ -44,16 +41,10 @@ public class Pared extends Obstaculo {
 	public void visitar(Fantasma b) {
 		b.setChoqueConPared();	
 	}
-
-
-
 	@Override
 	public void visitar(Moghera moghera) {
 		moghera.setChoqueConPared();
 	}
-
-
-
 	public void visitar(Kamakichi kamakichi) {
 		kamakichi.eliminarme();
 		

@@ -3,12 +3,10 @@ package Juego;
 import java.awt.Rectangle;
 
 import Fabricas.Ropero;
-import Grafica.Observer;
 
 public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	 protected int x, y, alto, ancho;
 	 protected Ropero miEstilo;
-	 protected Observer observer; 
 	 protected Nivel miNivel; 
 	 protected Juego miJuego;
 	 protected int ultimaDireccion = 1;
@@ -35,10 +33,7 @@ public abstract class ElementoJuego implements Visitor, ElementoLogico{
 	  public void setPuntaje(int p) {miJuego.setPuntaje(p); }
 	  public void setVelocidad(int v) {miJuego.setVelocidad(v);}
 	  public void setJuego(Juego j) {miJuego= j;}
-	  public Ropero getRopero() {return miEstilo;} 
-	  public void registrarObserver(Observer observer) {this.observer = observer;}
-	  public void notificarObserver() { observer.actualizar();}
-	  public Observer getObserver() { return observer; }
+	  public Ropero getRopero() {return miEstilo;}
 	  public void cambiarDireccion() {ultimaDireccion *= -1;}
 }
 

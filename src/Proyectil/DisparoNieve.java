@@ -34,8 +34,6 @@ public class DisparoNieve extends Proyectil{
 		}
 }
 
-	@Override
-	public void notificarObserver() {}
 	
 	public void setDano(int d) {
 		danio=d;

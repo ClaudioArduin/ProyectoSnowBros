@@ -37,8 +37,6 @@ public class DisparoBomba extends Proyectil{
 	        }
 	}
 
-	@Override
-	public void notificarObserver() {}
 
 	@Override
 	public void visitar(Bro b) {

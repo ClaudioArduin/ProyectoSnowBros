@@ -183,17 +183,6 @@ public class FabricaElementosJuego {
         miJuego.registrarElemento(nuevoSensor);
 		return nuevoSensor;
 	}
-
-	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
-		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 10, 10, fabricaDeRoperos.crearRoperoPared());
-		nuevoSensor.setNivel(miNivel);
-		nuevoSensor.setJuego(miJuego);
-		miNivel.agregarElemento(nuevoSensor);
-        miJuego.registrarElemento(nuevoSensor);
-        miNivel.agregarElemento(nuevoSensor);
-        miJuego.registrarElemento(nuevoSensor);
-		return nuevoSensor;
-	}
 	
 	public ParedDestructible crearParedDestructible(int x, int y) {
 		ParedDestructible nuevaParedDestructible = new ParedDestructible(x, y, 30, 90, fabricaDeRoperos.crearRoperoParedDestructible());

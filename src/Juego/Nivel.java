@@ -2,7 +2,6 @@ package Juego;
 
 import java.util.Iterator;
 import java.util.LinkedList;
-
 import Personajes.*;
 import PowerUps.GeneradorRandomPowerUp;
 import PowerUps.PowerUp;
@@ -45,6 +44,34 @@ public class Nivel {
 		deboGenerarJefe=deboGenerar;
 		generadorDePowerUp= new GeneradorRandomPowerUp(miJuego, this, miJuego.getFabrica());
 	}
+	
+	public Bro getBro() {
+		return bro;
+	}
+	
+	public int getNumeroDeNivel() {
+		return numeroDeNivel;	
+	}
+	
+	public String getNombre() {
+		return bro.getNombre();
+	}
+	
+	public LinkedList<Movible> getPendientes(){
+		return moviblesPendientes;
+	}
+	
+	public int getPuntaje() {
+		return bro.getPuntaje();
+	}
+	
+	public ModoDeJuego getModoDeJuego() {
+		return miJuego.getModoJuego();
+	}
+	
+	public GeneradorRandomPowerUp getGeneradorRandomPowerUp() {
+		return generadorDePowerUp;
+	}  
 	
 	public void repintarPanel() { 
 		miJuego.repintarPanel();
@@ -151,40 +178,26 @@ public class Nivel {
 	public LinkedList<ElementoJuego> getElementosJuego(){
 		return elementosDeJuego;
 	}
+	
 	public LinkedList<Movible> getMisMovibles(){
 		return misMovibles;
 	}
+	
 	public LinkedList<Enemigo> getMisEnemigos(){
 		return misEnemigos;
 	}
-	
-	public Bro getBro() {
-		return bro;
+
+	public void setNombre(String nombre) {
+		bro.setNombre(nombre);
+	}
+
+	public void setInformacionABro(InfoJugador miInfo) {
+		bro.setInfoJugador(miInfo);
+		
 	}
 	
-	public int getNumeroDeNivel() {
-		return numeroDeNivel;	
-	}
-	
-	public LinkedList<Movible> getPendientes(){
-		return moviblesPendientes;
-	}
-	
-	public int getPuntaje() {
-		return bro.getPuntaje();
-	}
-	
-	public ModoDeJuego getModoDeJuego() {
-		return miJuego.getModoJuego();
-	}
-	
-	public GeneradorRandomPowerUp getGeneradorRandomPowerUp() {
-		return generadorDePowerUp;
-	}  
-	
-	public void verificarColisiones() {
-        verificarColisionBro();
-        verificarColisionEnemigo();
+	public void darPuntaje(int puntaje) {
+		bro.aumentarPuntaje(puntaje);
 	}
 	
 	public void setModoJuego(ModoDeJuego modo) {
@@ -202,6 +215,11 @@ public class Nivel {
 	public void setNumeroDeNivel(int n) {
 		numeroDeNivel = n;
 		
+	}
+	
+	public void verificarColisiones() {
+        verificarColisionBro();
+        verificarColisionEnemigo();
 	}
 	
 	private void verificarColisionBro() {
@@ -297,20 +315,4 @@ public class Nivel {
 		cantIntangibles++;
 	}
 	
-	public String getNombre() {
-		return bro.getNombre();
-	}
-
-	public void setNombre(String nombre) {
-		bro.setNombre(nombre);
-	}
-
-	public void setInformacionABro(InfoJugador miInfo) {
-		bro.setInfoJugador(miInfo);
-		
-	}
-	
-	public void darPuntaje(int puntaje) {
-		bro.aumentarPuntaje(puntaje);
-	}
 }

@@ -23,33 +23,19 @@ public class SensorBordePlataforma extends Obstaculo {
 	public void visitar(TrollAmarillo b) {
 		b.setChocarConSensor();
 	}
-
 	@Override
 	public void visitar(TrollRojo b) {
 		b.setChocarConSensor();
 	}
-
-	@Override
-	public void visitar(Calabaza b) {	}
-
 	@Override
 	public void visitar(RanaDeFuego b) {
 		b.setChocarConSensor();
 	}
 	@Override
-
-	public void visitar(Fantasma b) {}
-
-
-
+	public void visitar(Calabaza b) {}
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Fantasma b) {}
+	@Override
+	public void visitar(Kamakichi kamakichi) {}
+	public void visitar(Moghera moghera) {}
 }

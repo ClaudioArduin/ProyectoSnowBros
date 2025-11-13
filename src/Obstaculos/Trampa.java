@@ -25,22 +25,13 @@ public class Trampa extends Obstaculo{
 	@Override
 	public void visitar(TrollRojo b) {b.setChoqueConTrampa();}
 	@Override
-	public void visitar(Calabaza b) {}
-	@Override
 	public void visitar(RanaDeFuego b) {b.setChoqueConTrampa();}
 	@Override
 	public void visitar(Fantasma b) {}
-
-
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
-
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
- 
+	public void visitar(Calabaza b) {}
+	@Override
+	public void visitar(Kamakichi kamakichi) {}
+	public void visitar(Moghera moghera) {}
+
 }

@@ -22,7 +22,9 @@ public void eliminarme(){
 	}
 
 	@Override
-	public void visitar(Bro b) {b.setChoqueConParedDestructible(this);}
+	public void visitar(Bro b) {
+		b.setChoqueConParedDestructible(this);
+	}
 	@Override
 	public void visitar(TrollAmarillo b) {
 		b.setChoqueConParedDestructible(this);
@@ -32,23 +34,16 @@ public void eliminarme(){
 		b.setChoqueConParedDestructible(this);
 	}
 	@Override
-	public void visitar(Calabaza b) {}
-	@Override
 	public void visitar(RanaDeFuego b) {
 		b.setChoqueConParedDestructible(this);
 	}
 	@Override
 	public void visitar(Fantasma b) {}
-
-
-	public void visitar(Moghera moghera) {
-		// TODO Auto-generated method stub
-		
-	}
 	@Override
-	public void visitar(Kamakichi kamakichi) {
-		// TODO Auto-generated method stub
-		
-	}
+	public void visitar(Calabaza b) {}
+	@Override
+	public void visitar(Kamakichi kamakichi) {}
+	public void visitar(Moghera moghera) {}
+	
 	
 }
