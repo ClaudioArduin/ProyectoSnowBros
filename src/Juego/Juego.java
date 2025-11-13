@@ -69,13 +69,7 @@ public class Juego implements ControladorJuego{
 		nivelActual.iniciarHilos();
 	}
 	
-	public void registrarObservers() {
-		LinkedList<ElementoJuego> elementosDeJuego; 
-		elementosDeJuego=nivelActual.getElementosJuego();
-		for(ElementoJuego elem:elementosDeJuego) {
-			controladorGrafica.registrarElemento(elem);
-		}
-	}
+	
 	
 	public void registrarElemento(ElementoJuego elem){
 		controladorGrafica.registrarElemento(elem);
