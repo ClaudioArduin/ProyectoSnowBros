@@ -46,7 +46,6 @@ public abstract class ModoDeJuego {
 	
 	public void actualizar(float tiempoTranscurrido, int cantEnemigos, int puntaje) {
         if (!juegoActivo) { return;}
-        System.out.println(cantEnemigos);
         checkearGanar(cantEnemigos, puntaje);
         if (juegoActivo) {
         	this.actualizarTiempo(tiempoTranscurrido);
