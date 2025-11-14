@@ -17,6 +17,10 @@ public class Moghera extends Jefe{
 	public void mover() {
 		estadoActual.mover();
 	}
+	
+	public void darPuntajePorMuerte() {miNivel.darPuntaje(5000);}
+	
+	public void darPuntajePorCongelacion() {miNivel.darPuntaje(1000);}
 
 	@Override
 	public void aceptar(Visitor c) {
@@ -63,6 +67,10 @@ public class Moghera extends Jefe{
 
 	public void setImpactosNieve(int dano) {
 		estadoActual.recibirImpactoDeNieve(dano);
+	}
+	
+	public void setChocarConSensorFinDeMapa() {
+		estadoActual.chocarConSensorFinDeMapa();
 	}
 
 }

@@ -218,7 +218,7 @@ public class Nivel {
 		numeroDeNivel = n;
 		
 	}
-	
+	 
 	public void verificarColisiones() {
         verificarColisionBro();
         verificarColisionEnemigo();
@@ -295,6 +295,16 @@ public class Nivel {
 		}
 	}
 	
+	public void actualizarPanelEstadisticas() {
+		miJuego.setVelocidad(bro.getVelocidad());
+		miJuego.setVida(bro.getVida());
+		miJuego.setDanio(bro.getDanio());
+		miJuego.setPuntaje(bro.getPuntaje());
+	}
+	
+	public void acomodarBro() {
+		bro.restablecerPos();
+	}
 	public void limpiarEnemigos() { 
 		for(Enemigo e : misEnemigos) marcarParaEliminar(e); 
 		cantIntangibles=0;

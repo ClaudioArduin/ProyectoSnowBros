@@ -34,7 +34,7 @@ public class RanaDeFuego extends Disparador{
 	}
 
 	public void setChocarConSensorFinDeMapa(){
-		estadoActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa();
 	}
 
 	public void setChoqueConPared() {
@@ -62,9 +62,9 @@ public class RanaDeFuego extends Disparador{
 	
 	public void setChoqueConTrampa() {estadoActual.recibirGolpeConTrampa();}
 	
-	public void darPuntaje() {
-		miNivel.darPuntaje(150);
-	}
+	public void darPuntajePorMuerte() {miNivel.darPuntaje(150);}
+	
+	public void darPuntajePorCongelacion() {miNivel.darPuntaje(150);}
 	
 	@Override
 	public void aceptar(Visitor c) {

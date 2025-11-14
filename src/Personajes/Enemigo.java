@@ -77,7 +77,7 @@ public abstract class Enemigo extends Personaje{
 
 	public void eliminarme(){
 		miNivel.getGeneradorRandomPowerUp().intentarGenerarPowerUpConEnemigo(x, y);
-		darPuntaje();
+		darPuntajePorMuerte();
 		eliminado = true;
 		miNivel.marcarParaEliminar(this); 
 		miJuego.eliminarme(this);
@@ -90,8 +90,9 @@ public abstract class Enemigo extends Personaje{
 	public int getVelocidadInicial() {
 		return velocidadInicial;
 	}
+	public void darPuntajePorMuerte() {}
 	
-	public void darPuntaje() {}
+	public void darPuntajePorCongelacion() {}
 	
 	public abstract void setImpactosNieve(int dano);
 }

@@ -39,7 +39,7 @@ public class TrollRojo extends Enemigo {
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estadoActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa();
 	}
 	
 	public void setChoqueConPared() {
@@ -58,9 +58,9 @@ public class TrollRojo extends Enemigo {
 		}
 	}
 	
-	public void darPuntaje() {
-		miNivel.darPuntaje(150);
-	}
+	public void darPuntajePorMuerte() {miNivel.darPuntaje(150);}
+	
+	public void darPuntajePorCongelacion() {miNivel.darPuntaje(150);}
 	
 	public void aceptar(Visitor c) {
 		c.visitar(this);

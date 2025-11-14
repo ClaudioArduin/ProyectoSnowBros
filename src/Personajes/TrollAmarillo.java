@@ -29,7 +29,7 @@ public class TrollAmarillo extends Enemigo {
 	}
 	
 	public void setChocarConSensorFinDeMapa(){
-		estadoActual.chocarConSensorFinDeMapa(this);
+		estadoActual.chocarConSensorFinDeMapa();
 	}
 
 	public void setChoqueConPared() {
@@ -52,9 +52,9 @@ public class TrollAmarillo extends Enemigo {
 	public void setChoqueConTrampa() {
 		estadoActual.recibirGolpeConTrampa();
 	}
-	public void darPuntaje() {
-		miNivel.darPuntaje(300);
-	}
+	public void darPuntajePorMuerte() {miNivel.darPuntaje(500);}
+	
+	public void darPuntajePorCongelacion() {miNivel.darPuntaje(300);}
 	
 	public void aceptar(Visitor c) {
 		c.visitar(this);

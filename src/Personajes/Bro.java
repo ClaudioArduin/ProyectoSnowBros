@@ -42,7 +42,7 @@ public class Bro extends Personaje {
         
     }
     public void actualizar(float tiempoTranscurrido) {
-        if (efectoVelocidadActivo) {
+        if (efectoVelocidadActivo) { 
             tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
             if (tiempoRestanteEfectoVelocidad <= 0) {
                 VELOCIDAD_MOV-=velocidadTemporalAgregada;

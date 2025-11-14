@@ -16,6 +16,7 @@ public class Kamakichi extends Jefe{
     
 	@Override
 	public void mover() {
+		System.out.println(miEstilo.getEstadoActual());
 		estadoActual.mover();
 	} 
 	
@@ -27,9 +28,9 @@ public class Kamakichi extends Jefe{
 		estadoActual.chocarConPlataforma();
 	}
 	
-	public void darPuntaje() {
-		miNivel.darPuntaje(5000);
-	}
+	public void darPuntajePorMuerte() {miNivel.darPuntaje(5000);}
+	
+	public void darPuntajePorCongelacion() {miNivel.darPuntaje(1000);}
 
 	public void aceptar(Visitor c) { 
 		c.visitar(this);
