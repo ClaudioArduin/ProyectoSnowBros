@@ -16,7 +16,6 @@ public class Kamakichi extends Jefe{
     
 	@Override
 	public void mover() {
-		System.out.println(miEstilo.getEstadoActual());
 		estadoActual.mover();
 	} 
 	
