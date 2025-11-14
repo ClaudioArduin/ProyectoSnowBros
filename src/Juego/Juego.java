@@ -238,6 +238,10 @@ public class Juego implements ControladorJuego{
 		nivelActual.setNombre(nombre);
 		
 	}
+	
+	public void generarJefe() {
+		nivelActual.generarJefe();
+	}
 
 	public void generarCalabaza() {
 		Random random = new Random();
@@ -266,7 +270,7 @@ public class Juego implements ControladorJuego{
 		miFabrica.crearPlataformaEstatica(0,  500);
 		miFabrica.crearPlataformaEstatica(200, 380);
 		miFabrica.crearPlataformaEstatica(0, 260);
-		miFabrica.crearSensorFinDeMapa(770, 100);
+		miFabrica.crearSensorFinDeMapa(770, 0);
 		miFabrica.crearPared(0, 40);
 		miFabrica.crearPared(767, 40);
 		nivelActual.acomodarBro();

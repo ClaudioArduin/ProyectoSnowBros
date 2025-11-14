@@ -265,7 +265,7 @@ public class Nivel {
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
 		for (Enemigo e : misEnemigos) { 
-	        e.actualizar(tiempoTranscurrido);
+	        e.actualizar(tiempoTranscurrido); 
 	    } 
 		int puntaje = bro.getPuntaje();
 		if(!deboGenerarJefe && enemigosPendientes.isEmpty()) {
@@ -274,7 +274,7 @@ public class Nivel {
 			}
 			tiempoPosNivel+=1;
 		}
-		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()){				
+		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()){	
 				limpiarEnemigos();
 				miJuego.generarKamakichi(350, 550);
 				deboGenerarJefe=false;
@@ -293,6 +293,11 @@ public class Nivel {
 			tiempoHastaCalabaza=-1;
 			cantIntangibles++;
 		}
+	}
+	
+	public void generarJefe() {
+		if(numeroDeNivel==1 ) miJuego.generarKamakichi(350, 550);
+		else miJuego.generarMoghera(500, 400); 
 	}
 	
 	public void actualizarPanelEstadisticas() {

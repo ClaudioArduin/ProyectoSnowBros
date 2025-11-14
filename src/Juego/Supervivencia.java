@@ -16,20 +16,28 @@ public class Supervivencia extends ModoDeJuego {
 	public Supervivencia() {
 		tiempoAcumulado=0;
 		segEntreAparicion=3;
-		random= new Random();
+		random= new Random(); 
 	}
 	
 	public void generarEnemigo() {
 	    generarEnemigoRandom();
 	}
-	public Enemigo generarEnemigoRandom() {
-		int tipo= random.nextInt(3);
-		switch (tipo){
-			case 0: return miFabrica.crearTrollRojo(100, 200);
-			case 1: return miFabrica.crearTrollAmarillo(500, 300);
-			case 2: return miFabrica.crearRanaDeFuego(400, 100);
-			default: return miFabrica.crearTrollRojo(100, 200);
-		}
+	public Enemigo generarEnemigoRandom(){
+		 int prob = random.nextInt(100); 
+		    if (prob < 15) {
+		        int tipoJefe = random.nextInt(2);
+		        switch (tipoJefe) {
+		            case 0: return miFabrica.crearMoghera(500, 400);
+		            case 1: return miFabrica.crearKamakichi(350, 550);
+		        }
+		    }
+		    int tipo = random.nextInt(3);
+		    switch (tipo) {
+		        case 0: return miFabrica.crearTrollRojo(100, 200);
+		        case 1: return miFabrica.crearTrollAmarillo(500, 300);
+		        case 2: return miFabrica.crearRanaDeFuego(400, 100);
+		        default: return miFabrica.crearTrollRojo(100, 200);
+		    }
 	}
 	
 	@Override

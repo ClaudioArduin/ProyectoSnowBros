@@ -18,9 +18,9 @@ public class Moghera extends Jefe{
 		estadoActual.mover();
 	}
 	
-	public void darPuntajePorMuerte() {miNivel.darPuntaje(5000);}
+	public void darPuntajePorMuerte() {System.out.println("hola"); miNivel.darPuntaje(5000);}
 	
-	public void darPuntajePorCongelacion() {miNivel.darPuntaje(1000);}
+	public void darPuntajePorCongelacion() {System.out.println("hola"); miNivel.darPuntaje(1000);}
 
 	@Override
 	public void aceptar(Visitor c) {

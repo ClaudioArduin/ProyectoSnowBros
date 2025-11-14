@@ -10,6 +10,7 @@ import Personajes.Enemigo;
 public class Contrareloj extends ModoDeJuego{
 	  
 	private float tiempoRestante = 30f;
+	protected boolean yaGenere = false;
 	
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
@@ -20,6 +21,11 @@ public class Contrareloj extends ModoDeJuego{
 
 	public void actualizarTiempo(float tiempoTranscurrido) {
         tiempoRestante -= tiempoTranscurrido;
+
+        if(tiempoRestante<15 && !yaGenere) {
+        	miJuego.generarJefe();
+        	yaGenere= true;
+        }
         if (tiempoRestante <= 0) { 
         	perder();
         }
