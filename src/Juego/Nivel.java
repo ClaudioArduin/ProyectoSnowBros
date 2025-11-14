@@ -24,6 +24,7 @@ public class Nivel {
 	protected int numeroDeNivel;
 	protected int cantIntangibles;
 	protected int tiempoHastaCalabaza;
+	protected int tiempoPosNivel;
 	protected GeneradorRandomPowerUp generadorDePowerUp;
 	protected boolean deboGenerarJefe;
 	
@@ -40,6 +41,7 @@ public class Nivel {
 		elementosPendientes = new LinkedList<>();
 		hiloBro = new HiloParaBro();
 		tiempoHastaCalabaza=1000;
+		tiempoPosNivel=0;
 		cantIntangibles=0;
 		deboGenerarJefe=deboGenerar;
 		generadorDePowerUp= new GeneradorRandomPowerUp(miJuego, this, miJuego.getFabrica());
@@ -259,6 +261,7 @@ public class Nivel {
 	}
 	
 	public void actualizar(float tiempoTranscurrido) {
+		
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
 		for (Enemigo e : misEnemigos) { 
@@ -266,12 +269,15 @@ public class Nivel {
 	    } 
 		int puntaje = bro.getPuntaje();
 		if(!deboGenerarJefe && enemigosPendientes.isEmpty()) {
-			getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
+			if(tiempoPosNivel>=300){
+				getModoDeJuego().actualizar(tiempoTranscurrido, misEnemigos.size()-cantIntangibles, puntaje);
+			}
+			tiempoPosNivel+=1;
 		}
-		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()){
-			limpiarEnemigos();
-			miJuego.generarKamakichi(350, 550);
-			deboGenerarJefe=false;
+		else if(numeroDeNivel==1 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()){				
+				limpiarEnemigos();
+				miJuego.generarKamakichi(350, 550);
+				deboGenerarJefe=false;
 		}
 		else if(numeroDeNivel==2 && misEnemigos.size()-cantIntangibles==0 && enemigosPendientes.isEmpty() && paraEliminar.isEmpty()) {
 			limpiarListas();
