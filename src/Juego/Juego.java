@@ -67,6 +67,7 @@ public class Juego implements ControladorJuego{
 		nivelActual.setModoJuego(modoActual);
 		modoActual.activarJuego();
 		nivelActual.iniciarHilos();
+		nivelActual.actualizarPanelEstadisticas();
 	}
 	
 	
@@ -171,6 +172,7 @@ public class Juego implements ControladorJuego{
 	            if (nivelActual.getNumeroDeNivel() == 1) {
 	                generarNivelDos();
 	                modoActual.reiniciarTiempo();
+	                
 	            } else { 
 	                boolean mostrar = modoActual.agregarAlRanking(getNombre(), getPuntaje());
 	                controladorGrafica.mostrarPanelGanar(mostrar); 
@@ -260,6 +262,7 @@ public class Juego implements ControladorJuego{
 		miFabrica.crearPlataformaEstatica(0,  500);
 		miFabrica.crearPlataformaEstatica(200, 380);
 		miFabrica.crearPlataformaEstatica(0, 260);
+		miFabrica.crearSensorFinDeMapa(770, 100);
 		miFabrica.crearPared(0, 40);
 		miFabrica.crearPared(767, 40);
 		}

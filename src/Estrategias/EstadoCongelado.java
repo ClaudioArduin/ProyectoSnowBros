@@ -7,7 +7,7 @@ public class EstadoCongelado extends EstadoBasico {
 	
 	public EstadoCongelado(Enemigo e) {
 		enemigo=e;
-		e.darPuntaje();
+		e.darPuntajePorCongelacion();
 		enemigo.setEstadoVisual(3);
 	}
 

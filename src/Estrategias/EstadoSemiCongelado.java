@@ -17,14 +17,10 @@ public class EstadoSemiCongelado extends EstadoBasico {
 	}
     
     public void mover() {
-        if(impactosRecibidos==1){ 
+        if(impactosRecibidos<MAX_IMPACTOS){ 
             enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
-        }if(impactosRecibidos==2){
-            enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION);
-            if(impactosRecibidos==3){
-                enemigo.setEstadoVisual(PRIMER_ESTADO_CONGELACION); 
-            }
-        }else if(impactosRecibidos>=MAX_IMPACTOS){
+        }
+        else {
         	enemigo.setEstadoVisual(BOLA_DE_NIEVE_ENEMIGO);
             enemigo.setEstado(new EstadoCongelado(enemigo));
         }
@@ -33,7 +29,6 @@ public class EstadoSemiCongelado extends EstadoBasico {
         	enemigo.setEstado(enemigo.getEstadoOriginal());
             enemigo.setCongelado(false);
             enemigo.mover();
-            
         }
     }
 
