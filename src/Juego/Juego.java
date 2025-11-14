@@ -52,6 +52,7 @@ public class Juego implements ControladorJuego{
 		modoActual.setRankings();
 		modoActual.setFabrica(this.miFabrica); 
 		modoActual.setNivel(this.nivelActual);
+		controladorGrafica.setNumeroNivel(1);
 	}
 
 	public void generarNivelDos() {
@@ -67,6 +68,7 @@ public class Juego implements ControladorJuego{
 		nivelActual.setModoJuego(modoActual);
 		modoActual.activarJuego();
 		nivelActual.iniciarHilos();
+		controladorGrafica.setNumeroNivel(2);
 		nivelActual.actualizarPanelEstadisticas();
 	}
 	

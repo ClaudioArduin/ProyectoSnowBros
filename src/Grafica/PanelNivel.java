@@ -27,6 +27,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected JPanel panelInfo;
 	protected boolean primerCiclo=true;
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8, dano=1;
+	protected int numeroNivel;
 	protected LinkedList<ElementoJuego> elementosADibujar;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
@@ -48,7 +49,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
 		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje);
-		labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad);
+		labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
 		labelVida.setFont(pixelFont);
 		labelDanio.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
@@ -94,6 +95,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		actualizarPanelInfo();
 	}
 	
+	public void setNumeroNivel(int n) {
+		numeroNivel = n;
+		actualizarPanelInfo();
+	}
+	
 	public void setVelocidad(int v) {
 		velocidad= v;
 		actualizarPanelInfo();
@@ -111,10 +117,9 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	public void actualizarPanelInfo() {
         String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje); 
         labelVida.setText(nuevoTexto);
-        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad);
+        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
         labelDanio.setText(nuevoTexto);
 	}
-	
 	
 	
 	public void eliminarme(ElementoJuego elemento) {

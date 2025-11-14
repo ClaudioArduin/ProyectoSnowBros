@@ -337,5 +337,10 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public void desactivarJefes() {
 		miControladorJuego.desactivarJefes();
 	}
+
+	@Override
+	public void setNumeroNivel(int i) {
+		panelNivel.setNumeroNivel(i);
+	}
 	
 }
