@@ -273,6 +273,7 @@ public class Juego implements ControladorJuego{
 		miFabrica.crearPlataformaEstatica(200, 380);
 		miFabrica.crearPlataformaEstatica(0, 260);
 		miFabrica.crearSensorFinDeMapa(770, 0);
+		miFabrica.crearSensorFinDeMapa(0, 0);
 		miFabrica.crearPared(0, 40);
 		miFabrica.crearPared(767, 40);
 		nivelActual.acomodarBro();

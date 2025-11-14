@@ -185,7 +185,7 @@ public class FabricaElementosJuego {
 	}
 	
 	public SensorFinDeMapa crearSensorFinDeMapa(int x, int y) {
-		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 450, 10, fabricaDeRoperos.crearRoperoPared());
+		SensorFinDeMapa nuevoSensor = new SensorFinDeMapa(x, y, 450, 30, fabricaDeRoperos.crearRoperoPared());
 		nuevoSensor.setNivel(miNivel);
 		nuevoSensor.setJuego(miJuego);
 		miNivel.agregarElemento(nuevoSensor);

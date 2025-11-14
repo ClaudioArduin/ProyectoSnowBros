@@ -29,10 +29,8 @@ public class EstadoAvalancha extends EstadoBasico {
     
     
     public void recibirGolpePared() {
-    	if(enemigo.getY()>=555) {
-    		enemigo.eliminarme();
-    	}
-    	else direccion=direccion*-1;
+    	enemigo.cambiarDireccion();
+    	direccion=direccion*-1;
     }
 
     public void chocarConSensorFinDeMapa(){

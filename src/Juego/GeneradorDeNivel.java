@@ -84,7 +84,10 @@ public class GeneradorDeNivel {
                 case "PARED_DESTRUCTIBLE": 
                 	fabricaDeElementos.crearParedDestructible(x, y);;
                 	break;
-
+                case "SENSOR_FIN_MAPA": 
+                	fabricaDeElementos.crearSensorFinDeMapa(x, y);
+                	break;
+                	
                 case "SENSOR_BORDE_PLATAFORMA": 
                 	fabricaDeElementos.crearSensorBordePlataforma(x, y);
                 	break;
