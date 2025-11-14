@@ -25,8 +25,7 @@ public class Moghera extends Jefe{
 
 	@Override
 	public void visitar(Bro b) {
-		b.disminuirVida();
-		miJuego.setVida(b.getVida());
+		estadoActual.recibirColisionConBro(b);
 	}
 
 	@Override

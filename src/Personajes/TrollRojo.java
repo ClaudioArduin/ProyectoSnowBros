@@ -30,7 +30,6 @@ public class TrollRojo extends Enemigo {
 			estadoActual=estadoOriginal;
 		}
   		estadoActual.mover();
-  		System.out.println(this.getY());
 	}
 	
 	public void setEstadoVisual(int estadoVisual){miEstilo.setEstadoActual(estadoVisual);}

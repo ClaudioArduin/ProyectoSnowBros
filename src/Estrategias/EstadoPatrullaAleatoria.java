@@ -64,7 +64,6 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
         }
     }
 	
-
 	private void decidirSiguienteAccion() {
         if (random.nextBoolean()) { 
             enemigo.disparar();
@@ -94,9 +93,6 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	@Override
 	public void recibirColisionConBro(Bro bro) {
 		bro.disminuirVida();
-		bro.setX(0);
-		bro.setY(0);
-		
 	}
 
 	@Override
@@ -115,10 +111,8 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 		//System.out.println("llegue"+vida);
 		vida-=danio;
 		if(vida <=0) {
-			//System.out.println("entre");
 			enemigo.setEstadoVisual(3);
 			enemigo.setEstado(new EstadoCongelado(enemigo));
-			//System.out.println("sali");
 		}
 	}
 }

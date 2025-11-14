@@ -14,8 +14,10 @@ public abstract class Jefe extends Enemigo{
 	
 	public abstract void disparar();
 	
-	public void disminuirVida() {vida--;} 
+	public void disminuirVida() {vida--;}  
 	
 	public int getVida() {return vida;}
-	
+	public EstadoBasico getEstadoActual(){
+		return estadoActual;
+	}
 }
