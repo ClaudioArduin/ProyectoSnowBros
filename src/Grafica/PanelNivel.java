@@ -22,11 +22,11 @@ import Juego.ElementoLogico;
 
 public class PanelNivel extends PanelVista implements java.awt.event.KeyListener { 
 
-	protected JLabel labelVida;
+	protected JLabel labelVida, labelDanio;
 	protected Image imagenFondoNivel;
 	protected JPanel panelInfo;
 	protected boolean primerCiclo=true;
-	protected int vidas = 3, puntaje = 0000000000, velocidad = 8;
+	protected int vidas = 3, puntaje = 0000000000, velocidad = 8, dano=1;
 	protected LinkedList<ElementoJuego> elementosADibujar;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
@@ -47,10 +47,16 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		panelInfo.setBackground(Color.black);
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
-		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
+		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje);
+		labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad);
 		labelVida.setFont(pixelFont);
+		labelDanio.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
+		labelDanio.setForeground(Color.WHITE);
+		labelVida.setPreferredSize(new Dimension(800, 25));
+		labelDanio.setPreferredSize(new Dimension(800,25));
 		panelInfo.add(labelVida);
+		panelInfo.add(labelDanio);
 		this.add(panelInfo, BorderLayout.NORTH);
 	}
 	
@@ -93,14 +99,20 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		actualizarPanelInfo();
 	}
 	
+	public void setDanio(int d) {
+		dano=d;
+		actualizarPanelInfo();
+	}
+	
 	public ControladorJuego getControladorJuego() {
 		return controladorVistas.getControlador();
 	}
 	
 	public void actualizarPanelInfo() {
-        String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje+"       Velocidad        "+velocidad);
-        
+        String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje); 
         labelVida.setText(nuevoTexto);
+        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad);
+        labelDanio.setText(nuevoTexto);
 	}
 	
 	

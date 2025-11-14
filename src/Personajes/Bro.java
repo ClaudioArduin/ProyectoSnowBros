@@ -58,6 +58,7 @@ public class Bro extends Personaje {
             
             if (tiempoRestanteEfectoDanio <= 0) {
                 disminuirDanio(danioTemporalAgregado);
+                miJuego.setDanio(1);
                 efectoDanioActivo = false;
                 danioTemporalAgregado = 0;
             }
