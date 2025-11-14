@@ -20,6 +20,7 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	public EstadoPatrullaAleatoria(Jefe d, int vida) {
 		enemigo=d;
 		this.vida=vida;
+		enemigo.setEstadoVisual(0);
 	}
 
 	@Override
@@ -108,10 +109,8 @@ public class EstadoPatrullaAleatoria extends EstadoBasico{
 	}
 	
 	public void recibirImpactoDeNieve(int danio) {
-		//System.out.println("llegue"+vida);
 		vida-=danio;
 		if(vida <=0) {
-			enemigo.setEstadoVisual(3);
 			enemigo.setEstado(new EstadoCongelado(enemigo));
 		}
 	}

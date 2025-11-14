@@ -49,6 +49,8 @@ public abstract class ModoDeJuego {
         	this.actualizarTiempo(tiempoTranscurrido);
         }
 	}
+	
+	public void reiniciarTiempo() {}
 	public abstract boolean agregarAlRanking(String nombre, int puntaje);
 	
 	public abstract Ranking obtenerRanking();

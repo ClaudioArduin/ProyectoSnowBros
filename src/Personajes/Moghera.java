@@ -41,7 +41,7 @@ public class Moghera extends Jefe{
 
 	@Override
 	public void setEstadoVisual(int i) {
-		
+		miEstilo.setEstadoActual(i);
 	}
 
 	public void visitar(Moghera moghera) {

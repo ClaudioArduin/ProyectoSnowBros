@@ -1,6 +1,7 @@
 package Estrategias;
 
 import Obstaculos.Escalera;
+import Obstaculos.ParedDestructible;
 import Personajes.Bro;
 import Personajes.Disparador;
 
@@ -61,6 +62,10 @@ public class EstadoDisparando extends EstadoBasico {
     public void recibirGolpePared() {
         enemigo.cambiarDireccion();
     }
+    
+	public void recibirGolpeParedDestructible(ParedDestructible pared) {
+		enemigo.cambiarDireccion();
+	}
 
 
     public void chocarConEscalera(Escalera escalera){

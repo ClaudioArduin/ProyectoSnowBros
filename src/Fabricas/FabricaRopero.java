@@ -377,6 +377,7 @@ public class FabricaRopero {
 		retornar.put(0, rutaCarpeta+"/Jefes/Moghera.png");
 		retornar.put(1, rutaCarpeta+"/Jefes/Moghera.png");
 		retornar.put(2, rutaCarpeta+"/Jefes/Moghera.png");
+		retornar.put(6, rutaCarpeta+"/Jefes/Moghera.png");
 		retornar.put(3, rutaCarpeta+"/BolaNieve/bola_nieve_1.png");
 		//llenar el mapeo
 		for(Map.Entry<Integer, String> entry : retornar.entrySet()) {

@@ -122,7 +122,7 @@ public class FabricaElementosJuego {
 	}
 	
 	public PlataformaQuebradiza crearPlataformaQuebradiza(int x, int y) {
-		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 1, 220, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
+		PlataformaQuebradiza nuevaQuebradiza = new PlataformaQuebradiza(x, y, 220, 1, fabricaDeRoperos.crearRoperoPlataformaQuebradiza());
 		nuevaQuebradiza.setNivel(miNivel);
 		nuevaQuebradiza.setJuego(miJuego);
 		miNivel.agregarElemento(nuevaQuebradiza);

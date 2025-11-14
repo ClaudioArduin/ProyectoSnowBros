@@ -13,7 +13,7 @@ public class Contrareloj extends ModoDeJuego{
 	
 	@Override
 	public void checkearGanar(int cantEnemigos, int puntaje) {
-		if (cantEnemigos==0 && tiempoRestante<29 && tiempoRestante>0 && miNivel.getNumeroDeNivel() ==1 ){
+		if (cantEnemigos==0 && tiempoRestante<29 && tiempoRestante>0){
 			ganar();
 		}
 	}
@@ -48,6 +48,10 @@ public class Contrareloj extends ModoDeJuego{
 			e.printStackTrace();
 		}
 		return rankingContrareloj;
+	}
+	
+	public void reiniciarTiempo() {
+		tiempoRestante = 30f;
 	}
 	
 	
