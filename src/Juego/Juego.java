@@ -269,6 +269,7 @@ public class Juego implements ControladorJuego{
 		miFabrica.crearSensorFinDeMapa(770, 100);
 		miFabrica.crearPared(0, 40);
 		miFabrica.crearPared(767, 40);
+		nivelActual.acomodarBro();
 		}
 
 	@Override
