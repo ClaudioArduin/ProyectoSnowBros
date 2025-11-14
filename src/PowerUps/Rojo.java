@@ -24,6 +24,7 @@ public class Rojo extends PowerUp{
 	        b.aplicarEfectoDanioTemporal(tiempoEfecto);
 	        b.aumentarPuntaje(this.getPuntaje());
 	        miJuego.setPuntaje(b.getPuntaje());
+	        miJuego.setDanio(2);
 	        miNivel.marcarParaEliminar(this);
 	        miJuego.eliminarme(this);
 	}

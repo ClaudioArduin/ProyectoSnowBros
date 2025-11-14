@@ -20,6 +20,7 @@ public interface ControladorGrafica {
 	public void setVida(int v);
 	public void setPuntaje(int p);
 	public void setVelocidad(int v);
+	public void setDanio(int d);
 	public ModoDeJuego getModoJuego();
 	public void repintarPanel();
 	

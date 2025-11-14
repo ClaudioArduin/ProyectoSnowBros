@@ -156,6 +156,10 @@ public class Juego implements ControladorJuego{
 		controladorGrafica.setVelocidad(v);
 	}
 	
+	public void setDanio(int d) {
+		controladorGrafica.setDanio(d);
+	}
+	
 	public void eliminarme(ElementoJuego elemento) {
 		controladorGrafica.eliminarme(elemento);
 	}
