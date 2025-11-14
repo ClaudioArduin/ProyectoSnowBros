@@ -23,5 +23,6 @@ public interface ControladorGrafica {
 	public void setDanio(int d);
 	public ModoDeJuego getModoJuego();
 	public void repintarPanel();
+	public void setNumeroNivel(int i);
 	
 }

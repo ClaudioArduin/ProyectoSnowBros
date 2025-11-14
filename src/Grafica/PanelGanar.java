@@ -24,7 +24,7 @@ public class PanelGanar extends PanelVista{
 		imagenFondo = new JLabel(new ImageIcon(getClass().getResource("/Recursos/fondoGanar.png")));
 		imagenFondo.setBounds(0, 0, 800, 700);
 
-		this.add(imagenFondo);	
+	
 		
 		botonVolver= new JButton();
 		botonVolver.setBounds(280, 535, 300, 30);
@@ -45,9 +45,12 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setContentAreaFilled(false);
 		
 		this.add(botonVerPuntajes);
+		
 		repaint();
 		this.setSonido("ganar.wav");
+		this.add(imagenFondo);	
 	}
+	
 	
 	
 	private class OyenteBotonVolver implements ActionListener{
