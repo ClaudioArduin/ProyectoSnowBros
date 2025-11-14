@@ -45,9 +45,7 @@ public class PanelGanar extends PanelVista{
 		botonVolver.setContentAreaFilled(false);
 		
 		this.add(botonVerPuntajes);
-		
-		
-		
+		repaint();
 		this.setSonido("ganar.wav");
 	}
 	
@@ -64,15 +62,17 @@ public class PanelGanar extends PanelVista{
 		public void actionPerformed(ActionEvent e) {
 			controladorVistas.limpiarPanelNivel(); 
 	        controladorVistas.mostrarPanelPuntaje();
-		}
-		
+		}	
 	}
+	
 	public void setModoDeJuego(ModoDeJuego modoJuego) {
-		modoDeJuego = modoJuego;
-		
+		modoDeJuego = modoJuego;	
 	}
+	
 	public void mostrarVerPuntajes(boolean b) {
 		mostrarVerPuntajes = b;
 		botonVerPuntajes.setVisible(mostrarVerPuntajes);
+		repaint();
+		
 	}
 }
