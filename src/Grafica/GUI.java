@@ -342,5 +342,10 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	public void setNumeroNivel(int i) {
 		panelNivel.setNumeroNivel(i);
 	}
+
+	@Override
+	public void actualizarTiempo() {
+		panelNivel.actualizarTiempo();
+	}
 	
 }

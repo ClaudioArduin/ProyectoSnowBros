@@ -284,4 +284,8 @@ public class Juego implements ControladorJuego{
 		nivelActual.setdeboGenerarJefe(false);
 		deboGenerarJefe = false;
 	}
+
+	public void actualizarTiempo() {
+		controladorGrafica.actualizarTiempo();
+	}
 }

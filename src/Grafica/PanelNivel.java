@@ -26,7 +26,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected Image imagenFondoNivel;
 	protected JPanel panelInfo;
 	protected boolean primerCiclo=true;
-	protected int vidas = 3, puntaje = 0000000000, velocidad = 8, dano=1;
+	protected int vidas = 3, puntaje = 0000000000, velocidad = 8, dano=1, minutos, segundos, contador;
 	protected int numeroNivel;
 	protected LinkedList<ElementoJuego> elementosADibujar;
 	
@@ -44,11 +44,11 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	
 	private void configurarPanelInfo(){
 		panelInfo = new JPanel();
-		Font pixelFont = FontLoader.loadPixelFont(36f);
+		Font pixelFont = FontLoader.loadPixelFont(32f);
 		panelInfo.setBackground(Color.black);
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
-		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje);
+		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"     tiempo   "+minutos+"   "+segundos);
 		labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
 		labelVida.setFont(pixelFont);
 		labelDanio.setFont(pixelFont);
@@ -115,7 +115,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	public void actualizarPanelInfo() {
-        String nuevoTexto = ("Vidas        "+vidas+"       Puntaje        "+puntaje); 
+        String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"               minutos      "+minutos+"     segundos      "+segundos); 
         labelVida.setText(nuevoTexto);
         nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
         labelDanio.setText(nuevoTexto);
@@ -181,5 +181,20 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 			elementosADibujar.clear();
 		}
 		primerCiclo=true;
+	}
+
+	public void actualizarTiempo() {
+		contador++;
+		if(contador==30) {
+			contador=0;
+			segundos++;
+			actualizarPanelInfo();
+		}
+		if(segundos==60) {
+			minutos++;
+			segundos=0;
+			actualizarPanelInfo();
+		}
+		
 	}
 }
