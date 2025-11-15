@@ -16,7 +16,8 @@ public class ParedDestructible extends Obstaculo{
 	public ParedDestructible(int x, int y, int ancho, int alto, Ropero roperoParaParedDestructible) {
 		super(x, y, alto, ancho, roperoParaParedDestructible);
 	}
-public void eliminarme(){
+	public void eliminarme(){
+		miNivel.darPuntaje(150);
 		miNivel.marcarParaEliminar(this);  
 		miJuego.eliminarme(this);
 	}

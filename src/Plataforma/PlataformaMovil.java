@@ -18,11 +18,13 @@ public class PlataformaMovil extends Plataforma implements Movible {
     private int direccion = 1;     // 1 = derecha, -1 = izquierda
     private int limiteIzquierdo;   // coordenada mínima X
     private int limiteDerecho;     // coordenada máxima X
+    protected int puntaje;
 
     public PlataformaMovil(int x, int y, int ancho, int alto, Ropero ropero, int limiteIzq, int limiteDer) {
         super(x, y, alto, ancho, ropero);
         this.limiteIzquierdo = limiteIzq;
         this.limiteDerecho = limiteDer;
+        puntaje = 200;
     }
 
     public void mover() {
@@ -45,6 +47,10 @@ public class PlataformaMovil extends Plataforma implements Movible {
         if (b.getVelocidadY() >= 0) {
             b.setEnSuelo(true);
             b.setX(b.getX() + direccion * velocidad);
+            if(!b.getEnSueloEspecial()) {
+            	b.aumentarPuntaje(puntaje);
+            	b.setEnSueloEspecial(true);
+            }
         }
     }
 
