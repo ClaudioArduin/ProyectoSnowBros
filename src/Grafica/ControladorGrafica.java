@@ -1,7 +1,6 @@
 package Grafica;
 
 import Juego.ElementoJuego;
-import Juego.ElementoLogico;
 import Juego.ModoDeJuego;
 
 public interface ControladorGrafica {
@@ -25,5 +24,6 @@ public interface ControladorGrafica {
 	public void repintarPanel();
 	public void setNumeroNivel(int i);
 	public void actualizarTiempo();
+	public void setContrareloj();
 	
 }

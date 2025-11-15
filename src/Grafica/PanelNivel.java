@@ -29,6 +29,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	protected int vidas = 3, puntaje = 0000000000, velocidad = 8, dano=1, minutos, segundos, contador;
 	protected int numeroNivel;
 	protected LinkedList<ElementoJuego> elementosADibujar;
+	protected boolean contrareloj=false;
 	
 	public PanelNivel(ControladorVistas controladorVistas) { 
 		super(controladorVistas); 
@@ -48,8 +49,16 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		panelInfo.setBackground(Color.black);
 		panelInfo.setPreferredSize(new Dimension(800, 50));
 		panelInfo.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 0));
-		labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"     tiempo   "+minutos+"   "+segundos);
-		labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+		if(!contrareloj) {
+			labelVida = new JLabel("Vidas        "+vidas+"       Puntaje        "+puntaje+"     tiempo   "+minutos+"   "+segundos);
+			labelDanio = new JLabel("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+		}
+		else {
+			String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"               minutos      "+minutos+"     segundos      "+segundos); 
+	        labelVida.setText(nuevoTexto);
+	        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+	        labelDanio.setText(nuevoTexto);
+		}
 		labelVida.setFont(pixelFont);
 		labelDanio.setFont(pixelFont);
 		labelVida.setForeground(Color.white);
@@ -115,10 +124,18 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 	
 	public void actualizarPanelInfo() {
-        String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"               minutos      "+minutos+"     segundos      "+segundos); 
-        labelVida.setText(nuevoTexto);
-        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
-        labelDanio.setText(nuevoTexto);
+		if(!contrareloj) {
+			String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"               minutos      "+minutos+"     segundos      "+segundos); 
+	        labelVida.setText(nuevoTexto);
+	        nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+	        labelDanio.setText(nuevoTexto);
+		}
+		else {
+			String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"     segundos      "+segundos);
+			 labelVida.setText(nuevoTexto);
+			 nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+			 labelDanio.setText(nuevoTexto);
+		}
 	}
 	
 	
@@ -184,17 +201,48 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 	}
 
 	public void actualizarTiempo() {
+		if(!contrareloj) {
+			contador++;
+			if(contador==30) {
+				contador=0;
+				segundos++;
+				actualizarPanelInfo();
+			}
+			if(segundos==60) {
+				minutos++;
+				segundos=0;
+				actualizarPanelInfo();
+			}
+		}
+		else {
+			contador++;
+			if(contador==30) {
+				contador=0;
+				segundos--;
+				actualizarPanelInfo();
+			}
+		}
+		
+		
+	}
+
+	public void restarTiempo() {
 		contador++;
 		if(contador==30) {
 			contador=0;
-			segundos++;
+			segundos--;
 			actualizarPanelInfo();
 		}
-		if(segundos==60) {
-			minutos++;
-			segundos=0;
-			actualizarPanelInfo();
-		}
-		
+	}
+	public void actualizarPanelContrareloj() {
+		String nuevoTexto = ("Vidas      "+vidas+"     Puntaje      "+puntaje+"     segundos      "+segundos);
+		 labelVida.setText(nuevoTexto);
+		 nuevoTexto = ("dano            "+dano+"        Velocidad        "+velocidad+"        Nivel       "+numeroNivel);
+		 labelDanio.setText(nuevoTexto);
+	}
+
+	public void setContrareloj() {
+		contrareloj=true;
+		segundos=60;
 	}
 }

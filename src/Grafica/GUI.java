@@ -10,8 +10,6 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import Juego.ElementoJuego;
-import Juego.ElementoLogico;
-import Juego.Juego;
 import Juego.ModoDeJuego;
 import Juego.Ranking;
 
@@ -346,6 +344,11 @@ public class GUI implements ControladorGrafica, ControladorVistas{
 	@Override
 	public void actualizarTiempo() {
 		panelNivel.actualizarTiempo();
+	}
+
+	@Override
+	public void setContrareloj() {
+		panelNivel.setContrareloj();
 	}
 	
 }

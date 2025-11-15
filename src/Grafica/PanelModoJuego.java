@@ -78,6 +78,7 @@ public class PanelModoJuego extends PanelVista{
 				controladorVistas.setModoJuego(modo);
 				controladorVistas.iniciarJuego();
 				controladorVistas.desactivarJefes();
+				controladorVistas.setContrareloj();
 			}
 	}
 	

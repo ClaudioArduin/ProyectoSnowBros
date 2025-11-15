@@ -70,6 +70,7 @@ public class Juego implements ControladorJuego{
 		nivelActual.iniciarHilos();
 		controladorGrafica.setNumeroNivel(2);
 		nivelActual.actualizarPanelEstadisticas();
+		controladorGrafica.setContrareloj();
 	}
 	
 	

@@ -18,5 +18,6 @@ public interface ControladorVistas {
 	void mostrarPanelGanar(boolean b);
 	public void limpiarPanelNivel();
 	public void desactivarJefes();
+	public void setContrareloj();
 	
 }
