@@ -261,7 +261,7 @@ public class Nivel {
 	}
 	
 	public void actualizar(float tiempoTranscurrido) {
-		
+		miJuego.actualizarTiempo();
 		bro.actualizar(tiempoTranscurrido);
 		tiempoHastaCalabaza-=tiempoTranscurrido;
 		for (Enemigo e : misEnemigos) { 

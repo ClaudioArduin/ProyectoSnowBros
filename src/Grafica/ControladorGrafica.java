@@ -24,5 +24,6 @@ public interface ControladorGrafica {
 	public ModoDeJuego getModoJuego();
 	public void repintarPanel();
 	public void setNumeroNivel(int i);
+	public void actualizarTiempo();
 	
 }
