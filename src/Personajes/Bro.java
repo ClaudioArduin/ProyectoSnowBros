@@ -27,7 +27,7 @@ public class Bro extends Personaje {
     protected int danioTemporalAgregado;
     protected Sonido sonidoSalto;
     protected boolean estaEnEscalera;
-    protected boolean enPlataformaResbaladiza;
+    protected boolean enPlataformaEspecial;
     
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -37,7 +37,7 @@ public class Bro extends Personaje {
         tiempoRestanteEfectoVelocidad=0;
         velocidadTemporalAgregada=0;
         velocidadOriginal=VELOCIDAD_MOV;
-        enPlataformaResbaladiza = false;
+        enPlataformaEspecial = false;
         sonidoSalto = new Sonido("saltoBro.wav"); 
         
     }
@@ -116,6 +116,11 @@ public class Bro extends Personaje {
     	y  = 100;
     }
     
+    public void restablecerVelocidad() {
+    	VELOCIDAD_MOV = velocidadOriginal;
+    	miJuego.setVelocidad(VELOCIDAD_MOV);
+    }
+    
     public void setInfoJugador(InfoJugador info) {miInformacion = info;}
     
     public void aumentarDanio() {danio++;}
@@ -133,8 +138,8 @@ public class Bro extends Personaje {
     	miJuego.setVelocidad(velocidad);
     }
     
-    public void setEnSueloResbaladizo(boolean b) {
-    	enPlataformaResbaladiza = b;
+    public void setEnSueloEspecial(boolean b) {
+    	enPlataformaEspecial = b;
     }
     
     public void setChoqueConEscalera(boolean b) {estaEnEscalera=b;}
@@ -161,7 +166,7 @@ public class Bro extends Personaje {
 
 	public int getDireccion() {return ultimaDireccion;}
 	
-	public boolean getEnSueloResbaladizo() {return enPlataformaResbaladiza;}
+	public boolean getEnSueloEspecial() {return enPlataformaEspecial;}
 	
 	public String getNombre() {return miInformacion.getNombre();}
 	
