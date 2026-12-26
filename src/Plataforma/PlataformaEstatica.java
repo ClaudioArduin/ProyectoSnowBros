@@ -18,7 +18,7 @@ public class PlataformaEstatica  extends Plataforma  {
 	}
 
 	public void visitar(Bro b) {
-		if(b.getVelocidadY()>=0) {
+		if(b.aterrizar(this)) {
 			b.setEnSuelo(true);
 			if(b.getEnSueloEspecial()) {
 				b.restablecerVelocidad();

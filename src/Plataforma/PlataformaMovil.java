@@ -44,7 +44,7 @@ public class PlataformaMovil extends Plataforma implements Movible {
 
     @Override
     public void visitar(Bro b) {
-        if (b.getVelocidadY() >= 0) {
+        if (b.aterrizar(this)) {
             b.setEnSuelo(true);
             b.setX(b.getX() + direccion * velocidad);
             if(!b.getEnSueloEspecial()) {

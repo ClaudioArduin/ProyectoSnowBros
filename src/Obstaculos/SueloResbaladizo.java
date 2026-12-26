@@ -22,7 +22,7 @@ public class SueloResbaladizo extends Obstaculo{
 	        b.setEnSueloEspecial(true);
 	        b.setVelocidad(b.getVelocidad()/2);
 	    }
-	    if (b.getVelocidadY() >= 0)
+	    if (b.aterrizar(this))
 	        b.setEnSuelo(true);
 	}
 	@Override

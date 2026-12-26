@@ -24,7 +24,7 @@ public class ParedDestructible extends Obstaculo{
 
 	@Override
 	public void visitar(Bro b) {
-		b.setChoqueConParedDestructible(this);
+		b.setChoqueConPared(this);
 	}
 	@Override
 	public void visitar(TrollAmarillo b) {

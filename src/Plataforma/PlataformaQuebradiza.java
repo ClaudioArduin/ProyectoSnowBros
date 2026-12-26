@@ -19,7 +19,7 @@ public class PlataformaQuebradiza extends Plataforma {
 
 	@Override
 	public void visitar(Bro b) {
-		if(b.getVelocidadY()>=0) {
+		if(b.aterrizar(this)) {
 			b.setEnSuelo(true);
 			miNivel.marcarParaEliminar(this);
 			miJuego.eliminarme(this);

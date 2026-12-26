@@ -2,7 +2,6 @@ package Personajes;
 
 import Fabricas.Ropero;
 import Juego.Visitor;
-import Obstaculos.ParedDestructible;
 import Juego.ElementoJuego;
 import Juego.ModoDeJuego;
 import Juego.Sonido;
@@ -17,7 +16,7 @@ public class Bro extends Personaje {
     protected boolean saltando;
     protected static final int GRAVEDAD = 3;     
     protected static final int IMPULSO_SALTO = -30; 
-    protected  int VELOCIDAD_MOV = 8;    
+    protected  int VELOCIDAD_MOV = 6;    
     protected int velocidadOriginal;
     protected boolean efectoVelocidadActivo;
     protected float tiempoRestanteEfectoVelocidad; 
@@ -28,6 +27,7 @@ public class Bro extends Personaje {
     protected Sonido sonidoSalto;
     protected boolean estaEnEscalera;
     protected boolean enPlataformaEspecial;
+    protected int xAnterior, yAnterior;
     
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -192,6 +192,8 @@ public class Bro extends Personaje {
     public void saltar(boolean b) {saltando = b;}
     
     public void mover() {
+    		xAnterior= x;
+    		yAnterior= y;
 	        if (movimientoIzquierda) {
 	            velocidadX = -VELOCIDAD_MOV;
 	            miEstilo.setEstadoActual(2); 
@@ -217,6 +219,7 @@ public class Bro extends Personaje {
 
         }
         if(estaEnEscalera){
+        	velocidadY=0;
         	if(saltando) {
         		y-=5;
         		miEstilo.setEstadoActual(15);
@@ -249,17 +252,20 @@ public class Bro extends Personaje {
     }
     
     public void setChoqueConPared(ElementoJuego pared) {
-    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
-        velocidadX = 0; 
-        movimientoDerecha = false;
-        movimientoIzquierda = false;      
+    	if (xAnterior + ancho <= pared.getX()) {
+    		x= pared.getX() - ancho;
+    	}   else if (xAnterior >= pared.getX() +pared.getAncho()) {
+    		x = pared.getX() + pared.getAncho();
+    	}
     }
     
-    public void setChoqueConParedDestructible(ParedDestructible pared) {
-    	x =(ultimaDireccion == 1) ? pared.getX() - ancho +6 : pared.getX() + pared.getAncho()-6;
-        velocidadX = 0; 
-        movimientoDerecha = false;
-        movimientoIzquierda = false;       
+    public boolean aterrizar(ElementoJuego suelo) {
+        boolean desdeArriba = velocidadY >= 0 && yAnterior + alto <= suelo.getY() + 1;
+        if (desdeArriba) {
+            y = suelo.getY() - alto + 1;
+            setEnSuelo(true);
+        }
+        return desdeArriba;
     }
     
     public void aceptar(Visitor c) {
