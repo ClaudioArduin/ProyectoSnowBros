@@ -8,5 +8,6 @@ public interface ElementoLogico {
 	public int getY();
 	public int getAncho();
 	public int getAlto();
+	default boolean esInvisible() {return true;}
 }
  

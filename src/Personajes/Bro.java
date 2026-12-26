@@ -28,6 +28,8 @@ public class Bro extends Personaje {
     protected boolean estaEnEscalera;
     protected boolean enPlataformaEspecial;
     protected int xAnterior, yAnterior;
+    protected static final float DURACION_INVULNERABLE = 3f;
+    protected float tiempoInvulnerable;
     
 
     public Bro(int x, int y, int alto, int ancho, Ropero ropero) {
@@ -42,6 +44,7 @@ public class Bro extends Personaje {
         
     }
     public void actualizar(float tiempoTranscurrido) {
+    	if(tiempoInvulnerable > 0) tiempoInvulnerable -= tiempoTranscurrido;
         if (efectoVelocidadActivo) { 
             tiempoRestanteEfectoVelocidad -= tiempoTranscurrido;
             if (tiempoRestanteEfectoVelocidad <= 0) {
@@ -111,6 +114,15 @@ public class Bro extends Personaje {
     	miJuego.setVida(getVida());
     }
     
+    public boolean esInvulnerable() {
+    	return tiempoInvulnerable>0;
+    }
+    
+    @Override
+    public boolean esInvisible() {
+    	return !esInvulnerable() || (int) (tiempoInvulnerable * 10) %2 == 0;
+    }
+    
     public void restablecerPos() {
     	x = 100;
     	y  = 100;
@@ -171,6 +183,8 @@ public class Bro extends Personaje {
 	public String getNombre() {return miInformacion.getNombre();}
 	
     public void disminuirVida() {
+    	if (esInvulnerable()) return;
+    	tiempoInvulnerable = DURACION_INVULNERABLE;
     	miInformacion.restarVida();
     	miJuego.setVida(getVida());
     	restablecerPos();

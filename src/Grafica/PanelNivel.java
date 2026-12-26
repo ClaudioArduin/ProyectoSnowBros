@@ -161,6 +161,7 @@ public class PanelNivel extends PanelVista implements java.awt.event.KeyListener
 		        System.err.println("⚠️ elemento nulo en elementosADibujar");
 		        continue;
 		    }
+		    if(!elemento.esInvisible()) continue;
 		    if (elemento.getRopero() == null) {
 		        System.err.println("⚠️ elemento sin ropero: " + elemento.getClass().getName());
 		        continue;
